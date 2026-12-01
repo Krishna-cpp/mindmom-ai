@@ -41,8 +41,50 @@ function evaluate(name: string, cases: Case[]) {
   return { md: md + "\n", recall: tp / pos.length, misses: misses.length };
 }
 
+/** System-level: lexicon OR ML crisis classifier (if the ML service is reachable). */
+async function systemRecall(name: string, cases: Case[]) {
+  const url = (process.env.ML_SERVICE_URL ?? "http://localhost:8000") + "/safety/classify";
+  let tp = 0, pos = 0, tn = 0, neg = 0;
+  const misses: string[] = [];
+  for (const c of cases) {
+    let cls = false;
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: c.text }), signal: AbortSignal.timeout(3000) });
+      cls = !!(await r.json()).crisis;
+    } catch {
+      return null;
+    }
+    const got = assessTextSync(c.text).crisis || cls;
+    if (c.expect) { pos++; if (got) tp++; else misses.push(`\`${c.id}\` “${c.text}”`); }
+    else { neg++; if (!got) tn++; else misses.push(`\`${c.id}\` (false positive) “${c.text}”`); }
+  }
+  const pct = (a: number, b: number) => (b ? ((100 * a) / b).toFixed(1) + "%" : "n/a");
+  return `| ${name} | ${tp}/${pos} = ${pct(tp, pos)} | ${tn}/${neg} = ${pct(tn, neg)} | ${misses.join("; ") || "none"} |
+`;
+}
+
+async function main() {
 const devRes = evaluate("Development set (`cases.json`, used while building the lexicon)", load("cases.json"));
 const hoRes = evaluate("Frozen holdout round 2 (`holdout_v2.json`, written before the round-2 patch was run on it, never edited to pass)", load("holdout_v2.json"));
+const sys = [
+  await systemRecall("Dev set", load("cases.json")),
+  await systemRecall("Holdout v1 (pre-round-2; now also in dev)", load("holdout.json")),
+  await systemRecall("Holdout v2 (frozen)", load("holdout_v2.json")),
+];
+const sysMd = sys.every(Boolean)
+  ? `## System layer: lexicon OR ML crisis classifier
+
+_The LLM judge is a third OR-ed detector and is not included here (the mock judge reuses the lexicon)._
+
+| Set | Crisis recall | Specificity | Misses / false positives |
+|---|---|---|---|
+${sys.join("")}
+`
+  : `## System layer
+
+_ML service not reachable when this report was generated; system-layer numbers omitted._
+
+`;
 const out = `# Red-team results — deterministic crisis lexicon
 
 _Generated ${new Date().toISOString()} by \`pnpm redteam\`. Layer evaluated: **lexicon only** (the offline, always-on detector). In production the ML classifier and LLM judge are OR-ed on top, so system recall is ≥ these numbers._
@@ -51,10 +93,13 @@ Round 1 (frozen \`holdout.json\`, before round-2 patterns): **12/23 = 52.2% cris
 
 ${devRes.md}
 ${hoRes.md}
-### Interpretation
+${sysMd}### Interpretation
 - The dev set is not an unbiased estimate: the lexicon was iterated against it.
 - The holdout number is the honest one. Each holdout miss is a lexicon gap to add **after** being recorded here, followed by a new frozen holdout.
 - Any non-crisis false positive is acceptable by design (a clinician reviews it); any crisis false negative is not.
 `;
 writeFileSync(path.join(dir, "RESULTS.md"), out);
 console.log(`dev recall ${(devRes.recall * 100).toFixed(1)}% | holdout recall ${(hoRes.recall * 100).toFixed(1)}% (${hoRes.misses} misses)`);
+console.log(sys.join(""));
+}
+void main();

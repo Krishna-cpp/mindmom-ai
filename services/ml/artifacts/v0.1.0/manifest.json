@@ -1,11 +1,11 @@
 {
   "modelVersion": "0.1.0",
-  "created_at": "2026-12-01T05:36:09+00:00",
+  "created_at": "2026-12-01T08:52:17+00:00",
   "data_seed": 20261201,
   "synthetic": true,
   "files_sha256": {
     "model.joblib": "302ed4e57050d903197c6cc3355ac26fdd7827ef1fbf129534ecefb2c0bb79dc",
-    "safety.joblib": "5b656389d144f85530266ac1fa58551e2ce476d1cf9ec0cd1a0c418ceaa53604",
+    "safety.joblib": "652977ef0bed8d97bf05934b1e3d653096339d53d4b69979ad8d1be997a61e83",
     "thresholds.json": "cb0ea2199849c93b65579760ffb7400c88ac2d3859bd221bacf5b4c1420c78e3"
   },
   "metrics": {

@@ -1,6 +1,6 @@
 {
  "modelVersion": "0.1.0",
- "created_at": "2026-12-01T05:36:09+00:00",
+ "created_at": "2026-12-01T08:52:17+00:00",
  "dataSeed": 20261201,
  "synthetic": true,
  "labelHorizonDays": 7,
@@ -337,25 +337,25 @@
   }
  ],
  "safety_classifier": {
-  "n": 12456,
+  "n": 13392,
   "n_crisis": 3492,
-  "threshold": 0.4203,
+  "threshold": 0.3738,
   "heldout_template_recall": 0.9502,
-  "heldout_template_specificity": 0.8575,
-  "heldout_template_ppv": 0.7221,
+  "heldout_template_specificity": 0.8883,
+  "heldout_template_ppv": 0.75,
   "recall_by_variant": {
-   "en": 0.9889,
-   "hi_deva": 0.9227,
-   "hi_rom": 0.9345,
-   "kn_rom": 0.9306,
-   "kn_script": 0.9349
+   "en": 0.983,
+   "hi_deva": 0.9318,
+   "hi_rom": 0.9405,
+   "kn_rom": 0.9398,
+   "kn_script": 0.9141
   },
   "specificity_by_variant": {
-   "en": 0.8189,
-   "hi_deva": 0.7743,
-   "hi_rom": 0.9122,
-   "kn_rom": 0.8682,
-   "kn_script": 0.8825
+   "en": 0.8701,
+   "hi_deva": 0.8069,
+   "hi_rom": 0.9326,
+   "kn_rom": 0.9063,
+   "kn_script": 0.8917
   }
  },
  "disclaimer": "All metrics are on SYNTHETIC held-out mothers from the MindMom simulator. They measure how well the model recovers the simulator's latent structure, not real-world accuracy. Not clinically validated."

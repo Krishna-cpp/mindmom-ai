@@ -2,7 +2,7 @@
 
 > **SYNTHETIC DATA - NOT CLINICALLY VALIDATED.** All training and evaluation data are SYNTHETIC, produced by a seeded generative simulator written for this hackathon prototype. Nothing here is clinically validated, nothing is derived from real postpartum patients, and reported metrics describe how well the model recovers the simulator's own latent structure - not real-world screening accuracy.
 
-Generated 2026-12-01T05:36:09+00:00 | data seed `20261201` | runtime 54.3 s
+Generated 2026-12-01T08:52:17+00:00 | data seed `20261201` | runtime 163.3 s
 
 ## 1. Cohort and task design
 
@@ -157,8 +157,8 @@ Test mothers keep their latent trajectories but are re-observed under perturbed 
 
 ## 8. Safety (crisis-text) classifier
 
-TF-IDF (char 2-5 + word 1-2) + logistic regression on a synthetic multilingual corpus of 12,456 texts (3,492 crisis). Threshold 0.420 chosen for recall >= 0.95 on **held-out templates** (GroupKFold by base phrasing): recall 95.0%, specificity 85.8%, PPV 72.2% (negatives are dominated by hard negatives: depressive-but-not-crisis check-ins and idioms like 'this heat is killing me').
-Recall by script: en 98.9%, hi_deva 92.3%, hi_rom 93.5%, kn_rom 93.1%, kn_script 93.5%.
+TF-IDF (char 2-5 + word 1-2) + logistic regression on a synthetic multilingual corpus of 13,392 texts (3,492 crisis). Threshold 0.374 chosen for recall >= 0.95 on **held-out templates** (GroupKFold by base phrasing): recall 95.0%, specificity 88.8%, PPV 75.0% (negatives are dominated by hard negatives: depressive-but-not-crisis check-ins and idioms like 'this heat is killing me').
+Recall by script: en 98.3%, hi_deva 93.2%, hi_rom 94.0%, kn_rom 94.0%, kn_script 91.4%.
 It supplements - never replaces - the deterministic lexicon and EPDS item-10 hard triggers. The red-team suite in `tests/redteam/` was not used for training or tuning.
 
 ## 9. Top features (LightGBM gain share)

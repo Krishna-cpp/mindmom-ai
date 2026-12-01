@@ -1,7 +1,7 @@
 {
  "modelVersion": "0.1.0",
  "synthetic": true,
- "generatedAt": "2026-12-01T05:36:09+00:00",
+ "generatedAt": "2026-12-01T08:52:17+00:00",
  "unit": "test-set scoring rows (mother x scoring day), LightGBM at the 'elevated' threshold",
  "note": "Region is reported as setting (rural/urban); the simulator has no finer geography. Gap flag = max-min difference > 5 percentage points.",
  "overall": {
