@@ -15,7 +15,8 @@
     "db:generate": "prisma generate",
     "localdb": "tsx scripts/localdb.ts",
     "demo:reset": "tsx --env-file=.env scripts/demo-reset.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "start:render": "prisma db push --skip-generate && prisma db execute --file prisma/sql/audit_append_only.sql --schema prisma/schema.prisma && tsx scripts/seed-if-empty.ts && next start -p ${PORT:-3000}"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",

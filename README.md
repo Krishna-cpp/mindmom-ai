@@ -48,6 +48,15 @@ pnpm --filter web demo:reset  # reset demo: 60-mother cohort + Ananya / Meera / 
 cd services/ml && python -m pytest -q
 ```
 
+## Deploy (free tiers: Render + Neon)
+
+1. **Database:** create a free project on [Neon](https://neon.tech). Copy the **pooled** connection string (it becomes `DATABASE_URL`) and the **direct** one (`DIRECT_URL`).
+2. **App:** in [Render](https://render.com), go to **New → Blueprint**, pick this repo, and it reads `render.yaml`. That creates two free web services: `mindmom-ml` (FastAPI, serving the committed model) and `mindmom-web` (Next.js).
+3. When prompted, paste `DATABASE_URL` and `DIRECT_URL`, and set `ML_SERVICE_URL` to the ML service's URL (e.g. `https://mindmom-ml.onrender.com`). Render generates `MASTER_KEY_B64` and `SESSION_SECRET`.
+4. On the first start, the web service applies the schema and the audit trigger, then seeds the demo (60-mother cohort plus Ananya, Meera and Lakshmi).
+
+Free Render instances sleep after about 15 minutes idle, and the first request then takes about a minute. Open the site a few minutes before judging. The web app runs as one long-lived Node process (not serverless), so live alerts (SSE) reach the clinician console.
+
 ## What makes it different
 
 1. **Personal-baseline drift detection.** Each mother is compared to *herself* using rolling z-scores, CUSUM and Bayesian online change-point detection (BOCPD) across mood, sleep, voice and language. On the synthetic test set it flags gradual declines a median **17 days earlier** than an EPDS ≥ 13 rule. Adding drift raises specificity from 0.851 to 0.900 at the same sensitivity.

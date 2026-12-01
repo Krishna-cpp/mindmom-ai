@@ -5,7 +5,11 @@
  */
 import { ScoreResponse, type DriftState } from "@mindmom/shared";
 
-const BASE = () => process.env.ML_SERVICE_URL ?? "http://localhost:8000";
+/** ML_SERVICE_URL may be a bare host (Render `fromService.host`) — default to https for those. */
+const BASE = () => {
+  const raw = process.env.ML_SERVICE_URL ?? "http://localhost:8000";
+  return /^https?:\/\//.test(raw) ? raw.replace(/\/$/, "") : `https://${raw}`;
+};
 
 export interface ScoreRequest {
   pseudoId: string;

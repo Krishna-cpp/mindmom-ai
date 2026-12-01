@@ -1,0 +1,41 @@
+# Render Blueprint: one-click deploy of MindMom (web + ML). Database: Neon Postgres (free).
+# Render dashboard → New → Blueprint → pick this repo → paste DATABASE_URL / DIRECT_URL from Neon.
+services:
+  - type: web
+    name: mindmom-ml
+    runtime: python
+    plan: free
+    rootDir: services/ml
+    buildCommand: pip install -r requirements-serve.txt
+    startCommand: uvicorn api.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+
+  - type: web
+    name: mindmom-web
+    runtime: node
+    plan: free
+    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter web build
+    startCommand: pnpm --filter web start:render
+    healthCheckPath: /crisis
+    envVars:
+      - key: NODE_VERSION
+        value: 22.11.0
+      - key: DATABASE_URL # Neon pooled connection string
+        sync: false
+      - key: DIRECT_URL # Neon direct (non-pooled) connection string
+        sync: false
+      - key: MASTER_KEY_B64 # 32 random bytes, base64 (Render generates it)
+        generateValue: true
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: LLM_PROVIDER
+        value: mock
+      - key: FHIR_ENABLED
+        value: "false"
+      # Public URL of the ML service above, e.g. https://mindmom-ml.onrender.com
+      # (free instances can't use Render's private network, so this is the public URL).
+      - key: ML_SERVICE_URL
+        sync: false
