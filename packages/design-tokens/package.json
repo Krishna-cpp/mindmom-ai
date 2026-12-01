@@ -1,0 +1,9 @@
+{
+  "name": "@mindmom/design-tokens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MindMom colour, type, radius and motion tokens (CSS variables) + WCAG contrast check.",
+  "files": ["tokens.css", "contrast-check.mjs"],
+  "exports": { "./tokens.css": "./tokens.css" },
+  "scripts": { "contrast": "node contrast-check.mjs" }
+}

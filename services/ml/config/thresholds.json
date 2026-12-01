@@ -1,0 +1,38 @@
+{
+  "modelVersion": "0.1.0",
+  "probability": "mean of the last 3 daily isotonic-calibrated LightGBM probabilities (clipped 0.01-0.99) that an episode is under way or starts within 7 days (synthetic label)",
+  "tiers": {
+    "low": [
+      0.0,
+      0.01912
+    ],
+    "watch": [
+      0.01912,
+      0.104851
+    ],
+    "elevated": [
+      0.104851,
+      0.195746
+    ],
+    "urgent": [
+      0.195746,
+      1.0
+    ]
+  },
+  "thresholds": {
+    "watch": 0.01912,
+    "elevated": 0.104851,
+    "urgent": 0.195746
+  },
+  "operatingPoint": {
+    "rule": "elevated = highest cut-off with validation sensitivity >= 0.90 for 'elevated or above'; watch = highest cut-off with sensitivity >= 0.97; urgent = lowest cut-off above elevated with validation PPV >= 0.80.",
+    "justification": "Screening context: a missed decline is costlier than an extra ASHA/counsellor check-in, so the elevated flag is tuned for sensitivity >= 0.90 and specificity is reported honestly. 'urgent' is reserved for high-confidence cases. EPDS item 10 > 0 forces tier 'urgent' as a safety floor (the web app also hard-triggers crisis flow).",
+    "valSensitivityElevated": 0.9013,
+    "valPpvElevated": 0.6724,
+    "valPpvUrgent": 0.8004
+  },
+  "safetyFloor": {
+    "epdsItem10Positive": "urgent"
+  },
+  "synthetic": true
+}

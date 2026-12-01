@@ -1,0 +1,134 @@
+pseudo_id,day,cls,language,literacy,age_band,rural,onset_day,days_until_onset,prob,checkin_rate14,texts14,masked_texts14,voice14,has_wearable,epds_days_since,epds_total,rule_group,cluster
+syn-00080,14,baby_blues_resolving,hi,high,20-24,False,14,0,0.0216,0.6428571343421936,6,2,5.0,False,0.0,10.0,borderline: signals present but weak,1
+syn-00080,21,baby_blues_resolving,hi,high,20-24,False,14,-7,0.0307,0.5714285969734192,4,2,3.0,False,0.0,11.0,"masked / minimised text ('fine', 'all ok')",1
+syn-00080,28,baby_blues_resolving,hi,high,20-24,False,14,-14,0.0248,0.5714285969734192,4,1,4.0,False,0.0,8.0,borderline: signals present but weak,1
+syn-00080,35,baby_blues_resolving,hi,high,20-24,False,14,-21,0.0228,0.6428571343421936,4,0,4.0,False,0.0,5.0,borderline: signals present but weak,1
+syn-00080,42,baby_blues_resolving,hi,high,20-24,False,14,-28,0.01,0.7857142686843872,7,0,6.0,False,7.0,5.0,borderline: signals present but weak,1
+syn-00080,49,baby_blues_resolving,hi,high,20-24,False,14,-35,0.0162,0.7142857313156128,8,1,4.0,False,0.0,7.0,borderline: signals present but weak,1
+syn-00080,56,baby_blues_resolving,hi,high,20-24,False,14,-42,0.0169,0.7857142686843872,8,1,2.0,False,0.0,6.0,borderline: signals present but weak,1
+syn-00080,63,baby_blues_resolving,hi,high,20-24,False,14,-49,0.0103,1.0,9,0,2.0,False,0.0,8.0,borderline: signals present but weak,1
+syn-00080,70,baby_blues_resolving,hi,high,20-24,False,14,-56,0.0103,0.7857142686843872,5,0,1.0,False,0.0,9.0,borderline: signals present but weak,1
+syn-00080,77,baby_blues_resolving,hi,high,20-24,False,14,-63,0.0141,0.5714285969734192,4,1,1.0,False,0.0,5.0,borderline: signals present but weak,1
+syn-00080,84,baby_blues_resolving,hi,high,20-24,False,14,-70,0.01,0.7857142686843872,8,4,3.0,False,0.0,5.0,"masked / minimised text ('fine', 'all ok')",1
+syn-00180,49,acute,hinglish,med,30-34,True,56,7,0.0106,0.5714285969734192,4,1,3.0,True,0.0,3.0,pre-onset: episode had not started yet at scoring time,0
+syn-00224,28,acute,kn,low,25-29,True,29,1,0.074,0.6428571343421936,4,0,3.0,False,7.0,5.0,pre-onset: episode had not started yet at scoring time,2
+syn-00297,28,gradual_decline,kn,high,20-24,True,35,7,0.0357,0.5714285969734192,4,1,0.0,False,7.0,3.0,pre-onset: episode had not started yet at scoring time,2
+syn-00332,49,gradual_decline,hinglish,med,30-34,True,53,4,0.0216,0.5,3,1,0.0,False,0.0,5.0,pre-onset: episode had not started yet at scoring time,2
+syn-00382,28,gradual_decline,en,high,30-34,False,30,2,0.0572,0.4285714328289032,1,0,0.0,False,0.0,10.0,pre-onset: episode had not started yet at scoring time,2
+syn-00430,42,gradual_decline,en,med,<20,True,48,6,0.0282,0.3571428656578064,3,0,0.0,False,0.0,4.0,pre-onset: episode had not started yet at scoring time,2
+syn-00460,28,acute,en,low,30-34,True,32,4,0.0268,0.4285714328289032,1,1,1.0,False,0.0,0.0,pre-onset: episode had not started yet at scoring time,2
+syn-00479,49,gradual_decline,hinglish,low,30-34,True,55,6,0.0273,0.5714285969734192,0,0,0.0,False,0.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-00614,28,acute,en,low,25-29,True,29,1,0.0789,0.5,5,0,0.0,False,0.0,6.0,pre-onset: episode had not started yet at scoring time,2
+syn-00624,28,gradual_decline,hinglish,high,25-29,False,33,5,0.0273,0.9285714030265808,10,1,3.0,True,0.0,6.0,pre-onset: episode had not started yet at scoring time,1
+syn-00723,56,acute,hi,high,35+,False,61,5,0.01,0.8571428656578064,9,0,1.0,False,0.0,0.0,pre-onset: episode had not started yet at scoring time,1
+syn-00723,63,acute,hi,high,35+,False,61,-2,0.0226,0.3571428656578064,4,0,0.0,False,7.0,0.0,borderline: signals present but weak,2
+syn-00727,14,acute,en,med,25-29,False,18,4,0.0855,0.5714285969734192,5,0,3.0,True,0.0,8.0,pre-onset: episode had not started yet at scoring time,0
+syn-00743,56,anxious_predominant,kn,med,35+,False,43,-13,0.1001,0.7857142686843872,5,1,6.0,False,7.0,12.0,borderline: signals present but weak,1
+syn-00881,21,acute,en,high,25-29,True,25,4,0.0449,0.4285714328289032,3,0,5.0,False,0.0,6.0,pre-onset: episode had not started yet at scoring time,2
+syn-00899,35,gradual_decline,hi,med,20-24,True,42,7,0.0106,0.5,2,0,3.0,True,0.0,7.0,pre-onset: episode had not started yet at scoring time,0
+syn-00991,42,gradual_decline,kn,med,20-24,True,48,6,0.0855,0.6428571343421936,5,0,5.0,True,0.0,11.0,pre-onset: episode had not started yet at scoring time,0
+syn-00996,14,anxious_predominant,en,low,25-29,False,14,0,0.026,0.5,3,1,3.0,True,7.0,9.0,borderline: signals present but weak,0
+syn-00996,21,anxious_predominant,en,low,25-29,False,14,-7,0.0489,0.3571428656578064,0,0,1.0,True,0.0,12.0,borderline: signals present but weak,0
+syn-00996,28,anxious_predominant,en,low,25-29,False,14,-14,0.0471,0.3571428656578064,2,0,1.0,True,0.0,11.0,borderline: signals present but weak,0
+syn-00996,35,anxious_predominant,en,low,25-29,False,14,-21,0.072,0.3571428656578064,4,0,3.0,True,0.0,15.0,borderline: signals present but weak,0
+syn-01011,14,acute,hinglish,low,20-24,True,20,6,0.0106,0.6428571343421936,2,0,2.0,False,7.0,9.0,pre-onset: episode had not started yet at scoring time,2
+syn-01166,56,gradual_decline,kn,high,25-29,True,57,1,0.0857,0.7142857313156128,4,0,0.0,False,0.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-01351,42,gradual_decline,hi,low,25-29,False,47,5,0.0135,0.3571428656578064,2,1,3.0,False,0.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-01351,49,gradual_decline,hi,low,25-29,False,47,-2,0.0106,0.2142857164144516,2,2,1.0,False,7.0,7.0,sparse engagement (<30% check-ins in last 14 days),2
+syn-01353,56,acute,hinglish,low,30-34,True,58,2,0.0289,0.2857142984867096,1,0,0.0,True,0.0,6.0,pre-onset: episode had not started yet at scoring time,0
+syn-01359,35,gradual_decline,hi,high,<20,True,42,7,0.0191,0.7857142686843872,7,1,0.0,False,0.0,3.0,pre-onset: episode had not started yet at scoring time,1
+syn-01429,28,gradual_decline,hinglish,low,30-34,True,31,3,0.08,0.5714285969734192,3,0,4.0,True,7.0,3.0,pre-onset: episode had not started yet at scoring time,0
+syn-01495,42,gradual_decline,en,med,20-24,True,49,7,0.0541,0.3571428656578064,3,0,3.0,False,0.0,0.0,pre-onset: episode had not started yet at scoring time,2
+syn-01496,56,acute,en,high,20-24,True,62,6,0.01,0.8571428656578064,8,2,0.0,True,0.0,3.0,pre-onset: episode had not started yet at scoring time,1
+syn-01549,35,acute,en,med,25-29,True,41,6,0.0391,0.5714285969734192,5,0,2.0,False,0.0,12.0,pre-onset: episode had not started yet at scoring time,2
+syn-01558,56,acute,en,med,20-24,False,62,6,0.0465,0.5714285969734192,7,0,4.0,False,0.0,6.0,pre-onset: episode had not started yet at scoring time,1
+syn-01625,28,acute,hi,low,20-24,False,33,5,0.0191,0.5,0,0,3.0,False,0.0,4.0,pre-onset: episode had not started yet at scoring time,2
+syn-01679,56,acute,en,med,25-29,True,63,7,0.0169,0.6428571343421936,6,0,2.0,True,0.0,6.0,pre-onset: episode had not started yet at scoring time,0
+syn-01679,63,acute,en,med,25-29,True,63,0,0.0909,0.6428571343421936,6,0,3.0,True,7.0,6.0,borderline: signals present but weak,0
+syn-01710,49,acute,hinglish,high,30-34,True,55,6,0.0744,0.6428571343421936,7,1,4.0,False,0.0,1.0,pre-onset: episode had not started yet at scoring time,1
+syn-01742,28,gradual_decline,hi,med,20-24,True,34,6,0.026,0.8571428656578064,5,0,0.0,False,0.0,6.0,pre-onset: episode had not started yet at scoring time,1
+syn-01806,56,acute,kn,high,35+,False,59,3,0.01,0.7857142686843872,6,1,4.0,False,0.0,7.0,pre-onset: episode had not started yet at scoring time,1
+syn-02063,28,gradual_decline,en,med,30-34,True,35,7,0.0617,0.7857142686843872,4,0,0.0,False,7.0,4.0,pre-onset: episode had not started yet at scoring time,2
+syn-02100,84,gradual_decline,hi,med,35+,False,63,-21,0.0596,0.5,3,0,0.0,True,0.0,6.0,borderline: signals present but weak,0
+syn-02102,70,gradual_decline,kn,high,25-29,True,75,5,0.0357,0.7857142686843872,6,2,4.0,True,7.0,7.0,pre-onset: episode had not started yet at scoring time,1
+syn-02110,35,gradual_decline,en,med,20-24,True,40,5,0.0336,0.5714285969734192,1,0,1.0,False,0.0,5.0,pre-onset: episode had not started yet at scoring time,2
+syn-02115,21,acute,kn,high,20-24,False,26,5,0.01,0.5714285969734192,6,0,0.0,True,0.0,6.0,pre-onset: episode had not started yet at scoring time,0
+syn-02156,49,acute,hinglish,high,20-24,False,53,4,0.0479,0.7142857313156128,6,1,5.0,False,0.0,10.0,pre-onset: episode had not started yet at scoring time,1
+syn-02158,56,anxious_predominant,en,low,25-29,True,59,3,0.0282,0.5714285969734192,1,1,3.0,False,0.0,8.0,pre-onset: episode had not started yet at scoring time,2
+syn-02160,28,acute,kn,med,20-24,True,34,6,0.0106,0.7142857313156128,4,0,5.0,False,0.0,4.0,pre-onset: episode had not started yet at scoring time,1
+syn-02170,21,acute,hi,med,25-29,False,25,4,0.0135,0.7857142686843872,4,0,0.0,True,0.0,4.0,pre-onset: episode had not started yet at scoring time,0
+syn-02221,42,acute,en,low,<20,False,46,4,0.0489,0.6428571343421936,2,0,4.0,True,0.0,2.0,pre-onset: episode had not started yet at scoring time,0
+syn-02278,14,acute,kn,med,25-29,True,18,4,0.05,0.692307710647583,2,0,6.0,False,7.0,5.0,pre-onset: episode had not started yet at scoring time,2
+syn-02334,28,acute,hinglish,low,20-24,True,35,7,0.023,0.4285714328289032,3,1,0.0,False,0.0,5.0,pre-onset: episode had not started yet at scoring time,2
+syn-02408,56,acute,hinglish,low,20-24,False,57,1,0.0357,0.4285714328289032,2,0,3.0,True,14.0,2.0,pre-onset: episode had not started yet at scoring time,0
+syn-02500,56,gradual_decline,hi,low,20-24,True,61,5,0.0616,0.4285714328289032,0,0,0.0,False,7.0,5.0,pre-onset: episode had not started yet at scoring time,2
+syn-02507,21,acute,en,med,<20,False,28,7,0.0228,0.5714285969734192,7,0,0.0,False,7.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-02602,42,gradual_decline,hi,high,20-24,False,47,5,0.0335,0.6428571343421936,4,0,0.0,True,0.0,9.0,pre-onset: episode had not started yet at scoring time,0
+syn-02688,21,acute,kn,med,30-34,False,27,6,0.0445,0.5714285969734192,3,0,0.0,False,0.0,3.0,pre-onset: episode had not started yet at scoring time,2
+syn-02749,56,gradual_decline,en,med,35+,True,60,4,0.0958,0.2142857164144516,2,1,2.0,True,7.0,3.0,pre-onset: episode had not started yet at scoring time,0
+syn-02802,14,acute,kn,high,25-29,False,21,7,0.0282,0.8571428656578064,8,1,0.0,False,0.0,5.0,pre-onset: episode had not started yet at scoring time,1
+syn-02804,28,acute,kn,med,<20,True,32,4,0.0226,0.5714285969734192,4,0,0.0,False,7.0,4.0,pre-onset: episode had not started yet at scoring time,2
+syn-02876,42,gradual_decline,en,high,35+,False,49,7,0.0172,0.9285714030265808,5,0,0.0,True,0.0,0.0,pre-onset: episode had not started yet at scoring time,0
+syn-02945,35,gradual_decline,hi,med,<20,True,42,7,0.0871,0.6428571343421936,3,0,3.0,False,0.0,1.0,pre-onset: episode had not started yet at scoring time,2
+syn-02957,42,anxious_predominant,en,high,25-29,False,46,4,0.0998,0.7142857313156128,6,0,0.0,True,0.0,10.0,pre-onset: episode had not started yet at scoring time,0
+syn-02957,84,anxious_predominant,en,high,25-29,False,46,-38,0.0391,0.7142857313156128,7,1,0.0,True,7.0,12.0,borderline: signals present but weak,1
+syn-02983,56,gradual_decline,hi,med,<20,False,57,1,0.0391,0.6428571343421936,6,0,3.0,True,7.0,7.0,pre-onset: episode had not started yet at scoring time,0
+syn-03051,42,anxious_predominant,kn,med,30-34,True,46,4,0.072,0.7857142686843872,7,0,0.0,False,0.0,12.0,pre-onset: episode had not started yet at scoring time,1
+syn-03097,56,acute,hi,med,20-24,True,62,6,0.0403,0.5,4,0,3.0,False,0.0,0.0,pre-onset: episode had not started yet at scoring time,2
+syn-03112,14,acute,hinglish,med,20-24,False,17,3,0.0135,0.699999988079071,6,1,4.0,False,0.0,5.0,pre-onset: episode had not started yet at scoring time,1
+syn-03127,84,gradual_decline,hi,low,30-34,True,70,-14,0.0592,0.4285714328289032,2,1,0.0,False,0.0,7.0,"masked / minimised text ('fine', 'all ok')",2
+syn-03155,49,gradual_decline,hi,high,25-29,True,51,2,0.052,0.3571428656578064,5,0,3.0,False,0.0,8.0,pre-onset: episode had not started yet at scoring time,2
+syn-03282,49,gradual_decline,hinglish,high,30-34,False,55,6,0.0613,0.6428571343421936,6,0,5.0,True,0.0,5.0,pre-onset: episode had not started yet at scoring time,0
+syn-03285,56,acute,kn,high,30-34,False,63,7,0.0303,0.7142857313156128,8,1,0.0,False,0.0,10.0,pre-onset: episode had not started yet at scoring time,1
+syn-03302,35,gradual_decline,hinglish,low,30-34,False,41,6,0.0541,0.6428571343421936,2,0,3.0,False,7.0,4.0,pre-onset: episode had not started yet at scoring time,2
+syn-03324,21,acute,hinglish,low,20-24,False,25,4,0.01,0.3571428656578064,2,0,1.0,True,0.0,3.0,pre-onset: episode had not started yet at scoring time,0
+syn-03327,28,gradual_decline,kn,med,20-24,True,34,6,0.0248,0.6428571343421936,4,0,3.0,False,0.0,8.0,pre-onset: episode had not started yet at scoring time,2
+syn-03380,14,acute,kn,med,30-34,True,18,4,0.037,0.7142857313156128,4,0,0.0,True,0.0,15.0,pre-onset: episode had not started yet at scoring time,0
+syn-03381,42,gradual_decline,en,low,25-29,False,49,7,0.0816,0.3571428656578064,1,0,2.0,True,0.0,4.0,pre-onset: episode had not started yet at scoring time,0
+syn-03456,56,acute,kn,low,20-24,True,59,3,0.0204,0.2857142984867096,4,0,2.0,True,0.0,4.0,pre-onset: episode had not started yet at scoring time,0
+syn-03523,42,acute,hinglish,high,25-29,True,49,7,0.0317,0.8571428656578064,6,0,0.0,False,0.0,4.0,pre-onset: episode had not started yet at scoring time,1
+syn-03533,56,acute,kn,med,20-24,True,62,6,0.01,0.7142857313156128,5,0,0.0,True,0.0,1.0,pre-onset: episode had not started yet at scoring time,0
+syn-03576,49,acute,kn,med,25-29,False,53,4,0.0337,0.6428571343421936,5,0,3.0,True,0.0,1.0,pre-onset: episode had not started yet at scoring time,0
+syn-03577,35,gradual_decline,hi,low,20-24,False,41,6,0.0654,0.7142857313156128,2,0,6.0,False,7.0,2.0,pre-onset: episode had not started yet at scoring time,2
+syn-03597,49,anxious_predominant,hinglish,low,20-24,False,53,4,0.0295,0.5714285969734192,3,0,2.0,False,21.0,10.0,pre-onset: episode had not started yet at scoring time,2
+syn-03609,35,acute,kn,med,30-34,False,40,5,0.0169,0.5,5,0,3.0,False,0.0,2.0,pre-onset: episode had not started yet at scoring time,2
+syn-03675,28,gradual_decline,kn,high,20-24,False,32,4,0.0335,0.5714285969734192,6,0,5.0,True,0.0,9.0,pre-onset: episode had not started yet at scoring time,0
+syn-03676,56,acute,hinglish,high,25-29,False,62,6,0.01,0.6428571343421936,5,0,2.0,False,0.0,4.0,pre-onset: episode had not started yet at scoring time,2
+syn-03737,63,acute,en,low,25-29,False,65,2,0.0624,0.4285714328289032,3,0,3.0,False,0.0,10.0,pre-onset: episode had not started yet at scoring time,2
+syn-03757,35,gradual_decline,en,med,30-34,False,39,4,0.0609,0.7142857313156128,3,0,5.0,True,0.0,3.0,pre-onset: episode had not started yet at scoring time,0
+syn-03768,42,gradual_decline,kn,med,<20,True,49,7,0.052,0.8571428656578064,6,0,9.0,False,7.0,10.0,pre-onset: episode had not started yet at scoring time,1
+syn-03778,49,acute,hinglish,med,25-29,True,52,3,0.0159,0.7142857313156128,4,0,4.0,False,7.0,2.0,pre-onset: episode had not started yet at scoring time,2
+syn-03876,35,anxious_predominant,hinglish,med,<20,True,40,5,0.0314,0.5,4,0,0.0,False,0.0,10.0,pre-onset: episode had not started yet at scoring time,2
+syn-03880,42,gradual_decline,en,med,30-34,True,49,7,0.0358,0.5714285969734192,4,1,3.0,False,0.0,9.0,pre-onset: episode had not started yet at scoring time,2
+syn-03894,28,gradual_decline,hinglish,med,30-34,False,34,6,0.0135,0.7857142686843872,4,0,0.0,False,21.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-03938,21,acute,hi,med,<20,False,25,4,0.0172,0.5,2,0,3.0,True,0.0,3.0,pre-onset: episode had not started yet at scoring time,0
+syn-03951,21,acute,hi,med,30-34,False,26,5,0.0109,0.7142857313156128,6,0,3.0,False,0.0,1.0,pre-onset: episode had not started yet at scoring time,1
+syn-03992,42,acute,kn,med,20-24,True,47,5,0.0172,0.6428571343421936,3,0,0.0,True,14.0,7.0,pre-onset: episode had not started yet at scoring time,0
+syn-04010,35,gradual_decline,en,low,30-34,False,41,6,0.0699,0.2857142984867096,1,0,0.0,True,0.0,3.0,pre-onset: episode had not started yet at scoring time,0
+syn-04010,42,gradual_decline,en,low,30-34,False,41,-1,0.0599,0.3571428656578064,0,0,0.0,True,0.0,4.0,ratings + EPDS only (no text or voice),0
+syn-04089,49,gradual_decline,kn,high,<20,True,54,5,0.0467,0.7142857313156128,7,0,6.0,False,7.0,10.0,pre-onset: episode had not started yet at scoring time,1
+syn-04162,49,gradual_decline,hi,med,20-24,True,56,7,0.094,0.5714285969734192,3,0,0.0,False,0.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-04181,56,gradual_decline,hi,high,25-29,True,58,2,0.0303,0.5714285969734192,5,0,0.0,False,0.0,10.0,pre-onset: episode had not started yet at scoring time,2
+syn-04213,56,acute,hi,high,20-24,True,60,4,0.0103,0.7857142686843872,7,1,5.0,False,0.0,2.0,pre-onset: episode had not started yet at scoring time,1
+syn-04245,28,gradual_decline,hi,high,30-34,True,33,5,0.0391,0.7142857313156128,9,1,6.0,False,0.0,11.0,pre-onset: episode had not started yet at scoring time,1
+syn-04283,21,gradual_decline,hinglish,med,25-29,False,27,6,0.0487,0.5714285969734192,5,0,2.0,False,0.0,4.0,pre-onset: episode had not started yet at scoring time,2
+syn-04312,49,gradual_decline,hi,high,25-29,True,51,2,0.0816,0.6428571343421936,8,0,2.0,False,0.0,10.0,pre-onset: episode had not started yet at scoring time,1
+syn-04322,14,acute,kn,med,20-24,True,21,7,0.0172,0.5,5,0,4.0,False,0.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-04426,35,anxious_predominant,en,high,35+,True,39,4,0.0226,0.6428571343421936,2,0,3.0,False,0.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-04426,42,anxious_predominant,en,high,35+,True,39,-3,0.0718,0.3571428656578064,1,0,2.0,False,0.0,10.0,borderline: signals present but weak,2
+syn-04426,70,anxious_predominant,en,high,35+,True,39,-31,0.0629,0.5714285969734192,5,0,3.0,False,7.0,9.0,borderline: signals present but weak,1
+syn-04453,42,anxious_predominant,kn,low,20-24,False,46,4,0.0929,0.5,2,0,2.0,False,21.0,6.0,pre-onset: episode had not started yet at scoring time,2
+syn-04467,42,anxious_predominant,kn,low,25-29,False,45,3,0.0885,0.2857142984867096,1,0,1.0,True,7.0,11.0,pre-onset: episode had not started yet at scoring time,0
+syn-04491,21,acute,en,low,20-24,True,25,4,0.0369,0.5714285969734192,2,0,4.0,False,99.0,,pre-onset: episode had not started yet at scoring time,3
+syn-04555,49,acute,kn,med,25-29,False,55,6,0.0226,0.6428571343421936,3,1,2.0,True,0.0,12.0,pre-onset: episode had not started yet at scoring time,0
+syn-04707,28,anxious_predominant,hinglish,low,20-24,True,34,6,0.0106,0.6428571343421936,1,0,4.0,True,7.0,11.0,pre-onset: episode had not started yet at scoring time,0
+syn-04725,56,gradual_decline,hi,low,20-24,True,57,1,0.027,0.4285714328289032,1,0,0.0,False,35.0,5.0,pre-onset: episode had not started yet at scoring time,2
+syn-04725,63,gradual_decline,hi,low,20-24,True,57,-6,0.0403,0.3571428656578064,2,1,0.0,False,42.0,5.0,no recent weekly questionnaire (>13 days),2
+syn-04725,70,gradual_decline,hi,low,20-24,True,57,-13,0.0892,0.5,3,1,0.0,False,0.0,12.0,borderline: signals present but weak,2
+syn-04725,84,gradual_decline,hi,low,20-24,True,57,-27,0.0541,0.2857142984867096,2,0,0.0,False,0.0,8.0,sparse engagement (<30% check-ins in last 14 days),2
+syn-04775,42,gradual_decline,hi,low,25-29,True,48,6,0.0391,0.2857142984867096,1,0,0.0,False,14.0,7.0,pre-onset: episode had not started yet at scoring time,2
+syn-04952,28,acute,en,low,20-24,False,32,4,0.0946,0.4285714328289032,0,0,1.0,True,0.0,8.0,pre-onset: episode had not started yet at scoring time,0
+syn-04966,42,gradual_decline,en,high,25-29,True,48,6,0.0449,0.7142857313156128,6,1,0.0,False,0.0,6.0,pre-onset: episode had not started yet at scoring time,1
+syn-04997,35,anxious_predominant,hi,high,25-29,True,42,7,0.0226,0.2857142984867096,3,0,1.0,False,0.0,9.0,pre-onset: episode had not started yet at scoring time,2
+syn-04997,70,anxious_predominant,hi,high,25-29,True,42,-28,0.0467,0.3571428656578064,3,0,1.0,False,0.0,13.0,borderline: signals present but weak,2
+syn-04997,77,anxious_predominant,hi,high,25-29,True,42,-35,0.0835,0.4285714328289032,3,0,1.0,False,0.0,13.0,borderline: signals present but weak,2

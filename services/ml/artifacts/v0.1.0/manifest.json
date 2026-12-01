@@ -1,0 +1,38 @@
+{
+  "modelVersion": "0.1.0",
+  "created_at": "2026-12-01T05:36:09+00:00",
+  "data_seed": 20261201,
+  "synthetic": true,
+  "files_sha256": {
+    "model.joblib": "302ed4e57050d903197c6cc3355ac26fdd7827ef1fbf129534ecefb2c0bb79dc",
+    "safety.joblib": "5b656389d144f85530266ac1fa58551e2ce476d1cf9ec0cd1a0c418ceaa53604",
+    "thresholds.json": "cb0ea2199849c93b65579760ffb7400c88ac2d3859bd221bacf5b4c1420c78e3"
+  },
+  "metrics": {
+    "lightgbm_test": {
+      "auroc": 0.9692,
+      "auprc": 0.9189,
+      "sensitivity": 0.9137,
+      "specificity": 0.9207,
+      "ppv": 0.6526,
+      "npv": 0.985,
+      "brier": 0.0315
+    },
+    "logreg_test": {
+      "auroc": 0.9674,
+      "auprc": 0.9123,
+      "sensitivity": 0.917,
+      "specificity": 0.8938,
+      "ppv": 0.5848,
+      "npv": 0.9851,
+      "brier": 0.0331
+    }
+  },
+  "thresholds": {
+    "watch": 0.01912,
+    "elevated": 0.104851,
+    "urgent": 0.195746
+  },
+  "label_horizon_days": 7,
+  "text_embedding": "tfidf-char(2-4)+TruncatedSVD(8) fallback (no sentence-transformers)"
+}

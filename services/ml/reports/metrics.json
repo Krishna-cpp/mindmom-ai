@@ -1,0 +1,624 @@
+{
+  "modelVersion": "0.1.0",
+  "dataSeed": 20261201,
+  "synthetic": true,
+  "smoothDays": 3,
+  "labelHorizonDays": 7,
+  "scoringDays": [
+    14,
+    21,
+    28,
+    35,
+    42,
+    49,
+    56,
+    63,
+    70,
+    77,
+    84
+  ],
+  "thresholds": {
+    "watch": 0.01912,
+    "elevated": 0.104851,
+    "urgent": 0.195746
+  },
+  "cohort": {
+    "mothers": 5000,
+    "days": 84,
+    "scoringRows": 55000,
+    "split_mothers": {
+      "train": 3000,
+      "val": 1000,
+      "test": 1000
+    },
+    "class_mix": {
+      "stable": 0.5254,
+      "baby_blues_resolving": 0.1838,
+      "gradual_decline": 0.148,
+      "anxious_predominant": 0.0856,
+      "acute": 0.0572
+    },
+    "episode_by_day84": 0.2306,
+    "row_positive_rate": 0.1426,
+    "checkin_rate": 0.569,
+    "voice_users": 0.6138,
+    "wearable": 0.3616,
+    "epds13_rule_vs_episode": {
+      "sensitivity": 0.8049,
+      "specificity": 0.9283
+    }
+  },
+  "test": {
+    "lightgbm": {
+      "n": 11000,
+      "prevalence": 0.1402,
+      "auroc": 0.9692,
+      "auprc": 0.9189,
+      "brier": 0.0315,
+      "threshold": 0.1049,
+      "accuracy": 0.9197,
+      "sensitivity": 0.9137,
+      "specificity": 0.9207,
+      "ppv": 0.6526,
+      "npv": 0.985,
+      "confusion": {
+        "tp": 1409,
+        "fp": 750,
+        "fn": 133,
+        "tn": 8708
+      }
+    },
+    "logreg": {
+      "n": 11000,
+      "prevalence": 0.1402,
+      "auroc": 0.9674,
+      "auprc": 0.9123,
+      "brier": 0.0331,
+      "threshold": 0.0911,
+      "accuracy": 0.8971,
+      "sensitivity": 0.917,
+      "specificity": 0.8938,
+      "ppv": 0.5848,
+      "npv": 0.9851,
+      "confusion": {
+        "tp": 1414,
+        "fp": 1004,
+        "fn": 128,
+        "tn": 8454
+      }
+    },
+    "lightgbm_pre_detection_subset": {
+      "n": 9553,
+      "prevalence": 0.0612,
+      "auroc": 0.9418,
+      "auprc": 0.7625,
+      "brier": 0.0262,
+      "threshold": 0.1049,
+      "accuracy": 0.9271,
+      "sensitivity": 0.8068,
+      "specificity": 0.935,
+      "ppv": 0.4474,
+      "npv": 0.9867,
+      "confusion": {
+        "tp": 472,
+        "fp": 583,
+        "fn": 113,
+        "tn": 8385
+      }
+    },
+    "logreg_pre_detection_subset": {
+      "n": 9553,
+      "prevalence": 0.0612,
+      "auroc": 0.9385,
+      "auprc": 0.7489,
+      "brier": 0.0272,
+      "threshold": 0.0911,
+      "accuracy": 0.9054,
+      "sensitivity": 0.8239,
+      "specificity": 0.9107,
+      "ppv": 0.3757,
+      "npv": 0.9875,
+      "confusion": {
+        "tp": 482,
+        "fp": 801,
+        "fn": 103,
+        "tn": 8167
+      }
+    },
+    "tier_distribution": {
+      "negatives": {
+        "low": 0.5949,
+        "watch": 0.3258,
+        "elevated": 0.0383,
+        "urgent": 0.041
+      },
+      "positives": {
+        "low": 0.0227,
+        "watch": 0.0636,
+        "elevated": 0.0337,
+        "urgent": 0.88
+      }
+    }
+  },
+  "ablation": [
+    {
+      "model": "EPDS only",
+      "n_features": 18,
+      "auroc": 0.9375,
+      "auprc": 0.8122,
+      "sensitivity": 0.8995,
+      "specificity": 0.805,
+      "ppv": 0.4293,
+      "brier": 0.0512,
+      "pre_detection_auroc": 0.876
+    },
+    {
+      "model": "+ text",
+      "n_features": 34,
+      "auroc": 0.9438,
+      "auprc": 0.8358,
+      "sensitivity": 0.8962,
+      "specificity": 0.84,
+      "ppv": 0.4774,
+      "brier": 0.0468,
+      "pre_detection_auroc": 0.885
+    },
+    {
+      "model": "+ voice",
+      "n_features": 41,
+      "auroc": 0.9462,
+      "auprc": 0.8457,
+      "sensitivity": 0.8911,
+      "specificity": 0.8506,
+      "ppv": 0.493,
+      "brier": 0.0449,
+      "pre_detection_auroc": 0.8921
+    },
+    {
+      "model": "+ drift (baseline deviation)",
+      "n_features": 68,
+      "auroc": 0.9644,
+      "auprc": 0.9037,
+      "sensitivity": 0.9222,
+      "specificity": 0.9,
+      "ppv": 0.6005,
+      "brier": 0.0336,
+      "pre_detection_auroc": 0.9335
+    },
+    {
+      "model": "all (+ ratings, engagement, wearable)",
+      "n_features": 103,
+      "auroc": 0.9707,
+      "auprc": 0.9157,
+      "sensitivity": 0.9222,
+      "specificity": 0.9247,
+      "ppv": 0.6664,
+      "brier": 0.03,
+      "pre_detection_auroc": 0.9457
+    }
+  ],
+  "lead_time": {
+    "definition": "lead = (first day weekly EPDS total >= 13) - (first day model tier >= elevated, counted from the start of her latent decline); positive = our system earlier. Mothers whose EPDS never reached 13 within 84 days are excluded from lead stats and counted separately.",
+    "gradual_decline": {
+      "model_elevated": {
+        "n_mothers_with_epds13": 96,
+        "n_flagged": 96,
+        "never_flagged": 0,
+        "median_days": 17.0,
+        "iqr_days": [
+          10.75,
+          27.5
+        ],
+        "pct_flagged_earlier": 0.9583,
+        "pct_flagged_7plus_days_earlier": 0.8646
+      },
+      "model_elevated_2_consecutive_days": {
+        "n_mothers_with_epds13": 96,
+        "n_flagged": 96,
+        "never_flagged": 0,
+        "median_days": 15.5,
+        "iqr_days": [
+          9.75,
+          26.0
+        ],
+        "pct_flagged_earlier": 0.9479,
+        "pct_flagged_7plus_days_earlier": 0.8542
+      },
+      "drift_detector_only": {
+        "n_mothers_with_epds13": 96,
+        "n_flagged": 96,
+        "never_flagged": 0,
+        "median_days": 9.0,
+        "iqr_days": [
+          2.0,
+          18.25
+        ],
+        "pct_flagged_earlier": 0.7812,
+        "pct_flagged_7plus_days_earlier": 0.6562
+      },
+      "pct_flagged_before_decline_began": 0.1818,
+      "episodes_never_reaching_epds13": 36,
+      "of_those_flagged_by_model": 36
+    },
+    "all_episodes": {
+      "model_elevated": {
+        "n_mothers_with_epds13": 185,
+        "n_flagged": 184,
+        "never_flagged": 1,
+        "median_days": 12.0,
+        "iqr_days": [
+          5.0,
+          20.25
+        ],
+        "pct_flagged_earlier": 0.8967,
+        "pct_flagged_7plus_days_earlier": 0.712
+      }
+    }
+  },
+  "false_alarms": {
+    "non_episode_mothers_ever_elevated_days14_84": 0.4597,
+    "non_episode_mother_days_elevated": 0.0807,
+    "non_episode_mothers_ever_drift_flag": 0.426,
+    "by_class_ever_elevated": {
+      "stable": 0.4847,
+      "baby_blues_resolving": 0.2804,
+      "anxious_predominant": 0.7609,
+      "gradual_decline": 1.0
+    }
+  },
+  "false_negatives": {
+    "n_fn_rows": 133,
+    "n_positive_rows": 1542,
+    "n_fn_mothers": 108,
+    "rule_groups": {
+      "pre-onset: episode had not started yet at scoring time": 103,
+      "borderline: signals present but weak": 23,
+      "masked / minimised text ('fine', 'all ok')": 3,
+      "sparse engagement (<30% check-ins in last 14 days)": 2,
+      "ratings + EPDS only (no text or voice)": 1,
+      "no recent weekly questionnaire (>13 days)": 1
+    },
+    "by_class": {
+      "acute": 51,
+      "gradual_decline": 51,
+      "anxious_predominant": 20,
+      "baby_blues_resolving": 11
+    },
+    "kmeans_clusters": [
+      {
+        "cluster": 0,
+        "n": 39,
+        "median_days_until_onset": 4.0,
+        "median_checkin_rate14": 0.571,
+        "mean_texts14": 3.28,
+        "mean_masked14": 0.1,
+        "pct_no_voice": 0.308,
+        "pct_no_wearable": 0.0,
+        "top_class": "acute",
+        "pct_low_literacy": 0.41
+      },
+      {
+        "cluster": 1,
+        "n": 37,
+        "median_days_until_onset": 4.0,
+        "median_checkin_rate14": 0.714,
+        "mean_texts14": 6.57,
+        "mean_masked14": 0.78,
+        "pct_no_voice": 0.243,
+        "pct_no_wearable": 0.892,
+        "top_class": "acute",
+        "pct_low_literacy": 0.0
+      },
+      {
+        "cluster": 2,
+        "n": 56,
+        "median_days_until_onset": 5.0,
+        "median_checkin_rate14": 0.5,
+        "mean_texts14": 2.96,
+        "mean_masked14": 0.21,
+        "pct_no_voice": 0.429,
+        "pct_no_wearable": 1.0,
+        "top_class": "gradual_decline",
+        "pct_low_literacy": 0.393
+      },
+      {
+        "cluster": 3,
+        "n": 1,
+        "median_days_until_onset": 4.0,
+        "median_checkin_rate14": 0.571,
+        "mean_texts14": 2.0,
+        "mean_masked14": 0.0,
+        "pct_no_voice": 0.0,
+        "pct_no_wearable": 1.0,
+        "top_class": "acute",
+        "pct_low_literacy": 1.0
+      }
+    ],
+    "pct_no_voice": 0.3383,
+    "pct_no_wearable": 0.6767,
+    "pct_low_literacy": 0.2932
+  },
+  "fairness": {
+    "overall_sensitivity": 0.9137,
+    "overall_specificity": 0.9207,
+    "by_attribute": {
+      "language": {
+        "groups": [
+          {
+            "group": "en",
+            "n_rows": 2717,
+            "n_pos": 414,
+            "sensitivity": 0.9106,
+            "specificity": 0.9053,
+            "sens_gap_vs_overall_pts": -0.3,
+            "spec_gap_vs_overall_pts": -1.5
+          },
+          {
+            "group": "hi",
+            "n_rows": 3113,
+            "n_pos": 384,
+            "sensitivity": 0.8854,
+            "specificity": 0.9311,
+            "sens_gap_vs_overall_pts": -2.8,
+            "spec_gap_vs_overall_pts": 1.0
+          },
+          {
+            "group": "hinglish",
+            "n_rows": 2475,
+            "n_pos": 311,
+            "sensitivity": 0.926,
+            "specificity": 0.9182,
+            "sens_gap_vs_overall_pts": 1.2,
+            "spec_gap_vs_overall_pts": -0.2
+          },
+          {
+            "group": "kn",
+            "n_rows": 2695,
+            "n_pos": 433,
+            "sensitivity": 0.933,
+            "specificity": 0.9262,
+            "sens_gap_vs_overall_pts": 1.9,
+            "spec_gap_vs_overall_pts": 0.5
+          }
+        ],
+        "max_sens_gap_pts": 4.8,
+        "max_spec_gap_pts": 2.6,
+        "flag_gap_gt_5pts": false
+      },
+      "age_band": {
+        "groups": [
+          {
+            "group": "20-24",
+            "n_rows": 3520,
+            "n_pos": 413,
+            "sensitivity": 0.8814,
+            "specificity": 0.9237,
+            "sens_gap_vs_overall_pts": -3.2,
+            "spec_gap_vs_overall_pts": 0.3
+          },
+          {
+            "group": "25-29",
+            "n_rows": 3421,
+            "n_pos": 520,
+            "sensitivity": 0.925,
+            "specificity": 0.9286,
+            "sens_gap_vs_overall_pts": 1.1,
+            "spec_gap_vs_overall_pts": 0.8
+          },
+          {
+            "group": "30-34",
+            "n_rows": 2145,
+            "n_pos": 310,
+            "sensitivity": 0.9226,
+            "specificity": 0.903,
+            "sens_gap_vs_overall_pts": 0.9,
+            "spec_gap_vs_overall_pts": -1.8
+          },
+          {
+            "group": "35+",
+            "n_rows": 880,
+            "n_pos": 117,
+            "sensitivity": 0.9145,
+            "specificity": 0.9279,
+            "sens_gap_vs_overall_pts": 0.1,
+            "spec_gap_vs_overall_pts": 0.7
+          },
+          {
+            "group": "<20",
+            "n_rows": 1034,
+            "n_pos": 182,
+            "sensitivity": 0.9396,
+            "specificity": 0.9143,
+            "sens_gap_vs_overall_pts": 2.6,
+            "spec_gap_vs_overall_pts": -0.6
+          }
+        ],
+        "max_sens_gap_pts": 5.8,
+        "max_spec_gap_pts": 2.6,
+        "flag_gap_gt_5pts": true
+      },
+      "rural": {
+        "groups": [
+          {
+            "group": "False",
+            "n_rows": 4884,
+            "n_pos": 697,
+            "sensitivity": 0.9082,
+            "specificity": 0.9226,
+            "sens_gap_vs_overall_pts": -0.6,
+            "spec_gap_vs_overall_pts": 0.2
+          },
+          {
+            "group": "True",
+            "n_rows": 6116,
+            "n_pos": 845,
+            "sensitivity": 0.9183,
+            "specificity": 0.9192,
+            "sens_gap_vs_overall_pts": 0.5,
+            "spec_gap_vs_overall_pts": -0.2
+          }
+        ],
+        "max_sens_gap_pts": 1.0,
+        "max_spec_gap_pts": 0.3,
+        "flag_gap_gt_5pts": false
+      },
+      "literacy": {
+        "groups": [
+          {
+            "group": "high",
+            "n_rows": 3322,
+            "n_pos": 487,
+            "sensitivity": 0.9014,
+            "specificity": 0.9309,
+            "sens_gap_vs_overall_pts": -1.2,
+            "spec_gap_vs_overall_pts": 1.0
+          },
+          {
+            "group": "low",
+            "n_rows": 3619,
+            "n_pos": 524,
+            "sensitivity": 0.9256,
+            "specificity": 0.885,
+            "sens_gap_vs_overall_pts": 1.2,
+            "spec_gap_vs_overall_pts": -3.6
+          },
+          {
+            "group": "med",
+            "n_rows": 4059,
+            "n_pos": 531,
+            "sensitivity": 0.9134,
+            "specificity": 0.9439,
+            "sens_gap_vs_overall_pts": -0.0,
+            "spec_gap_vs_overall_pts": 2.3
+          }
+        ],
+        "max_sens_gap_pts": 2.4,
+        "max_spec_gap_pts": 5.9,
+        "flag_gap_gt_5pts": true
+      }
+    }
+  },
+  "robustness": [
+    {
+      "condition": "baseline (training generator)",
+      "lgbm_auroc": 0.9692,
+      "lgbm_sens": 0.9137,
+      "lgbm_spec": 0.9207,
+      "lr_auroc": 0.9674,
+      "lr_sens": 0.917,
+      "epds13_rule_sens": 0.5558,
+      "epds13_rule_spec": 0.9796
+    },
+    {
+      "condition": "noise x1.5",
+      "lgbm_auroc": 0.9584,
+      "lgbm_sens": 0.9176,
+      "lgbm_spec": 0.871,
+      "lr_auroc": 0.9584,
+      "lr_sens": 0.9215,
+      "epds13_rule_sens": 0.5538,
+      "epds13_rule_spec": 0.9791
+    },
+    {
+      "condition": "noise x2.0",
+      "lgbm_auroc": 0.9473,
+      "lgbm_sens": 0.9189,
+      "lgbm_spec": 0.8051,
+      "lr_auroc": 0.9344,
+      "lr_sens": 0.9053,
+      "epds13_rule_sens": 0.5947,
+      "epds13_rule_spec": 0.9621
+    },
+    {
+      "condition": "+30% missingness",
+      "lgbm_auroc": 0.9564,
+      "lgbm_sens": 0.9125,
+      "lgbm_spec": 0.8864,
+      "lr_auroc": 0.9595,
+      "lr_sens": 0.9261,
+      "epds13_rule_sens": 0.511,
+      "epds13_rule_spec": 0.9837
+    },
+    {
+      "condition": "+60% missingness",
+      "lgbm_auroc": 0.92,
+      "lgbm_sens": 0.823,
+      "lgbm_spec": 0.8803,
+      "lr_auroc": 0.9276,
+      "lr_sens": 0.9125,
+      "epds13_rule_sens": 0.4073,
+      "epds13_rule_spec": 0.9833
+    },
+    {
+      "condition": "effects x0.7 (generator shift)",
+      "lgbm_auroc": 0.95,
+      "lgbm_sens": 0.8106,
+      "lgbm_spec": 0.9561,
+      "lr_auroc": 0.9476,
+      "lr_sens": 0.8191,
+      "epds13_rule_sens": 0.2555,
+      "epds13_rule_spec": 0.9969
+    },
+    {
+      "condition": "+30% masked text",
+      "lgbm_auroc": 0.9692,
+      "lgbm_sens": 0.9125,
+      "lgbm_spec": 0.927,
+      "lr_auroc": 0.968,
+      "lr_sens": 0.9157,
+      "epds13_rule_sens": 0.596,
+      "epds13_rule_spec": 0.982
+    },
+    {
+      "condition": "combined: noise x1.5, +30% missing, effects x0.8, +20% masked",
+      "lgbm_auroc": 0.932,
+      "lgbm_sens": 0.8567,
+      "lgbm_spec": 0.8529,
+      "lr_auroc": 0.9336,
+      "lr_sens": 0.8813,
+      "epds13_rule_sens": 0.3437,
+      "epds13_rule_spec": 0.9901
+    }
+  ],
+  "safety_classifier": {
+    "n": 12456,
+    "n_crisis": 3492,
+    "threshold": 0.4203,
+    "heldout_template_recall": 0.9502,
+    "heldout_template_specificity": 0.8575,
+    "heldout_template_ppv": 0.7221,
+    "recall_by_variant": {
+      "en": 0.9889,
+      "hi_deva": 0.9227,
+      "hi_rom": 0.9345,
+      "kn_rom": 0.9306,
+      "kn_script": 0.9349
+    },
+    "specificity_by_variant": {
+      "en": 0.8189,
+      "hi_deva": 0.7743,
+      "hi_rom": 0.9122,
+      "kn_rom": 0.8682,
+      "kn_script": 0.8825
+    }
+  },
+  "top_features_gain": {
+    "drift_max_cp": 0.3791,
+    "drift_mood_cp": 0.111,
+    "epds_total": 0.051,
+    "rat_mood_7": 0.0304,
+    "drift_n_signals": 0.0266,
+    "drift_energy_cp": 0.0231,
+    "rat_energy_7": 0.0208,
+    "drift_voice_z": 0.0148,
+    "rat_mood_3": 0.013,
+    "epds_i2": 0.013,
+    "epds_i1": 0.0108,
+    "epds_i7": 0.0102,
+    "rat_sleep_7": 0.0101,
+    "eng_n_total": 0.01,
+    "drift_voice_cp": 0.0098
+  },
+  "created_at": "2026-12-01T05:36:09+00:00",
+  "runtime_sec": 54.3
+}

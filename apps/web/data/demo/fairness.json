@@ -1,0 +1,167 @@
+{
+ "modelVersion": "0.1.0",
+ "synthetic": true,
+ "generatedAt": "2026-12-01T05:36:09+00:00",
+ "unit": "test-set scoring rows (mother x scoring day), LightGBM at the 'elevated' threshold",
+ "note": "Region is reported as setting (rural/urban); the simulator has no finer geography. Gap flag = max-min difference > 5 percentage points.",
+ "overall": {
+  "sensitivity": 0.9137,
+  "specificity": 0.9207
+ },
+ "byAttribute": {
+  "language": {
+   "groups": [
+    {
+     "group": "en",
+     "n": 2717,
+     "positives": 414,
+     "sensitivity": 0.9106,
+     "specificity": 0.9053,
+     "sensGapPts": -0.3,
+     "specGapPts": -1.5
+    },
+    {
+     "group": "hi",
+     "n": 3113,
+     "positives": 384,
+     "sensitivity": 0.8854,
+     "specificity": 0.9311,
+     "sensGapPts": -2.8,
+     "specGapPts": 1.0
+    },
+    {
+     "group": "hinglish",
+     "n": 2475,
+     "positives": 311,
+     "sensitivity": 0.926,
+     "specificity": 0.9182,
+     "sensGapPts": 1.2,
+     "specGapPts": -0.2
+    },
+    {
+     "group": "kn",
+     "n": 2695,
+     "positives": 433,
+     "sensitivity": 0.933,
+     "specificity": 0.9262,
+     "sensGapPts": 1.9,
+     "specGapPts": 0.5
+    }
+   ],
+   "maxSensGapPts": 4.8,
+   "maxSpecGapPts": 2.6,
+   "flagged": false
+  },
+  "ageBand": {
+   "groups": [
+    {
+     "group": "20-24",
+     "n": 3520,
+     "positives": 413,
+     "sensitivity": 0.8814,
+     "specificity": 0.9237,
+     "sensGapPts": -3.2,
+     "specGapPts": 0.3
+    },
+    {
+     "group": "25-29",
+     "n": 3421,
+     "positives": 520,
+     "sensitivity": 0.925,
+     "specificity": 0.9286,
+     "sensGapPts": 1.1,
+     "specGapPts": 0.8
+    },
+    {
+     "group": "30-34",
+     "n": 2145,
+     "positives": 310,
+     "sensitivity": 0.9226,
+     "specificity": 0.903,
+     "sensGapPts": 0.9,
+     "specGapPts": -1.8
+    },
+    {
+     "group": "35+",
+     "n": 880,
+     "positives": 117,
+     "sensitivity": 0.9145,
+     "specificity": 0.9279,
+     "sensGapPts": 0.1,
+     "specGapPts": 0.7
+    },
+    {
+     "group": "<20",
+     "n": 1034,
+     "positives": 182,
+     "sensitivity": 0.9396,
+     "specificity": 0.9143,
+     "sensGapPts": 2.6,
+     "specGapPts": -0.6
+    }
+   ],
+   "maxSensGapPts": 5.8,
+   "maxSpecGapPts": 2.6,
+   "flagged": true
+  },
+  "setting": {
+   "groups": [
+    {
+     "group": "urban",
+     "n": 4884,
+     "positives": 697,
+     "sensitivity": 0.9082,
+     "specificity": 0.9226,
+     "sensGapPts": -0.6,
+     "specGapPts": 0.2
+    },
+    {
+     "group": "rural",
+     "n": 6116,
+     "positives": 845,
+     "sensitivity": 0.9183,
+     "specificity": 0.9192,
+     "sensGapPts": 0.5,
+     "specGapPts": -0.2
+    }
+   ],
+   "maxSensGapPts": 1.0,
+   "maxSpecGapPts": 0.3,
+   "flagged": false
+  },
+  "literacy": {
+   "groups": [
+    {
+     "group": "high",
+     "n": 3322,
+     "positives": 487,
+     "sensitivity": 0.9014,
+     "specificity": 0.9309,
+     "sensGapPts": -1.2,
+     "specGapPts": 1.0
+    },
+    {
+     "group": "low",
+     "n": 3619,
+     "positives": 524,
+     "sensitivity": 0.9256,
+     "specificity": 0.885,
+     "sensGapPts": 1.2,
+     "specGapPts": -3.6
+    },
+    {
+     "group": "med",
+     "n": 4059,
+     "positives": 531,
+     "sensitivity": 0.9134,
+     "specificity": 0.9439,
+     "sensGapPts": -0.0,
+     "specGapPts": 2.3
+    }
+   ],
+   "maxSensGapPts": 2.4,
+   "maxSpecGapPts": 5.9,
+   "flagged": true
+  }
+ }
+}
