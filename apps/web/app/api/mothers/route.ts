@@ -21,15 +21,20 @@ const Body = z.object({
   pin: z.string().regex(/^\d{4}$/).optional(), // ASHA shared-device PIN
   discreetMode: z.boolean().optional(),
   consent: ConsentScopes,
+  /** "self" = mother onboarding in /mom; "asha" = assisted enrolment (requires an ASHA session). */
+  enrolledBy: z.enum(["self", "asha"]).default("self"),
 });
 
 export async function POST(req: Request) {
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return zodError(parsed.error);
   const b = parsed.data;
-  const session = await getSession();
-  const viaAsha = session?.role === "asha";
-  if (session && !viaAsha && session.role !== "mother") return error(403, "forbidden");
+  const existing = await getSession();
+  // Self-enrolment never depends on whatever staff/demo session this browser happens to hold
+  // (e.g. after visiting /demo or /clinic): it creates the mother and switches the cookie to her.
+  const viaAsha = b.enrolledBy === "asha";
+  if (viaAsha && existing?.role !== "asha") return error(403, "asha_session_required");
+  const session = viaAsha ? existing : null;
 
   const wrapped = newWrappedDataKey();
   const pseudoId = `mm_${randomBytes(6).toString("hex")}`;

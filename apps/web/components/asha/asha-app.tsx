@@ -215,7 +215,8 @@ function Enrol({ online, onBack, onDone }: { online: boolean; onBack: () => void
   const tCommon = useTranslations("common");
   const { speak } = useSpeech();
   const [step, setStep] = React.useState<"form" | "pin" | "pin2" | "consent">("form");
-  const [f, setF] = React.useState({ name: "", locale: "hi" as Loc, ageBand: "25-29", weeks: 2, region: "rural", literacy: "low" });
+  const uiLocale = useLocale() as Loc;
+  const [f, setF] = React.useState({ name: "", locale: uiLocale, ageBand: "25-29", weeks: 2, region: "rural", literacy: "low" });
   const [pin, setPin] = React.useState("");
   const [pin2, setPin2] = React.useState("");
   const [err, setErr] = React.useState<string | null>(null);
@@ -296,6 +297,7 @@ function Enrol({ online, onBack, onDone }: { online: boolean; onBack: () => void
                 literacyProxy: f.literacy,
                 deliveryDate: delivery,
                 pin,
+                enrolledBy: "asha",
                 consent: { questionnaire: !!consent.questionnaire, textJournal: !!consent.textJournal, voiceFeatures: !!consent.voiceFeatures, transcripts: false, wearable: false, shareSnippets: !!consent.shareSnippets, research: false, trustedContact: !!consent.trustedContact },
               }),
             }).catch(() => null);
@@ -524,7 +526,8 @@ function CheckIn({ m, go }: { m: AshaMother; go: (s: Screen) => void }) {
 /* ---------------- weekly EPDS (assisted, read aloud) ---------------- */
 function Epds({ m, go }: { m: AshaMother; go: (s: Screen) => void }) {
   const t = useTranslations("asha.epds");
-  const form = EPDS_FORMS[m.locale] ?? EPDS_FORMS.en;
+  const [qLocale, setQLocale] = React.useState<Loc>((m.locale as Loc) in EPDS_FORMS ? (m.locale as Loc) : "en");
+  const form = EPDS_FORMS[qLocale];
   const { speak } = useSpeech();
   const [i, setI] = React.useState(0);
   const [answers, setAnswers] = React.useState<number[]>([]);
@@ -542,6 +545,19 @@ function Epds({ m, go }: { m: AshaMother; go: (s: Screen) => void }) {
       <Back onClick={() => (i ? setI(i - 1) : go({ k: "mother", m }))} label={t("back")} />
       <p className="text-footnote font-semibold uppercase tracking-[0.08em] text-ink-muted">{t("of", { n: i + 1, total: form.items.length })}</p>
       {!form.validated && <p className="mt-1 text-caption text-honey-ink">{t("unvalidated")}</p>}
+      <div className="mt-3 flex gap-2" role="group" aria-label="Question language">
+        {([["en", "English"], ["hi", "हिन्दी"], ["kn", "ಕನ್ನಡ"]] as const).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            onClick={() => setQLocale(k)}
+            aria-pressed={qLocale === k}
+            className={cn("min-h-11 rounded-full px-4 text-callout ring-1", qLocale === k ? "bg-ink text-ink-inverse ring-ink" : "bg-surface-raised text-ink ring-border")}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <p className="mt-3 text-subhead text-ink-muted" lang={form.locale}>
         {form.stem}
       </p>

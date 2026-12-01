@@ -135,7 +135,7 @@ export default function OrbCanvas({
     <div ref={wrap} className="absolute inset-0">
       <Canvas
         frameloop={visible ? "always" : "never"}
-        dpr={lowPower ? [1, 1.25] : [1, 1.75]}
+        dpr={lowPower ? [1, 1.25] : [1, 1.5]}
         gl={{ antialias: !lowPower, alpha: true, powerPreference: "low-power" }}
         camera={{ position: [0, 0, 3.9], fov: 40 }}
         style={{ background: "transparent" }}
@@ -145,7 +145,7 @@ export default function OrbCanvas({
           mood={mood}
           amplitudeRef={amplitudeRef}
           getAmplitude={getAmplitude}
-          detail={lowPower ? 24 : 56}
+          detail={lowPower ? 16 : 28}
           palette={palette}
         />
       </Canvas>

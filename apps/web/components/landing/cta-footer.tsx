@@ -6,7 +6,7 @@ import Link from "next/link";
 import * as React from "react";
 import { Logo } from "../brand/logo";
 import { HELPLINES } from "../crisis/crisis-support";
-import { Orb } from "../orb/orb";
+import { OrbFallback } from "../orb/orb-fallback";
 import { cn } from "../ui/cn";
 import { SplitWords } from "./split";
 
@@ -33,7 +33,8 @@ export function CtaSection() {
           className="group relative isolate flex min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl bg-ink p-8 text-ink-inverse sm:p-10"
         >
           <div className="pointer-events-none absolute -right-20 -top-24 -z-10 size-[340px] sm:size-[400px] transition-transform duration-1000 ease-out group-hover:scale-110 motion-reduce:transform-none">
-            <Orb mood="listening" />
+            {/* CSS orb: avoids a second WebGL context on the landing page */}
+            <OrbFallback size={400} mood="listening" />
           </div>
           <span className="grid size-16 place-items-center rounded-full bg-[#f6f1ea] text-[#2a1b2e] transition-transform duration-500 ease-spring group-hover:scale-110 motion-reduce:transform-none">
             <Play className="size-6 translate-x-0.5 fill-current" />
