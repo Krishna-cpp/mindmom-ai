@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * One command: `pnpm up`
+ * One command: `pnpm start:all`  (not `pnpm up` — that is a pnpm built-in alias for `pnpm update`)
  *  1. creates apps/web/.env from .env.example with fresh keys (if missing)
  *  2. starts Docker-free Postgres (embedded) on :54329
  *  3. applies the Prisma schema + append-only audit trigger (idempotent)

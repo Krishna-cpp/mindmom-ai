@@ -17,7 +17,7 @@ Needs **Node 20+**, **pnpm 9** and **Python 3.11**. Docker is not needed.
 
 ```bash
 pnpm install
-pnpm up        # .env with fresh keys → local Postgres :54329 → schema + audit trigger → demo seed → ML :8000 → web :3000
+pnpm start:all # .env with fresh keys → local Postgres :54329 → schema + audit trigger → demo seed → ML :8000 → web :3000
 ```
 
 Then open http://localhost:3000 for the **landing** page, plus:
@@ -39,7 +39,7 @@ Without the ML service, the app still runs. The safety layer, crisis flow and de
 
 Useful commands:
 ```bash
-pnpm --filter web test        # unit + integration + red-team (needs Postgres from `pnpm up` or `pnpm --filter web localdb`)
+pnpm --filter web test        # unit + integration + red-team (needs Postgres from `pnpm start:all` or `pnpm --filter web localdb`)
 pnpm --filter web redteam     # regenerates tests/redteam/RESULTS.md
 pnpm --filter web demo:reset  # reset demo: 60-mother cohort + Ananya / Meera / Lakshmi
 cd services/ml && python -m pytest -q
