@@ -15,6 +15,8 @@
 
 Needs **Node 20+**, **pnpm 9** and **Python 3.11**. Docker is not needed.
 
+> **Windows:** clone to a short path (e.g. `C:\src\mindmom`). Embedded Postgres keeps its files deep inside `node_modules`, and a long checkout path exceeds the 260-character MAX_PATH limit (`extension "plpgsql" is not available`). `pnpm start:all` detects this and stops with a clear message.
+
 ```bash
 pnpm install
 pnpm start:all # .env with fresh keys → local Postgres :54329 → schema + audit trigger → demo seed → ML :8000 → web :3000

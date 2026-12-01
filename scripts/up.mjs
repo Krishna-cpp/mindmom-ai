@@ -52,6 +52,12 @@ function ensureEnv() {
 }
 
 async function main() {
+  // Windows MAX_PATH (260): embedded Postgres' extension files sit ~110 chars deep in node_modules,
+  // so a long checkout path makes initdb fail with 'extension "plpgsql" is not available'.
+  if (sh && root.length > 140) {
+    console.error(`[up] Your checkout path is ${root.length} characters long. On Windows, embedded Postgres needs it under ~140.\n[up] Clone to a shorter path (e.g. C:\\src\\mindmom) or enable Win32 long paths, then retry.`);
+    process.exit(1);
+  }
   ensureEnv();
   const dbAlreadyUp = await waitPort(54329, 300).then(() => true, () => false);
   if (!dbAlreadyUp) run("pnpm", ["localdb"], web, "db");
