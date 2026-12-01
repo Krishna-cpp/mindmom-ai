@@ -54,6 +54,44 @@ describe("ASHA assignment enforcement", () => {
     expect(rows.every((r) => (r.meta as { reason: string }).reason === "not_assigned")).toBe(true);
   });
 
+  it.runIf(!!process.env.DATABASE_URL)("help-now FAILS OPEN for an unassigned ASHA: urgent alert + override audit, nothing else written", async () => {
+    if (!dbUp) return;
+    const counts = async () =>
+      Promise.all([
+        prisma.checkIn.count({ where: { motherId } }),
+        prisma.epdsResponse.count({ where: { motherId } }),
+        prisma.riskScore.count({ where: { motherId } }),
+        prisma.consentRecord.count({ where: { motherId } }),
+      ]);
+    const before = await counts();
+    const { handleHelpNow } = await import("../services/help-now");
+    const r = await handleHelpNow(ashaB, motherId);
+    expect(r.status).toBe(201);
+    if (r.status !== 201) return;
+    expect(r.body.override).toBe(true);
+    const alert = await prisma.alert.findUniqueOrThrow({ where: { id: r.body.alertId } });
+    expect(alert.kind).toBe("hard_crisis");
+    expect(Math.round((alert.slaDueAt.getTime() - alert.createdAt.getTime()) / 60_000)).toBe(15);
+    const ov = await prisma.auditLog.findFirst({ where: { action: "unassigned_crisis_override", actorId: ashaB.uid, entityId: motherId } });
+    expect(ov).not.toBeNull();
+    expect((ov!.meta as { review: string }).review).toBe("required");
+    expect(await counts()).toEqual(before); // no check-in, EPDS, score or consent written
+    // check-ins / EPDS from the same unassigned ASHA stay forbidden
+    expect(await authorizeMother(ashaB, motherId, "checkins", { roles: ["mother", "asha"] })).toBe(false);
+    expect(await authorizeMother(ashaB, motherId, "epds", { roles: ["mother", "asha"] })).toBe(false);
+  });
+
+  it.runIf(!!process.env.DATABASE_URL)("help-now: assigned ASHA has no override; non-ASHA strangers are still 403; unknown mother 404", async () => {
+    if (!dbUp) return;
+    const { handleHelpNow } = await import("../services/help-now");
+    const a = await handleHelpNow(ashaA, motherId);
+    expect(a.status).toBe(201);
+    if (a.status === 201) expect(a.body.override).toBe(false);
+    expect((await handleHelpNow({ uid: "x", role: "mother", motherId: "someone-else" }, motherId)).status).toBe(403);
+    expect((await handleHelpNow(null, motherId)).status).toBe(403);
+    expect((await handleHelpNow(ashaB, "no-such-mother")).status).toBe(404);
+  });
+
   it.runIf(!!process.env.DATABASE_URL)("mothers only reach themselves; clinicians are not allowed on these mother-side routes", async () => {
     if (!dbUp) return;
     expect(await authorizeMother({ uid: "m", role: "mother", motherId }, motherId, "epds", { roles: ["mother", "asha"] })).toBe(true);

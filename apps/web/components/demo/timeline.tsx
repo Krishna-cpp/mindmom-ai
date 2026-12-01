@@ -242,10 +242,14 @@ export function Timeline({
         </svg>
 
         {/* labelled milestone pins */}
-        <Pin show={reached(ms.firstWatch) && ms.firstWatch !== ms.firstElevated} x={ms.firstWatch ? x(ms.firstWatch) : 0} tone="watch" label={labels.firstWatch} sub={`d${ms.firstWatch}`} low />
-        <Pin show={reached(ms.firstElevated)} x={ms.firstElevated ? x(ms.firstElevated) : 0} tone="elevated" label={labels.firstElevated} sub={`d${ms.firstElevated}`} />
-        <Pin show={reached(ms.firstEpds13) && ms.firstEpds13 !== ms.crisisDay} x={ms.firstEpds13 ? x(ms.firstEpds13) : 0} tone="lilac" label={labels.epds13} sub={`d${ms.firstEpds13}`} />
-        <Pin show={reached(ms.crisisDay)} x={ms.crisisDay ? x(ms.crisisDay) : 0} tone="urgent" label={labels.crisis} sub={`d${ms.crisisDay}`} />
+        {layoutPins([
+          { key: "watch", show: reached(ms.firstWatch) && ms.firstWatch !== ms.firstElevated, day: ms.firstWatch, tone: "watch", label: labels.firstWatch, preferLow: true },
+          { key: "elevated", show: reached(ms.firstElevated), day: ms.firstElevated, tone: "elevated", label: labels.firstElevated },
+          { key: "epds13", show: reached(ms.firstEpds13) && ms.firstEpds13 !== ms.crisisDay, day: ms.firstEpds13, tone: "lilac", label: labels.epds13 },
+          { key: "crisis", show: reached(ms.crisisDay), day: ms.crisisDay, tone: "urgent", label: labels.crisis },
+        ], x).map((p) => (
+          <Pin key={p.key} show x={p.x} tone={p.tone} label={p.label} sub={`d${p.day}`} low={p.low} />
+        ))}
 
         <AnimatePresence>
           {showBracket && (
@@ -293,6 +297,33 @@ const PIN_TONE = {
   urgent: "bg-tier-urgent-soft text-tier-urgent ring-tier-urgent/50",
   lilac: "bg-lilac-soft text-lilac-ink ring-lilac/50",
 } as const;
+
+interface PinSpec {
+  key: string;
+  show: boolean;
+  day: number | null;
+  tone: keyof typeof PIN_TONE;
+  label: string;
+  preferLow?: boolean;
+}
+
+/** Greedy two-row layout: a pin drops to the other row whenever its label would overlap a neighbour's. */
+export function layoutPins(specs: PinSpec[], x: (d: number) => number) {
+  const est = (s: PinSpec) => (s.label.length + 4) * 7 + 18; // approx label width in px at 12px font
+  const rows: Record<"top" | "low", number> = { top: -Infinity, low: -Infinity }; // right edge of last pin per row
+  return specs
+    .filter((s) => s.show && s.day != null)
+    .map((s) => ({ ...s, day: s.day!, x: x(s.day!) }))
+    .sort((a, b) => a.x - b.x)
+    .map((p) => {
+      const half = est(p) / 2;
+      const order: ("top" | "low")[] = p.preferLow ? ["low", "top"] : ["top", "low"];
+      const fit = order.find((r) => p.x - half > rows[r] + 6);
+      const row = fit ?? (rows.top <= rows.low ? "top" : "low");
+      rows[row] = p.x + half;
+      return { ...p, low: row === "low" };
+    });
+}
 
 function Pin({ show, x, tone, label, sub, low }: { show: boolean; x: number; tone: keyof typeof PIN_TONE; label: string; sub: string; low?: boolean }) {
   return (

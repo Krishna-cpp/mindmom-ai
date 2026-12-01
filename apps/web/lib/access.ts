@@ -13,7 +13,7 @@ export async function authorizeMother(
   s: Session | null,
   motherId: string,
   route: string,
-  opts: { roles?: Session["role"][]; staffPerm?: Permission } = {},
+  opts: { roles?: Session["role"][]; staffPerm?: Permission; auditDenial?: boolean } = {},
 ): Promise<boolean> {
   const roles = opts.roles;
   let ok = false;
@@ -32,7 +32,7 @@ export async function authorizeMother(
       reason = "missing_permission";
     }
   }
-  if (!ok) {
+  if (!ok && opts.auditDenial !== false) {
     const m = await prisma.mother.findUnique({ where: { id: motherId }, select: { pseudoId: true } }).catch(() => null);
     await audit({
       actorId: s?.uid ?? "anonymous",
