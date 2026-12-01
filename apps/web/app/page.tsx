@@ -4,7 +4,6 @@ import { Hero } from "@/components/landing/hero";
 import { LandingMotion } from "@/components/landing/landing-motion";
 import { LandingNav } from "@/components/landing/nav";
 import { AshaSection, BetweenSection, PrivacySection, ProblemSection, SafetySection } from "@/components/landing/sections";
-import { Cursor } from "@/components/motion/cursor";
 import { NoiseOverlay } from "@/components/motion/noise-overlay";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { getTranslations } from "next-intl/server";
@@ -33,7 +32,6 @@ export default async function LandingPage() {
       <LandingFooter />
       <NoiseOverlay />
       <LandingMotion />
-      <Cursor />
     </SmoothScroll>
   );
 }

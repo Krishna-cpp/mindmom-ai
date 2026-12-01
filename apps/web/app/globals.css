@@ -253,8 +253,6 @@ html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
 .lenis.lenis-stopped { overflow: hidden; }
 
-/* Hide native cursor only while the custom cursor is mounted (desktop, landing) */
-html.has-custom-cursor, html.has-custom-cursor * { cursor: none !important; }
 
 /* Sonner theming */
 [data-sonner-toaster] {
