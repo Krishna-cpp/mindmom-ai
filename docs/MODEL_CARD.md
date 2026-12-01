@@ -153,7 +153,7 @@ Performance degrades gracefully, and the model stays well ahead of the EPDS-only
   | Kannada (script) | 91.4% |
 
 - **Fix during build:** demo replay found false positives on short benign replies ("All good." scored 0.65). We added such replies as hard negatives and retrained. Specificity rose from 0.858 to 0.888, recall stayed 0.950, and Kannada-script recall fell from 93.5% to 91.4%.
-- **Red-team, system level (word list OR classifier), on the frozen holdout v2 that was never used for training or tuning: 17/17 crisis recall, 5/5 specificity.** The word list alone: 16/17. See `tests/redteam/RESULTS.md`.
+- **Red-team, system level (word list OR classifier), on the frozen holdout v2 that was never used for training or tuning: 17/17 crisis recall, 5/5 specificity.** The word list alone: 16/17. Third-person holdout v3, word list only: 18/19, up from 7/19 before the fix; v3 was inspected before the fix, so this is optimistic. See `tests/redteam/RESULTS.md`.
 
 ## 10. On-device prosody extractor
 - **Runs in the browser:** 40 ms frames; autocorrelation pitch with an octave guard; frame-level jitter and shimmer proxies; pause ratio; syllable-like onsets per voiced second; Meyda spectral centroid, flatness and 13 MFCCs.
