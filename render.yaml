@@ -3,6 +3,7 @@
 services:
   - type: web
     name: mindmom-ml
+    region: singapore
     runtime: python
     plan: free
     rootDir: services/ml
@@ -15,6 +16,7 @@ services:
 
   - type: web
     name: mindmom-web
+    region: singapore
     runtime: node
     plan: free
     # No corepack: Node 22.11's bundled corepack fails npm's rotated signing key ("Cannot find matching keyid").
