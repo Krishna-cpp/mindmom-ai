@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;background:transparent}
+  svg{display:block}
+  text{font-family:Arial,Helvetica,sans-serif;fill:#fff}
+  .t{font-size:32px;font-weight:700}
+  .s{font-size:24px;fill:#C9C9D1}
+  .lab{font-size:20px;font-weight:700;fill:#ED2024;letter-spacing:2px}
+  .box{fill:#1B1B21;stroke:#3A3A44;stroke-width:2}
+  .red{fill:#2A0C0D;stroke:#ED2024;stroke-width:3}
+  .arrow{stroke:#9A9AA6;stroke-width:4;fill:none;marker-end:url(#ah)}
+  .rarrow{stroke:#ED2024;stroke-width:4;fill:none;marker-end:url(#rh);stroke-dasharray:12 8}
+</style></head><body>
+<svg width="1760" height="820" viewBox="0 0 1760 820" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="ah" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#9A9AA6"/></marker>
+    <marker id="rh" markerUnits="userSpaceOnUse" markerWidth="22" markerHeight="22" refX="20" refY="11" orient="auto"><path d="M0,0 L22,11 L0,22 z" fill="#ED2024"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1760" height="820" rx="36" fill="#0E0E12"/>
+
+  <text x="40" y="58" class="lab">SCREENING PATH</text>
+  <!-- row 1 -->
+  <rect class="box" x="40"   y="85" width="300" height="190" rx="22"/>
+  <text x="64" y="140" class="t">Check-in</text>
+  <text x="64" y="180" class="s">Mother app (PWA)</text>
+  <text x="64" y="212" class="s">or ASHA-assisted,</text>
+  <text x="64" y="244" class="s">works offline</text>
+
+  <rect class="box" x="400"  y="85" width="320" height="190" rx="22"/>
+  <text x="424" y="140" class="t">On the phone</text>
+  <text x="424" y="180" class="s">Voice → 26 numbers</text>
+  <text x="424" y="212" class="s">(raw audio never sent)</text>
+  <text x="424" y="244" class="s">+ crisis-word check</text>
+
+  <rect class="box" x="780"  y="85" width="330" height="190" rx="22"/>
+  <text x="804" y="140" class="t">ML scoring</text>
+  <text x="804" y="180" class="s">LightGBM + calibration</text>
+  <text x="804" y="212" class="s">Drift vs HER baseline</text>
+  <text x="804" y="244" class="s">BOCPD/CUSUM + SHAP</text>
+
+  <rect class="box" x="1170" y="85" width="250" height="190" rx="22"/>
+  <text x="1194" y="140" class="t">Risk tier</text>
+  <text x="1194" y="180" class="s">Low · Watch</text>
+  <text x="1194" y="212" class="s">Elevated · Urgent</text>
+  <text x="1194" y="244" class="s">(staff only)</text>
+
+  <rect class="box" x="1480" y="85" width="240" height="190" rx="22"/>
+  <text x="1504" y="140" class="t">Clinician</text>
+  <text x="1504" y="180" class="s">Triage queue,</text>
+  <text x="1504" y="212" class="s">why flagged,</text>
+  <text x="1504" y="244" class="s">refer · audit</text>
+
+  <path class="arrow" d="M340,180 L392,180"/>
+  <path class="arrow" d="M720,180 L772,180"/>
+  <path class="arrow" d="M1110,180 L1162,180"/>
+  <path class="arrow" d="M1420,180 L1472,180"/>
+
+  <!-- FHIR -->
+  <rect class="box" x="1480" y="330" width="240" height="150" rx="22"/>
+  <text x="1504" y="385" class="t">Hospital</text>
+  <text x="1504" y="425" class="s">FHIR R4 export</text>
+  <text x="1504" y="457" class="s">(pseudonymous)</text>
+  <path class="arrow" d="M1600,275 L1600,322"/>
+
+  <!-- safety bypass -->
+  <text x="40" y="560" class="lab">SAFETY PATH · BYPASSES THE AI</text>
+  <rect class="red" x="400" y="585" width="460" height="190" rx="22"/>
+  <text x="424" y="640" class="t">Hard trigger</text>
+  <text x="424" y="680" class="s">Self-harm answer (EPDS item 10),</text>
+  <text x="424" y="712" class="s">crisis words, or "help now" —</text>
+  <text x="424" y="744" class="s">deterministic, works offline</text>
+
+  <rect class="red" x="920" y="585" width="500" height="190" rx="22"/>
+  <text x="944" y="640" class="t">Help in one tap</text>
+  <text x="944" y="680" class="s">Tele-MANAS <tspan fill="#ED2024" font-weight="700">14416</tspan> · Emergency <tspan fill="#ED2024" font-weight="700">112</tspan></text>
+  <text x="944" y="712" class="s">Urgent alert to on-call,</text>
+  <text x="944" y="744" class="s"><tspan fill="#ED2024" font-weight="700">15-min</tspan> review deadline</text>
+
+  <path class="rarrow" d="M560,275 L560,577"/>
+  <path class="rarrow" d="M860,680 L912,680"/>
+  <path class="rarrow" d="M1420,680 L1744,680 L1744,180 L1722,180"/>
+  <text x="1480" y="650" class="s" style="fill:#ED2024;font-weight:700">urgent alert →</text>
+</svg>
+</body></html>
