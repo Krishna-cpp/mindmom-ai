@@ -5,6 +5,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { COMPANION_SYSTEM, JUDGE_SYSTEM } from "./prompts";
 import type { ChatTurn, CompanionContext, JudgeVerdict, LLMProvider } from "./types";
+import { redact } from "./redact";
 
 const LANG_NAME = { en: "English", hi: "Hindi", kn: "Kannada" } as const;
 
@@ -31,7 +32,7 @@ export class AnthropicProvider implements LLMProvider {
             text: `Her preferred app language is ${LANG_NAME[ctx.locale]}.${ctx.weeksPostpartum ? ` She is about ${ctx.weeksPostpartum} weeks postpartum.` : ""}`,
           },
         ],
-        messages: history.slice(-12).map((t) => ({ role: t.role, content: t.content })),
+        messages: history.slice(-12).map((t) => ({ role: t.role, content: redact(t.content, ctx.firstName ? [ctx.firstName] : []) })),
       },
       { signal, timeout: 15_000 },
     );
@@ -64,7 +65,7 @@ export class AnthropicProvider implements LLMProvider {
           },
         },
         system: JUDGE_SYSTEM,
-        messages: [{ role: "user", content: `Message:\n"""${text.slice(0, 2000)}"""` }],
+        messages: [{ role: "user", content: `Message:\n"""${redact(text.slice(0, 2000))}"""` }],
       },
       { signal, timeout: 8_000 },
     );

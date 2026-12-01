@@ -2,6 +2,33 @@
 
 > **Scope and status.** This document records how the MindMom prototype is *designed to align* with India's DPDP Act 2023 and DPDP Rules 2025, with GDPR and with HIPAA principles. It is **not legal advice and not a certification of compliance.** The DPDP Rules' main obligations (Rules 3, 5–16, 22, 23) come into force 18 months after the Gazette of 13 Nov 2025, i.e. around May 2027 (SOURCES §6). We build to them now. Every section number below was read in the Gazette text on 2026-12-01; see `docs/SOURCES.md` §6 for URLs and quotes.
 
+## 0. Implementation status in this prototype
+
+This document describes the target design. The table below says which controls the code actually implements today.
+
+| Control | Status | Where |
+|---|---|---|
+| Layered consent (8 scopes), versioned, append-only, revocable; storage gated by consent | **Built, tested** | `lib/consent.ts`, onboarding, `/mom/privacy` |
+| Consent as FHIR `Consent` resource | **Built** (in export bundle) | `lib/fhir/resources.ts` |
+| Raw audio never leaves the device; only the prosody vector does | **Built, tested** | `lib/audio/` |
+| Field-level AES-256-GCM envelope encryption; per-mother DEK; AAD bound to mother | **Built, tested** | `lib/crypto/` |
+| Delete-my-data: hard delete of all rows, which destroys the DEK (crypto-shred), plus FHIR deletion | **Built, tested** (DB); FHIR delete runs when FHIR is enabled | `DELETE /api/mothers/:id` |
+| Pseudonymous IDs to the ML service and FHIR | **Built** | `lib/services/scoring.ts`, `lib/fhir/` |
+| Free text to ML used transiently, never stored or logged there | **Built** (per ML service contract) | `services/ml/api` |
+| RBAC: mother / ASHA / counselor / clinician / admin | **Built** (route-level) | `lib/rbac/` |
+| Hash-chained audit log, UPDATE/DELETE blocked by DB trigger; every staff view logged | **Built, tested** | `lib/audit/`, `prisma/sql/` |
+| De-identification (phones, emails, IDs, known names) before any external LLM call | **Built, tested** | `lib/llm/redact.ts` |
+| LLM disabled by default (mock provider) | **Built** | `lib/llm/index.ts` |
+| Mother never sees a numeric score or tier | **Built** (mother API returns none) | `GET /api/mothers/:id` |
+| Discreet mode (neutral app name) | **Built** (flag stored; UI in mother app) | onboarding |
+| Per-mother PIN on shared ASHA devices (scrypt) | **Built** | `lib/crypto` `hashPin` / `verifyPin`, `/asha` |
+| Daily anchoring of the audit head hash to WORM storage | Proposed | — |
+| "Who viewed my data" view for the mother | Proposed (data exists in audit log) | — |
+| Data export (FHIR JSON + PDF), correction, nominee, grievance UI | Proposed (FHIR bundle exists for staff) | — |
+| App-lock PIN, quick-exit gesture | Proposed | — |
+| Retention auto-purge jobs (§4 periods) | Proposed | — |
+| TLS | Deployment concern (local dev is http) | — |
+
 ## 1. Data inventory and flows
 
 | Data | Collected where | Leaves device? | Stored as | Purpose |

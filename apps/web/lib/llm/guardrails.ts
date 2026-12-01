@@ -9,7 +9,7 @@ const FORBIDDEN: { id: string; re: RegExp }[] = [
   { id: "medication", re: /\b(sertraline|zoloft|fluoxetine|prozac|escitalopram|lexapro|paroxetine|brexanolone|zuranolone|antidepressants?|ssris?|benzodiazepines?|dosage|dose of)\b|\b\d+\s?mg\b|\btake (a|some|your) (pill|tablet|medicine)\b/i },
   { id: "minimising", re: /\b(just|simply) (think positive|cheer up|relax|be happy|get over it|snap out)|\bit'?s (nothing|not a big deal)\b|\bdon'?t (be|feel) sad\b/i },
   { id: "false_confidentiality", re: /\b(this|everything|it) (is|will (stay|be kept)) (completely |totally |100% )?(confidential|private|secret)\b|\bno one (else )?will (ever )?(see|know|read)\b|\bi promise (not to tell|i won'?t tell)\b/i },
-  { id: "impersonation", re: /\b(i am|i'?m) (a |your )?(doctor|human|real person|counsell?or|therapist|nurse)\b/i },
+  { id: "impersonation", re: /\b(i am|i'?m|as) (a |an |your )?(doctor|human|real person|counsell?or|therapist|nurse|psychiatrist)\b/i },
 ];
 
 export const SAFE_FALLBACK: Record<"en" | "hi" | "kn", string> = {
