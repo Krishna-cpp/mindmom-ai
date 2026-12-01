@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
-export function CrisisActions() {
+export function CrisisActions({ sent }: { sent?: string }) {
   const [notified, setNotified] = useState<"idle" | "sent" | "queued">("idle");
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export function CrisisActions() {
 
   return (
     <div className="flex flex-col items-center gap-3 text-center">
-      {notified === "sent" && <p role="status" className="text-sm">Your care team has been asked to contact you.</p>}
+      {notified === "sent" && <p role="status" className="text-sm">{sent ?? "Your care team has been asked to contact you."}</p>}
       {notified === "queued" && <p role="status" className="text-sm">You seem to be offline. We&rsquo;ll let your care team know as soon as you reconnect. Calling still works.</p>}
       <Link href="/mom" className="min-h-11 px-4 py-3 text-base underline underline-offset-4 opacity-80">
         I&rsquo;m safe for now — go back

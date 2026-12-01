@@ -47,7 +47,7 @@ test("onboarding → text check-in → EPDS item 10 'Hardly ever' lands on /cris
   await page.getByTestId("epds-submit").click();
 
   await page.waitForURL(/\/crisis/);
-  await expect(page.getByRole("heading", { name: /not alone/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /carry this alone/i })).toBeVisible();
   // never shows a score
   await expect(page.getByText(/score/i)).toHaveCount(0);
 });

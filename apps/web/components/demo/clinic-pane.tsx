@@ -161,7 +161,7 @@ export function ClinicFrame({ motherId, nonce }: { motherId: string | null; nonc
           <ExternalLink className="size-3.5" />
         </a>
       </header>
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-bg">
+      <div className="relative min-h-[440px] flex-1 overflow-hidden bg-bg">
         {ok === false ? (
           <div className="grid h-full place-items-center p-8 text-center">
             <div>
