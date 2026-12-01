@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import * as React from "react";
 import { Logo, LogoMark } from "../brand/logo";
-import { CrisisButton } from "../crisis/crisis-support";
+import { CrisisButton, HELPLINES } from "../crisis/crisis-support";
 import { LocaleSwitcher } from "../i18n/locale-switcher";
 import { LargeTitleHeader } from "../ios/large-title";
 import { GroupedList, ListRow } from "../ios/list";
@@ -524,7 +524,7 @@ function MotherPhoneDemo() {
             </Card>
           </div>
           <GroupedList header="Support" footer="Calls are free and confidential, 24×7.">
-            <ListRow icon={<Phone />} title="Tele-MANAS" value="14416" href="tel:14416" />
+            <ListRow icon={<Phone />} title="Tele-MANAS" value={HELPLINES.teleManas.display} href={`tel:${HELPLINES.teleManas.tel}`} />
             <ListRow icon={<HeartHandshake />} iconTone="lilac" title="Ask my care team to call" onClick={() => toast("Requested")} />
           </GroupedList>
           <GroupedList header="You">

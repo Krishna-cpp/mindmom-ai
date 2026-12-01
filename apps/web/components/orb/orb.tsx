@@ -40,7 +40,7 @@ let cached: Capability | null = null;
  *   <div className="size-[60vmin]"><Orb /></div>
  */
 export function Orb({ amplitude = 0, getAmplitude, mood = "calm", size = "100%", className, forceFallback, label }: OrbProps) {
-  const reduce = useReducedMotion();
+  const reduceRaw = useReducedMotion();
   const [cap, setCap] = React.useState<Capability | null>(null);
   const [ready, setReady] = React.useState(false);
 
@@ -48,6 +48,8 @@ export function Orb({ amplitude = 0, getAmplitude, mood = "calm", size = "100%",
     if (!cached) cached = detect();
     setCap(cached);
   }, []);
+  // only trust reduced-motion after mount (server has no media query) to avoid hydration mismatch
+  const reduce = cap ? !!reduceRaw : false;
 
   const dim = typeof size === "number" ? `${size}px` : size;
   const useGL = !!cap?.webgl && !reduce && !forceFallback;

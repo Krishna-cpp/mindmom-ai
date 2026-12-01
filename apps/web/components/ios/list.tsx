@@ -7,7 +7,7 @@ import { cn } from "../ui/cn";
  * GroupedList + ListRow — iOS "inset grouped" settings list.
  *
  * <GroupedList header="Support" footer="Calls are free and confidential.">
- *   <ListRow icon={<Phone/>} title="Tele-MANAS" detail="14416" href="tel:14416" />
+ *   <ListRow icon={<Phone/>} title="Tele-MANAS" value={HELPLINES.teleManas.display} href={`tel:${HELPLINES.teleManas.tel}`} />
  *   <ListRow title="Language" value="हिन्दी" onClick={…} />
  * </GroupedList>
  */

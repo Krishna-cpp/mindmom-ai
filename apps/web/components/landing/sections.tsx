@@ -3,6 +3,7 @@
 import { HeartHandshake, Lock, Mic, Phone, ShieldCheck, Siren, Users, Volume2, WifiOff } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
+import { HELPLINES } from "../crisis/crisis-support";
 import { PhoneFrame } from "../ios/phone-frame";
 import { OrbFallback } from "../orb/orb-fallback";
 import { cn } from "../ui/cn";
@@ -286,7 +287,7 @@ export function SafetySection() {
                       <span className="block text-headline font-semibold">{tc("teleManas.name")}</span>
                       <span className="block text-footnote opacity-85">{tc("teleManas.desc")}</span>
                     </span>
-                    <span className="rounded-pill bg-white/90 px-3 py-1.5 text-footnote font-semibold text-[#2a1b2e]">14416</span>
+                    <span className="rounded-pill bg-white/90 px-3 py-1.5 text-footnote font-semibold text-[#2a1b2e]">{HELPLINES.teleManas.display}</span>
                   </div>
                   <div className="flex items-center gap-4 rounded-lg bg-surface-sunken p-4">
                     <span className="grid size-11 place-items-center rounded-pill bg-surface-raised text-accent">
@@ -296,7 +297,7 @@ export function SafetySection() {
                       <span className="block text-headline font-semibold">{tc("emergency.name")}</span>
                       <span className="block text-footnote text-ink-muted">{tc("emergency.desc")}</span>
                     </span>
-                    <span className="rounded-pill bg-ink px-3 py-1.5 text-footnote font-semibold text-ink-inverse">112</span>
+                    <span className="rounded-pill bg-ink px-3 py-1.5 text-footnote font-semibold text-ink-inverse">{HELPLINES.emergency.display}</span>
                   </div>
                   <div className="mt-1 rounded-lg bg-lilac-soft p-4 text-center text-subhead font-medium text-lilac-ink">
                     {tc("careTeam")}
