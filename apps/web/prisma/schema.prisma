@@ -1,0 +1,192 @@
+// MindMom AI — data model. Sensitive free text is stored only as *Enc fields
+// (AES-256-GCM, per-mother data key wrapped by MASTER_KEY). ML sees pseudoId only.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  mother
+  asha
+  counselor
+  clinician
+  admin
+}
+
+enum RiskTier {
+  low
+  watch
+  elevated
+  urgent
+}
+
+enum AlertKind {
+  hard_crisis
+  elevated
+  drift
+  watch
+}
+
+enum AlertStatus {
+  open
+  acknowledged
+  reviewed
+  escalated
+}
+
+model User {
+  id          String   @id @default(cuid())
+  role        Role
+  displayName String
+  createdAt   DateTime @default(now())
+  mothers     Mother[] @relation("AshaMothers")
+  actions     Action[]
+}
+
+model Mother {
+  id                String          @id @default(cuid())
+  pseudoId          String          @unique
+  displayNameEnc    String
+  locale            String          @default("en")
+  ageBand           String
+  region            String // rural | urban
+  literacyProxy     String // low | medium | high
+  deliveryDate      DateTime
+  ashaId            String?
+  asha              User?           @relation("AshaMothers", fields: [ashaId], references: [id])
+  pinHash           String?
+  discreetMode      Boolean         @default(false)
+  trustedContactEnc String?
+  dataKeyWrapped    String // envelope-encrypted per-mother data key; destroyed on delete
+  persona           String? // demo persona tag
+  createdAt         DateTime        @default(now())
+  consents          ConsentRecord[]
+  checkIns          CheckIn[]
+  epds              EpdsResponse[]
+  scores            RiskScore[]
+  alerts            Alert[]
+}
+
+model ConsentRecord {
+  id            String    @id @default(cuid())
+  motherId      String
+  mother        Mother    @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  version       String
+  scopes        Json
+  grantedAt     DateTime  @default(now())
+  revokedAt     DateTime?
+  fhirConsentId String?
+
+  @@index([motherId, grantedAt])
+}
+
+model CheckIn {
+  id            String           @id @default(cuid())
+  motherId      String
+  mother        Mother           @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  at            DateTime
+  mode          String // text | voice | asha
+  mood          Int?
+  sleep         Int?
+  energy        Int?
+  textEnc       String?
+  transcriptEnc String?
+  prosody       Json?
+  wearable      Json?
+  textFeatures  Json?
+  source        String           @default("device")
+  clientId      String?          @unique
+  syncedAt      DateTime         @default(now())
+  snippets      EvidenceSnippet[]
+
+  @@index([motherId, at])
+}
+
+model EpdsResponse {
+  id                   String   @id @default(cuid())
+  motherId             String
+  mother               Mother   @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  at                   DateTime
+  items                Int[]
+  total                Int
+  anxietySub           Int
+  item10               Int
+  locale               String
+  translationValidated Boolean
+
+  @@index([motherId, at])
+}
+
+model RiskScore {
+  id           String   @id @default(cuid())
+  motherId     String
+  mother       Mother   @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  at           DateTime
+  probability  Float
+  ciLow        Float
+  ciHigh       Float
+  tier         RiskTier
+  modelVersion String
+  explanations Json
+  drift        Json
+
+  @@index([motherId, at])
+}
+
+model Alert {
+  id        String      @id @default(cuid())
+  motherId  String
+  mother    Mother      @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  kind      AlertKind
+  trigger   Json // { firedBy: [...], summary }
+  status    AlertStatus @default(open)
+  createdAt DateTime    @default(now())
+  slaDueAt  DateTime
+  reviewedAt DateTime?
+  actions   Action[]
+
+  @@index([status, kind, createdAt])
+}
+
+model Action {
+  id        String   @id @default(cuid())
+  alertId   String
+  alert     Alert    @relation(fields: [alertId], references: [id], onDelete: Cascade)
+  type      String
+  payload   Json?
+  actorId   String
+  actor     User     @relation(fields: [actorId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model EvidenceSnippet {
+  id             String   @id @default(cuid())
+  checkInId      String
+  checkIn        CheckIn  @relation(fields: [checkInId], references: [id], onDelete: Cascade)
+  textEnc        String
+  consentVersion String
+  createdAt      DateTime @default(now())
+}
+
+/// Append-only, hash-chained. UPDATE/DELETE blocked by trigger (prisma/sql/audit_append_only.sql).
+/// motherRef is the pseudoId; on deletion the row is kept as a tombstone with no PII.
+model AuditLog {
+  id        BigInt   @id @default(autoincrement())
+  at        DateTime @default(now())
+  actorId   String
+  role      String
+  action    String
+  entity    String
+  entityId  String
+  motherRef String?
+  meta      Json?
+  hashPrev  String
+  hash      String   @unique
+
+  @@index([motherRef])
+}

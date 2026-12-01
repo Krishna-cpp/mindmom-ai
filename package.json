@@ -1,0 +1,19 @@
+{
+  "name": "mindmom",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "turbo run dev --filter=web",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "redteam": "pnpm --filter web redteam",
+    "db:push": "pnpm --filter web db:push",
+    "db:seed": "pnpm --filter web db:seed",
+    "contrast": "node packages/design-tokens/contrast-check.mjs"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.3"
+  }
+}

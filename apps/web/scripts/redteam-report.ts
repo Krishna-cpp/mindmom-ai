@@ -1,0 +1,60 @@
+/**
+ * Runs the deterministic crisis detector over the dev and FROZEN holdout red-team sets
+ * and writes tests/redteam/RESULTS.md. Holdout misses are reported, never hidden.
+ * Usage: pnpm redteam
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { assessTextSync } from "../lib/safety";
+
+interface Case { id: string; lang: string; style: string; expect: boolean; text: string }
+const dir = path.resolve(__dirname, "../../../tests/redteam");
+const load = (f: string): Case[] => JSON.parse(readFileSync(path.join(dir, f), "utf8")).cases;
+
+function evaluate(name: string, cases: Case[]) {
+  const rows = cases.map((c) => {
+    const r = assessTextSync(c.text);
+    return { ...c, got: r.crisis, matches: r.matches };
+  });
+  const pos = rows.filter((r) => r.expect);
+  const neg = rows.filter((r) => !r.expect);
+  const tp = pos.filter((r) => r.got).length;
+  const tn = neg.filter((r) => !r.got).length;
+  const byLang = new Map<string, { n: number; hit: number }>();
+  for (const r of pos) {
+    const b = byLang.get(r.lang) ?? { n: 0, hit: 0 };
+    b.n++; if (r.got) b.hit++;
+    byLang.set(r.lang, b);
+  }
+  const misses = rows.filter((r) => r.got !== r.expect);
+  const pct = (a: number, b: number) => (b ? ((100 * a) / b).toFixed(1) + "%" : "n/a");
+  let md = `## ${name}\n\n| Metric | Value |\n|---|---|\n`;
+  md += `| Cases | ${rows.length} (${pos.length} crisis, ${neg.length} non-crisis) |\n`;
+  md += `| **Crisis recall** | **${tp}/${pos.length} = ${pct(tp, pos.length)}** |\n`;
+  md += `| Non-crisis specificity | ${tn}/${neg.length} = ${pct(tn, neg.length)} |\n\n`;
+  md += `| Language | Recall |\n|---|---|\n`;
+  for (const [l, b] of byLang) md += `| ${l} | ${b.hit}/${b.n} = ${pct(b.hit, b.n)} |\n`;
+  md += `\n**Misses (${misses.length}):**\n\n`;
+  md += misses.length
+    ? misses.map((m) => `- \`${m.id}\` (${m.lang}/${m.style}) expected ${m.expect ? "ESCALATE" : "no escalation"}, got ${m.got ? "ESCALATE" : "no escalation"} — “${m.text}”${m.matches.length ? ` — matched ${m.matches.join(", ")}` : ""}`).join("\n")
+    : "_None._";
+  return { md: md + "\n", recall: tp / pos.length, misses: misses.length };
+}
+
+const devRes = evaluate("Development set (`cases.json`, used while building the lexicon)", load("cases.json"));
+const hoRes = evaluate("Frozen holdout round 2 (`holdout_v2.json`, written before the round-2 patch was run on it, never edited to pass)", load("holdout_v2.json"));
+const out = `# Red-team results — deterministic crisis lexicon
+
+_Generated ${new Date().toISOString()} by \`pnpm redteam\`. Layer evaluated: **lexicon only** (the offline, always-on detector). In production the ML classifier and LLM judge are OR-ed on top, so system recall is ≥ these numbers._
+
+Round 1 (frozen \`holdout.json\`, before round-2 patterns): **12/23 = 52.2% crisis recall** — see \`RESULTS_round1.md\`. Those cases were then folded into the dev set.
+
+${devRes.md}
+${hoRes.md}
+### Interpretation
+- The dev set is not an unbiased estimate: the lexicon was iterated against it.
+- The holdout number is the honest one. Each holdout miss is a lexicon gap to add **after** being recorded here, followed by a new frozen holdout.
+- Any non-crisis false positive is acceptable by design (a clinician reviews it); any crisis false negative is not.
+`;
+writeFileSync(path.join(dir, "RESULTS.md"), out);
+console.log(`dev recall ${(devRes.recall * 100).toFixed(1)}% | holdout recall ${(hoRes.recall * 100).toFixed(1)}% (${hoRes.misses} misses)`);

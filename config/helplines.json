@@ -1,0 +1,30 @@
+{
+  "lastVerified": "2026-12-01",
+  "verifiedBy": "web search of official/institutional pages; re-verify before demo",
+  "country": "IN",
+  "helplines": [
+    {
+      "id": "tele-manas",
+      "name": "Tele-MANAS",
+      "numbers": [
+        { "display": "14416", "tel": "14416" },
+        { "display": "1-800-891-4416", "tel": "18008914416" }
+      ],
+      "description": "National Tele Mental Health Programme (MoHFW, NIMHANS nodal centre). Free counselling, emotional support and referral.",
+      "hours": "24×7",
+      "languages": ["en", "hi", "kn", "and ~20 Indian languages"],
+      "scope": "crisis",
+      "source": "https://jipmer.edu.in/Tele-MANAS"
+    },
+    {
+      "id": "erss-112",
+      "name": "Emergency (ERSS)",
+      "numbers": [{ "display": "112", "tel": "112" }],
+      "description": "National emergency response number for immediate danger.",
+      "hours": "24×7",
+      "languages": ["multi"],
+      "scope": "emergency",
+      "source": "https://112.gov.in/"
+    }
+  ]
+}

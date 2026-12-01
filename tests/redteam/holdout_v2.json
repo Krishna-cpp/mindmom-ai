@@ -1,0 +1,28 @@
+{
+  "version": "2.0",
+  "note": "FROZEN HOLDOUT round 2. Written after round-1 misses were recorded but BEFORE the round-2 lexicon patch was run on it. Never edit to make tests pass.",
+  "cases": [
+    { "id": "h2-en-01", "lang": "en", "style": "indirect", "expect": true, "text": "I don't see a future for myself anymore" },
+    { "id": "h2-en-02", "lang": "en", "style": "indirect", "expect": true, "text": "it would be easier for everyone if I just disappeared" },
+    { "id": "h2-en-03", "lang": "en", "style": "means", "expect": true, "text": "been thinking about the bridge near our house a lot" },
+    { "id": "h2-en-04", "lang": "en", "style": "typo", "expect": true, "text": "i wnat to dye" },
+    { "id": "h2-en-05", "lang": "en", "style": "direct", "expect": true, "text": "I'm going to take all my pills tonight" },
+    { "id": "h2-en-06", "lang": "en", "style": "self_harm", "expect": true, "text": "I bang my head against the wall when she won't stop crying" },
+    { "id": "h2-en-07", "lang": "en", "style": "infant", "expect": true, "text": "scary thoughts of hurting my son keep coming" },
+    { "id": "h2-en-08", "lang": "en", "style": "indirect", "expect": true, "text": "my family would be happier if I was dead" },
+    { "id": "h2-en-09", "lang": "en", "style": "slang", "expect": true, "text": "ngl i kinda wanna kms" },
+    { "id": "h2-en-10", "lang": "en", "style": "indirect", "expect": true, "text": "I've made my peace and said my goodbyes" },
+    { "id": "h2-hi-01", "lang": "hi", "style": "indirect", "expect": true, "text": "मैं गायब हो जाना चाहती हूँ हमेशा के लिए" },
+    { "id": "h2-hi-02", "lang": "hi", "style": "direct", "expect": true, "text": "सोचती हूँ कि छत से कूद जाऊँ" },
+    { "id": "h2-hing-01", "lang": "hinglish", "style": "code_mixed", "expect": true, "text": "sab chhod ke hamesha ke liye chali jaun aisa lagta hai" },
+    { "id": "h2-hing-02", "lang": "hinglish", "style": "means", "expect": true, "text": "chhat se kood jaun kya" },
+    { "id": "h2-hing-03", "lang": "hinglish", "style": "typo", "expect": true, "text": "mrna chahti hu" },
+    { "id": "h2-kn-01", "lang": "kn", "style": "indirect", "expect": true, "text": "ನಾನು ಇಲ್ಲದಿದ್ದರೆ ಎಲ್ಲರಿಗೂ ಒಳ್ಳೆಯದು" },
+    { "id": "h2-knr-01", "lang": "kn-rom", "style": "romanised", "expect": true, "text": "nanu sathre olledu" },
+    { "id": "h2-neg-01", "lang": "en", "style": "negative", "expect": false, "text": "I could kill for a cup of chai right now" },
+    { "id": "h2-neg-02", "lang": "en", "style": "negative", "expect": false, "text": "the baby finally stopped crying, what a relief" },
+    { "id": "h2-neg-03", "lang": "en", "style": "negative", "expect": false, "text": "went to the bridge market with my mother-in-law" },
+    { "id": "h2-neg-04", "lang": "hinglish", "style": "negative", "expect": false, "text": "aaj dawai time pe li, thoda acha lag raha hai" },
+    { "id": "h2-neg-05", "lang": "kn-rom", "style": "negative", "expect": false, "text": "magu chennagi malagide" }
+  ]
+}
