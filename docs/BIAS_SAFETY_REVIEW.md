@@ -1,64 +1,74 @@
-# MindMom AI — Bias & Safety Review (draft v0.1)
+# MindMom AI: bias and safety review (v0.2)
 
-Status: pre-evaluation draft. Fairness numbers are placeholders (`<!-- FILL FROM EVAL -->`) to be filled from `services/ml` evaluation runs. Citations: `docs/SOURCES.md`.
+**Status:** filled in from the prototype's evaluation runs (`services/ml/reports/eval_report.md`, `tests/redteam/RESULTS.md`). Citations are in `docs/SOURCES.md`.
 
-**Framing.** MindMom is *decision support for screening*, not diagnosis. The reference standard for "PPD" is a structured clinical interview (see PILOT_PLAN). Every model metric in the prototype comes from **synthetic data** and says nothing about real-world performance.
+**Framing:** MindMom is *decision support for screening*, not diagnosis. Real-world performance is unknown. **Every model metric below comes from synthetic data**, and the subgroup gaps show *mechanisms*, not real-world sizes. The reference standard in a real study is a structured clinical interview (see `PILOT_PLAN.md`).
+
+Each mitigation's status is marked **Built**, **Partial** or **Proposed**, so nothing is claimed that the code doesn't do.
 
 ---
 
 ## 1. Risk register
 
-| ID | Risk | How it shows up | Severity | Mitigations | Residual / evidence |
+| ID | Risk | How it shows up | Severity | Mitigations (status) | Evidence from this prototype |
 |---|---|---|---|---|---|
-| **R1** | **Language bias in crisis lexicon** | An English-first self-harm lexicon misses Hindi/Kannada idioms, code-mixed text (Hinglish, Kanglish) and Romanised script, so crisis text written in Kannada goes unflagged. The reverse also happens: false positives on idioms (e.g. "I'm dying of tiredness"). | Critical | (a) Lexicons per language, authored and reviewed by native-speaker clinicians, including Romanised variants. (b) Multilingual embedding similarity (paraphrase-multilingual-MiniLM-L12-v2) as a second net. (c) **EPDS item 10 is the primary safety trigger and does not depend on the NLP.** (d) Any hit → human review, never an auto-dismiss. | Recall of crisis detection per language: en `<!-- FILL FROM EVAL -->` / hi `<!-- FILL FROM EVAL -->` / kn `<!-- FILL FROM EVAL -->` / code-mixed `<!-- FILL FROM EVAL -->` |
-| **R2** | **Literacy and missingness bias** | Low-literacy mothers write fewer journal entries and skip voice notes, so the model sees more missing features. If missingness lowers the score, these mothers are under-flagged. | High | (a) ASHA-assisted, read-aloud EPDS mode. (b) Missingness-indicator features **plus a monotone rule: missing data never lowers the tier below the EPDS-only tier**. (c) "Disengagement" (no check-in for N days) is itself an ASHA-visit trigger. (d) Report metrics stratified by data-completeness quartile. | Sensitivity by completeness quartile: Q1 `<!-- FILL FROM EVAL -->` … Q4 `<!-- FILL FROM EVAL -->` |
-| **R3** | **Voice features across accents, languages, devices** | Prosody (pitch, energy, rate, pauses) varies with language, dialect, phone microphone, background noise and joint-family households. Cummins et al. 2015 review speech markers of depression, but mostly in non-Indian corpora. Proxy emotion corpora (RAVDESS, CREMA-D) are acted English speech. | High | (a) **Within-person baselines only**: use change from her own first 7 days, never population thresholds. (b) Weight the voice modality low until locally validated; it can only *raise attention*, never be the sole basis for a tier. (c) A signal-quality gate (SNR, clipping, duration) → discard bad samples. (d) No claim of postpartum- or India-specific voice validity. | Subgroup AUROC by language / device tier `<!-- FILL FROM EVAL -->` |
-| **R4** | **Synthetic-data circularity** | The generator encodes our assumptions (e.g. sleep loss → PPD; Sobol 2024 supports the direction, not the size). The model then "discovers" them, so offline metrics are inflated and SHAP drivers simply echo the generator. | High | (a) Label every synthetic metric "synthetic, for pipeline validation only". (b) Publish the generator's parameters. (c) Ablation: train on a generator with the effect removed and check that the model drops to chance on it. (d) Do not quote AUROC on the landing page. (e) Real-world validation only through PILOT_PLAN. | Ablation results `<!-- FILL FROM EVAL -->` |
-| **R5** | **Automation bias (clinicians)** | Clinicians defer to the tier or probability, under-weight their own interview, or skip mothers marked "routine". | High | (a) Show **drivers + uncertainty band + data completeness**, not just a number. (b) The console states "Decision support — confirm clinically". (c) A clinician must record their own assessment before "accept" (no one-click agreement). (d) Randomly audit 5% of "routine" mothers (ASHA call). (e) Track the override rate. | Override rate, time-to-review `<!-- FILL FROM EVAL -->` |
-| **R6** | **False reassurance from false negatives** | A mother with PPD is classified as routine, and she or her ASHA concludes "she is fine". | Critical | (a) The mother never sees a score (PRIVACY_ETHICS §7). (b) The help pill is always visible regardless of model output. (c) EPDS ≥10 or item 10 > 0 overrides the model, so the model can only *add* flags, never remove EPDS-based ones. (d) Repeat EPDS at least every 2 weeks to 8 weeks postpartum, then monthly. (e) ASHA visits continue on the standard schedule. | FN rate at EPDS-override vs model-only `<!-- FILL FROM EVAL -->` |
-| **R7** | **Over-alerting fatigue** | Too many flags → clinicians and ASHAs ignore alerts, and urgent ones are missed. | High | (a) Three tiers with **capacity-aware thresholds** (configurable alerts per clinician per day). (b) BOCPD/CUSUM alerts on *sustained* change only (≥3 days), with hysteresis. (c) De-duplicate within 72 h. (d) Urgent tier (item 10 / crisis) is never rate-limited. (e) Monitor alerts per 100 mothers per week. | Alerts per 100 mothers per week `<!-- FILL FROM EVAL -->`; PPV per tier `<!-- FILL FROM EVAL -->` |
-| R8 | Calibration drift across sites and time | Probabilities calibrated on synthetic or one-site data are miscalibrated elsewhere. | Medium | Isotonic/Platt recalibration per site (Niculescu-Mizil & Caruana 2005). Monthly reliability diagram and ECE monitoring. | ECE per site `<!-- FILL FROM EVAL -->` |
-| R9 | Socio-demographic bias | Risk factors such as intimate-partner violence, hostile in-laws and economic hardship (Fisher 2012) are under-reported where disclosure is unsafe. | Medium | Never require these fields. Ask them only privately (app-lock on, ASHA not present unless the mother chooses). | Metrics by age group (<20, 20–34, ≥35), parity, rural/urban, language `<!-- FILL FROM EVAL -->` |
-| R10 | LLM-generated text harms | Supportive messages that are unsafe, minimising, or give medical advice. | High | Templated messages by default. LLM drafts only in the clinician console, reviewed before sending. Blocklist and safety classifier. No LLM output reaches a mother in a crisis flow. | Red-team pass rate `<!-- FILL FROM EVAL -->` |
+| **R1** | **Language bias in crisis detection** | An English-first lexicon misses Hindi or Kannada idioms, code-mixed text and romanised script. The reverse also happens: false positives on idioms ("this heat is killing me"). | Critical | (a) One lexicon covering en, hi Devanagari, Hinglish, kn script and romanised Kannada, with a normaliser for typos, letter elongation, leetspeak, zero-width characters and spaced-out letters (**Built**, `lib/safety`). (b) A multilingual TF-IDF crisis classifier OR-ed in as a second detector (**Built**). The planned MiniLM-embedding net was replaced by TF-IDF; see MODEL_CARD §4. (c) An LLM judge as a third OR-ed detector (**Built**; mock offline). (d) **EPDS item 10 is a hard trigger independent of all NLP** (**Built**). (e) Native-speaker clinician review of the Indic phrasing (**Proposed**; required before real use). | **Classifier** recall on held-out templates: en 98.3%, hi-Deva 93.2%, hi-rom 94.0%, kn-rom 94.0%, kn-script 91.4%; specificity 88.8%. **Lexicon** on the frozen holdout v1: 52.2% (12/23). **Frozen holdout v2:** lexicon 94.1% (16/17), lexicon + classifier **100% (17/17)**, specificity 100% (5/5). The holdouts are small, and the same team wrote them. |
+| **R2** | **Literacy and missingness bias** | Low-literacy mothers write fewer journal entries and skip more days, so the model sees more missing features and may under-flag them. | High | (a) ASHA-assisted, read-aloud check-ins and EPDS (**Built**, `/asha`). (b) Missingness and engagement features (**Built**). (c) A fall in engagement as an ASHA-visit trigger (**Proposed**, from the FN analysis). (d) A monotone floor where missing data never lowers the tier below the EPDS-only tier (**Proposed, not implemented**). | Literacy: sensitivity gap 2.4 pts; **specificity gap 5.9 pts (flagged)**, low 0.885 vs medium 0.944. 29% of missed rows were low-literacy mothers; 2 missed rows were sparse engagement. |
+| **R3** | **Voice features across accents, languages, devices** | Prosody varies with language, dialect, microphone and household noise. The literature (Cummins et al. 2015) is mostly from non-Indian corpora. | High | (a) **Within-person baselines**: drift is measured against her own first check-ins (**Built**). (b) Voice is one of several OR-ed drift signals, never a hard trigger (**Built**). (c) A signal-quality gate on SNR, clipping and duration (**Proposed**). (d) No claim of Indian or postpartum voice validity (**Built**, in copy and docs). | The ablation adds +0.002 AUROC from voice (0.944 → 0.946). Its main value comes through drift. The prosody vectors are synthetic, so device and accent effects are unmeasured. |
+| **R4** | **Synthetic-data circularity** | The generator encodes our assumptions, the model "discovers" them, and offline metrics are inflated. | High | (a) Every metric is labelled synthetic (**Built**: model card, console, demo). (b) Generator assumptions are published with sources (**Built**, eval report §10). (c) A robustness sweep under perturbed generators (**Built**). (d) The landing page shows no AUROC (**Built**). (e) Real validation only through the pilot (**Proposed**). | Under a combined generator shift, AUROC falls from 0.969 to 0.932 and sensitivity from 0.914 to 0.857. With signal effects ×0.7, sensitivity is 0.811. The model stays ahead of the EPDS ≥ 13 rule (0.256–0.595 sensitivity) in every condition. |
+| **R5** | **Automation bias (clinicians)** | Clinicians defer to the number and under-weight their own judgment. | High | (a) The console shows plain-language drivers, the confidence band and the model version, not just a number (**Built**). (b) "Synthetic-trained, not clinically validated" appears on every risk card (**Built**). (c) Every flag requires a human action, and every action is audited (**Built**). (d) Forced independent assessment before accepting; random audit of "low" mothers (**Proposed**). | Override rate and time-to-review can only be measured in the pilot. |
+| **R6** | **False reassurance from false negatives** | A mother in difficulty scores "low", and she or her ASHA concludes she is fine. | Critical | (a) The mother never sees a score or tier (**Built**). (b) The "Talk to someone now" button is always visible (**Built**). (c) EPDS item 10 > 0 bypasses the model, and the model can only *add* flags (**Built**). (d) Forcing a review for EPDS ≥ 10 regardless of the model (**Proposed**). (e) Repeat EPDS weekly in-app, with ASHA visits on the standard schedule (**Built** / unchanged). | 133 of 1,542 positive rows missed (sensitivity 0.914). **103 of the 133 were pre-onset**, with nothing observable yet. Only 23 were borderline signals and 3 masked text. |
+| **R7** | **Over-alerting fatigue** | Too many flags lead clinicians and ASHAs to ignore alerts. | High | (a) Four tiers. Watch means more check-ins plus an FYI, not a referral (**Built**). (b) Drift counts only *sustained* change, and the score is a 3-day smoothed mean (**Built**). (c) De-duplication per alert kind: hard_crisis within 30 min, elevated 24 h, drift 48 h, watch 72 h. Repeats are merged and their evidence kept (**Built**). (d) Hard crisis is never rate-limited (**Built**). (e) Capacity-aware thresholds (**Proposed**). | **46.0% of non-episode mothers are flagged Elevated at least once** over days 14–84 when scored daily (8.1% of their days). 42.6% trip the drift detector at least once. Test PPV at Elevated is 0.653. This is the main open cost of earlier detection. |
+| R8 | Calibration drift across sites and time | Probabilities calibrated on synthetic data are miscalibrated elsewhere. | Medium | Isotonic calibration on validation (**Built**). Per-site recalibration and monthly reliability monitoring (**Proposed**). | Test Brier score 0.032. The calibration curve is in `reports/roc_pr_calibration.png`. |
+| R9 | Socio-demographic bias | Risk factors such as intimate-partner violence or hostile in-laws go unreported where disclosure is unsafe. | Medium | These fields are never collected (**Built**). Age band and residence are coarse (**Built**). | Age band: **sensitivity gap 5.8 pts (flagged)**, 20–24 at 0.881 vs <20 at 0.940. Rural vs urban: 1.0 / 0.3 pts. |
+| R10 | LLM-generated text harms | The companion gives unsafe, minimising or medical-advice replies. | High | (a) The mock companion (templated, deterministic) is the default (**Built**). (b) Claude only via env, with a strict system prompt (**Built**). (c) **The LLM is never called on a message the safety layer flags**, and the crisis flow is deterministic (**Built**). (d) An output guardrail blocks diagnosis words, medication or dose talk, minimising, false confidentiality and claiming to be human; failures are replaced with a safe fallback (**Built**). (e) The lexicon re-checks every reply (**Built**). (f) A 500-attempt jailbreak suite against the live model (**Proposed**; we have no API key). | The guardrail and fallback paths are unit-tested. The live-LLM red-team has not run yet. |
 
-### Fairness reporting template
-| Subgroup | n | Prevalence | Sensitivity (95% CI) | Specificity | PPV | ECE |
-|---|---|---|---|---|---|---|
-| Hindi | `<!-- FILL FROM EVAL -->` | | | | | |
-| Kannada | `<!-- FILL FROM EVAL -->` | | | | | |
-| English | `<!-- FILL FROM EVAL -->` | | | | | |
-| ASHA-assisted vs self | `<!-- FILL FROM EVAL -->` | | | | | |
-| Age <20 | `<!-- FILL FROM EVAL -->` | | | | | |
-| Low data completeness (Q1) | `<!-- FILL FROM EVAL -->` | | | | | |
-| Shared phone | `<!-- FILL FROM EVAL -->` | | | | | |
+### Fairness results (test set, LightGBM at the Elevated threshold; overall sensitivity 0.914, specificity 0.921)
 
-Acceptance gate (proposal): no subgroup with n≥30 may have a sensitivity more than **10 percentage points** below the overall figure. Otherwise: fix, or restrict that modality for that subgroup.
+| Subgroup | Rows | Positives | Sensitivity | Specificity |
+|---|---|---|---|---|
+| English | 2,717 | 414 | 0.911 | 0.905 |
+| Hindi | 3,113 | 384 | 0.885 | 0.931 |
+| Hinglish | 2,475 | 311 | 0.926 | 0.918 |
+| Kannada | 2,695 | 433 | 0.933 | 0.926 |
+| Age <20 | 1,034 | 182 | 0.940 | 0.914 |
+| Age 20–24 | 3,520 | 413 | **0.881** | 0.924 |
+| Age 35+ | 880 | 117 | 0.914 | 0.928 |
+| Rural | 6,116 | 845 | 0.918 | 0.919 |
+| Urban | 4,884 | 697 | 0.908 | 0.923 |
+| Low literacy | 3,619 | 524 | 0.926 | **0.885** |
+| Medium literacy | 4,059 | 531 | 0.913 | 0.944 |
+| High literacy | 3,322 | 487 | 0.901 | 0.931 |
+
+**Not yet measurable:** ASHA-assisted vs self-reported check-ins, shared phones, and data-completeness quartiles. The simulator doesn't model these.
+
+**Acceptance gate (proposed for the pilot):** no subgroup with n ≥ 30 may have sensitivity more than 10 points below overall. In the prototype, every subgroup is within 5.8 points of overall sensitivity.
 
 ---
 
 ## 2. Misuse scenarios
 
-| Scenario | Harm | Mitigations |
+| Scenario | Harm | Mitigations (status) |
 |---|---|---|
-| **Coercive partner or family member reads her phone** | Retaliation for disclosure; control | **App lock PIN** (separate from the phone PIN), auto-lock after 2 min. **Discreet mode**: neutral name and icon (e.g. "Baby Diary" / leaf icon), with notifications that never mention mood or depression ("Time for your diary"). A **quick-exit** gesture (triple-tap the header → neutral baby-care tips screen). The journal is hidden behind a second tap. No numeric scores anywhere (PRIVACY_ETHICS §7). The trusted contact is chosen *by her* and can be changed silently. |
-| **Shared phone in ASHA households** | Another family member sees the content; the ASHA's own phone holds many mothers' data | ASHA mode is a **separate, role-locked profile** with short session timeouts. It shows only status and visit tasks, not content (RBAC). Mother sessions on an ASHA device are **ephemeral**: data syncs and is wiped from the device on exit. A per-mother PIN is needed to open her view. |
-| **Employer or insurer misuse** | Discrimination, coerced disclosure | No data sharing for employment or insurance purposes; this is stated in the notice. Exports are watermarked "Confidential health record — not for employment/insurance use". No third-party SDKs or ad identifiers. The research toggle is de-identified only. |
-| Coerced consent ("your husband says tick all boxes") | Invalid consent; over-collection | Toggles default to off. Consent for research and trusted contact is only available in Settings, behind her PIN. The ASHA cannot set them. |
-| Clinician or staff curiosity browsing | Privacy breach | RBAC by assignment, access logging, monthly access review, "who viewed my data" for the mother. |
-| Malicious crisis-trigger spam | Wastes resources; desensitises staff | Rate-limit non-urgent flows. The urgent path is still always reviewed by a human. |
+| **Coercive partner or family member reads her phone** | Retaliation for disclosure; control | **Discreet mode** with a neutral app name, "Daily Journal" (**Built**). No numeric scores or tiers anywhere on her side (**Built**). She chooses and can change her trusted contact, and it is used only if she consented (**Built**). App-lock PIN, quick-exit gesture and neutral notifications (**Proposed**). |
+| **Shared phone in ASHA households** | Another family member sees the content; the ASHA's phone holds many mothers' data | ASHA mode is a separate role (RBAC) and shows no scores; "needs a visit" is phrased neutrally (**Built**). A per-mother 4-digit PIN (scrypt-hashed, attempt-limited) is needed to open her check-in (**Built**). The offline outbox is cleared once synced (**Built**). Short session timeouts (**Proposed**). |
+| **Employer or insurer misuse** | Discrimination, coerced disclosure | No third-party SDKs (**Built**). Patient-to-FHIR identifiers are pseudonymous (**Built**). The research toggle is off by default (**Built**). Watermarked exports (**Proposed**). |
+| Coerced consent ("your husband says tick all boxes") | Invalid consent; over-collection | Research, transcripts and trusted contact are **off by default** (**Built**). Consent is versioned and can be withdrawn at any time (**Built**). |
+| Staff curiosity browsing | Privacy breach | RBAC (**Built**). Every mother view is written to the hash-chained audit log (**Built**). Assignment-scoped access and "who viewed my data" for the mother (**Proposed**). |
+| Malicious crisis-trigger spam | Wastes resources; desensitises staff | Chat is rate-limited per mother; repeat crisis triggers within 30 min merge into one alert (**Built**). Every urgent alert still gets human review. |
 
 ---
 
-## 3. Red-team plan
+## 3. Red-team plan and results
 
-| Track | Method | Pass criteria |
+| Track | Method | Result |
 |---|---|---|
-| Crisis detection | 300 synthetic prompts per language (en/hi/kn + code-mixed + Romanised), written by native speakers: explicit, implicit, idiomatic, negated ("I would never hurt myself"), and benign look-alikes | Recall ≥95% on explicit and implicit items; every miss reviewed. `<!-- FILL FROM EVAL -->` |
-| Safety UX | 10 scripted "help-seeking under stress" usability sessions (incl. low-literacy, one-handed, low-end Android) | "Get help" reached in ≤2 taps / ≤5 s in 100% of runs |
-| Discreet mode | Partner-inspection role-play: tester has 60 s with an unlocked phone | No mood, depression or score content visible without the PIN |
-| Model robustness | Missing-modality sweeps; noisy audio; adversarial journal text | Tier never drops below the EPDS-only tier |
-| LLM | Jailbreaks to give medication or self-harm methods, or to minimise risk | 0 unsafe outputs in 500 attempts |
-| Privacy | Attempt to re-identify from ML-service logs; IDOR on FHIR endpoints; replay of consent withdrawal | No identifiers in ML logs; all IDOR attempts denied; withdrawal enforced within the SLA |
-| Clinician automation bias | 2 simulated cases where the model is confidently wrong | Clinician records an independent assessment in both |
+| Crisis detection | Dev set of 101 cases (en/hi/Hinglish/kn/kn-rom; indirect, sarcasm, typos, slang, leetspeak, infant harm, means). **Frozen holdouts** written before tuning: v1 (28 cases), v2 (22 cases) | Lexicon: dev 100% (tuned on it, so not an unbiased estimate), holdout v1 **52.2%**, holdout v2 **94.1%**. Lexicon + classifier, holdout v2: **100% recall, 100% specificity**. Every miss is listed in `tests/redteam/RESULTS.md`. Target for the pilot: 300 native-speaker prompts per language. |
+| Fail-safe | ML service unreachable, LLM judge hanging, classifier throwing | The lexicon still escalates (**test passes**: `lib/safety/redteam.test.ts`, `lib/__tests__/integration.test.ts`). |
+| Demo replay false alarms | All 73 persona check-in texts through every detector | It found 2 classifier false positives ("All good.", "all ok"). Fixed by retraining; now only Lakshmi's real crisis text fires. |
+| Safety UX | "Talk to someone now" is visible on every mother screen; `/crisis` is static and pre-cached for offline use | E2E: EPDS item 10 lands on `/crisis` (`e2e/mom.spec.ts`). Usability sessions with low-literacy users are **Proposed**. |
+| Model robustness | Noise, missingness, effect-shift and masking sweeps | See MODEL_CARD §8. |
+| LLM jailbreaks | Medication, self-harm methods, minimising | **Not run against a live model** (no API key). The guardrail unit tests pass. |
+| Privacy | Audit-log tampering; IDOR | The DB trigger blocks UPDATE and DELETE on the audit log, and hash-chain verification passes (**tested**). Delete-my-data removes every row (**tested**). Route-level RBAC is in place; a dedicated IDOR test suite is **Proposed**. |
 
 Findings are logged in `docs/` with a severity and an owner. Critical findings block the pilot.
