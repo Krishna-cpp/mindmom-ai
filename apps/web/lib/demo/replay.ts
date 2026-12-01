@@ -41,6 +41,8 @@ export interface Persona {
   literacy: "low" | "medium" | "high";
   deliveryDate?: string;
   days: PersonaDay[];
+  place?: string;
+  summary?: unknown;
 }
 export interface CohortMother {
   id: string;
@@ -61,18 +63,38 @@ function readJson<T>(file: string): T | null {
   return existsSync(p) ? (JSON.parse(readFileSync(p, "utf8")) as T) : null;
 }
 
+const URBAN = /bengaluru|bangalore|mysuru|mysore|indore|mumbai|delhi|hyderabad|chennai|pune|kolkata|ahmedabad|jaipur|lucknow|patna/i;
+const normLiteracy = (l: string): Persona["literacy"] => (l === "med" ? "medium" : (l as Persona["literacy"]));
+const normRegion = (r: string): Persona["region"] => (r === "rural" || r === "urban" ? r : URBAN.test(r) ? "urban" : "rural");
+
+/** Accepts the ML export shape { personas: { id: { profile, summary, days } } } as well as flat arrays. */
 export function loadPersonas(): Persona[] {
-  const raw = readJson<Persona[] | { personas: Persona[] } | Record<string, Persona>>("personas.json");
+  const raw = readJson<Record<string, unknown>>("personas.json");
   if (!raw) return [];
-  if (Array.isArray(raw)) return raw;
-  if ("personas" in raw && Array.isArray((raw as { personas: Persona[] }).personas)) return (raw as { personas: Persona[] }).personas;
-  return Object.entries(raw as Record<string, Persona>).map(([id, p]) => ({ ...p, id: p.id ?? id }));
+  const src = (raw.personas ?? raw) as Record<string, { id?: string; profile?: Record<string, string>; days: PersonaDay[]; summary?: unknown } & Record<string, unknown>> | Persona[];
+  const list = Array.isArray(src) ? src.map((p) => [p.id, p] as const) : Object.entries(src);
+  return list.map(([id, v]) => {
+    const prof = ((v as { profile?: Record<string, string> }).profile ?? v) as Record<string, string>;
+    return {
+      id: String(prof.id ?? id),
+      name: prof.name!,
+      ageBand: prof.ageBand!,
+      locale: prof.locale as Persona["locale"],
+      region: normRegion(prof.region ?? "rural"),
+      place: prof.region,
+      literacy: normLiteracy(prof.literacy ?? "medium"),
+      deliveryDate: prof.deliveryDate,
+      summary: (v as { summary?: unknown }).summary,
+      days: (v as { days: PersonaDay[] }).days,
+    };
+  });
 }
 
 export function loadCohort(): CohortMother[] {
-  const raw = readJson<CohortMother[] | { mothers: CohortMother[] }>("cohort.json");
+  const raw = readJson<CohortMother[] | { mothers: Array<CohortMother & { setting?: string }> }>("cohort.json");
   if (!raw) return [];
-  return Array.isArray(raw) ? raw : raw.mothers;
+  const list = Array.isArray(raw) ? raw : raw.mothers;
+  return list.map((c) => ({ ...c, region: normRegion((c as { setting?: string }).setting ?? c.region), literacy: normLiteracy(c.literacy) }));
 }
 
 const DAY = 86_400_000;
@@ -87,11 +109,11 @@ const FULL_CONSENT = {
   trustedContact: true,
 };
 
-/** Day 0 of every persona = 56 days before "now" so the slider ends today. */
+/** Day 0 (delivery) = `totalDays` before today, so persona day N=totalDays is today. */
 export function personaAnchor(totalDays: number): Date {
   const d = new Date();
   d.setHours(9, 0, 0, 0);
-  return new Date(d.getTime() - (totalDays - 1) * DAY);
+  return new Date(d.getTime() - totalDays * DAY);
 }
 
 async function ensureMother(tag: string, p: { name: string; ageBand: string; locale: string; region: string; literacy: string; deliveryDate: Date }, trusted?: string) {
@@ -179,7 +201,7 @@ export async function replayTo(personaId: string, day: number) {
   if (!p) throw new Error(`unknown persona ${personaId}`);
   const total = p.days.length;
   const anchor = personaAnchor(total);
-  const delivery = p.deliveryDate ? new Date(p.deliveryDate) : new Date(anchor.getTime() - 7 * DAY);
+  const delivery = anchor; // persona day numbers count from delivery
   const m = await ensureMother(`persona:${p.id}`, { ...p, deliveryDate: delivery }, "Sister (demo contact)");
   const cutoff = new Date(anchor.getTime() + day * DAY + DAY - 1);
 

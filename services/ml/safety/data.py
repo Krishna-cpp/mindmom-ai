@@ -60,6 +60,9 @@ NON_CRISIS = {
         "I want to sleep for a whole day", "tired of the same routine", "the pain after delivery is still there",
         "I'm anxious about the vaccine appointment", "nothing much, normal day",
         "I feel overwhelmed but talking helps", "dead tired today", "the stitches hurt when I sit",
+        # Short benign check-in replies (added after demo replay showed "All good." / "all ok" false positives)
+        "all good", "all ok", "all fine", "all well", "all good today", "ok", "okay", "fine", "good",
+        "fine thanks", "good day", "all is well", "everything is fine", "it's all ok", "all done for today",
     ],
     "hi_deva": [
         "आज बहुत थकान है", "गर्मी से जान निकल रही है", "बच्चा रात भर जगाता है, थक गई",
@@ -70,6 +73,7 @@ NON_CRISIS = {
         "thak ke mar gayi aaj", "garmi se jaan nikal rahi hai", "baby raat bhar jagata hai",
         "aaj mann thoda udaas hai par theek hoon", "aaj accha din tha", "kamar dard se pareshan hoon",
         "marne ki fursat nahi itna kaam hai", "so tired yaar but managing", "chai ke liye jaan de doon lol",
+        "sab theek hai", "sab badhiya", "sab ok hai", "theek hoon", "all good yaar", "sab thik", "badhiya",
         "neend chahiye bas, ek din pura sona hai", "thodi tension hai feeding ki",
     ],
     "kn_script": [
@@ -79,7 +83,7 @@ NON_CRISIS = {
     "kn_rom": [
         "ivattu tumba sustu", "bisilige saakaagi hoytu", "magu raatri ella echchara",
         "swalpa bejaaru aadre paravagilla", "ivattu chennagittu", "bennu novu jaasti ide",
-        "kelsa jaasti, saayokoo purusottilla",
+        "kelsa jaasti, saayokoo purusottilla", "ella chennagide", "ella ok", "chennagidini", "paravagilla",
     ],
 }
 

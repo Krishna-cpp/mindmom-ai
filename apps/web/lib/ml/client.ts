@@ -50,9 +50,22 @@ export async function scoreMother(req: ScoreRequest): Promise<ScoreResponse | nu
   }
 }
 
-export interface DriftSeries {
-  state: DriftState;
-  days: Array<Record<string, number | string | null>>;
+type BySignal = Record<string, number | null>;
+export interface DriftDay {
+  date: string;
+  day: number;
+  values: BySignal;
+  baselineMean: BySignal;
+  bandLow: BySignal;
+  bandHigh: BySignal;
+  changePointProb: BySignal;
+  overallChangePointProb: number | null;
+}
+/** Shape of ML POST /drift: DriftState fields + per-day series (band = baseline ± 1 SD). */
+export interface DriftSeries extends DriftState {
+  pseudoId: string;
+  modelVersion: string;
+  days: DriftDay[];
 }
 
 export async function driftSeries(req: ScoreRequest): Promise<DriftSeries | null> {
