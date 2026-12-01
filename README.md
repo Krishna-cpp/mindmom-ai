@@ -31,13 +31,14 @@ Then open http://localhost:3000 for the **landing** page, plus:
 | `/asha` | ASHA mode |
 | `/demo` | live demo room |
 
-ML model (first time only, about 3 minutes):
+**ML service:** `pnpm start:all` sets it up by itself. It finds Python 3.10–3.12, creates `services/ml/.venv`, installs the runtime-only dependencies once (about 2–3 minutes on first run), and serves the **committed model artifacts** (`services/ml/artifacts/v0.1.0`) on :8000. Nothing is retrained. This runs in parallel, so the web app is usable before ML is ready. On a fresh clone (measured): web ready in **34 s**, ML ready in **175 s**.
+Without Python, it prints a warning and carries on: the safety layer, crisis flow and demo replay (precomputed by the same model) all work.
+
+To retrain and regenerate the reports (optional):
 ```bash
-cd services/ml && python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Windows
-# macOS/Linux: .venv/bin/pip install -r requirements.txt
+cd services/ml && .venv/Scripts/pip install -r requirements.txt   # full deps incl. matplotlib/pytest (macOS/Linux: .venv/bin/pip)
 make all          # synth → train → safety classifier → eval report → demo personas (mingw32-make on Windows)
 ```
-Without the ML service, the app still runs. The safety layer, crisis flow and demo replay (precomputed by the same model) all work offline.
 
 Useful commands:
 ```bash
