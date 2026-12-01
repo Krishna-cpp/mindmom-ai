@@ -227,11 +227,6 @@ export function CheckinFlow() {
     >
       <FlowHeader
         onBack={stage === "rate" ? () => setStage(mode === "voice" && prosody ? "kept" : "capture") : stage === "kept" ? () => setStage("capture") : undefined}
-        center={
-          stage !== "done" && stage !== "saving" ? (
-            <span className="text-subhead font-semibold text-ink">{t("title")}</span>
-          ) : null
-        }
       />
 
       <AnimatePresence mode="wait" initial={false}>

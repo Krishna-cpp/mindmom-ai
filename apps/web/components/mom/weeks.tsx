@@ -143,8 +143,8 @@ export function Weeks() {
               value={span}
               onValueChange={setSpan}
               options={[
-                { value: "14", label: t("range14") },
-                { value: "42", label: t("range42") },
+                { value: "14", label: <span className="whitespace-nowrap">{t("range14")}</span> },
+                { value: "42", label: <span className="whitespace-nowrap">{t("range42")}</span> },
               ]}
             />
           </div>

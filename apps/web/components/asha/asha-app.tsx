@@ -481,7 +481,9 @@ function CheckIn({ m, go }: { m: AshaMother; go: (s: Screen) => void }) {
       `Check-in · ${m.name}`,
     );
     setBusy(false);
-    go(crisis ? { k: "crisis", m, queued: res.queued } : { k: "saved", m, queued: res.queued });
+    // Server-side screen (lexicon + classifier + LLM judge) can catch what the on-device lexicon misses.
+    const serverCrisis = !!(res.response as { crisis?: boolean } | undefined)?.crisis;
+    go(crisis || serverCrisis ? { k: "crisis", m, queued: res.queued } : { k: "saved", m, queued: res.queued });
   };
   return (
     <div>

@@ -1,0 +1,12 @@
+# 03 · Demo control room (`/demo`)
+
+Projector-first (1440×900), clinic theme. Code: `apps/web/components/demo/*`.
+
+- **Header:** a persona picker (Ananya / Meera / Lakshmi), the synthetic-data chip, a Judge mode switch (`J`), Results, and Reset. Reset calls `POST /api/demo {action:"reset"}` and shows a staged progress overlay.
+- **Left:** a `PhoneFrame` that renders the mother's day from the persona data. Voice days show the orb and a "What left my phone" feature list. Text days show chat bubbles. The phone also shows micro-ratings, the band's sleep figure and the weekly card. It never shows a score. Crisis days (EPDS item 10 > 0, or crisis text) show the crisis screen. This is detected in the browser with the real `lib/safety` (`assessTextSync`, plus the item-10 check).
+- **Right:** the clinician console in a same-origin iframe (`/clinic/m/{id}?embed=1`, with a tab for `/clinic?embed=1`). If that page is missing, the pane falls back to a message. Next to it are a native "Model today" card (tier, p, CI, top explanations, change-point signals) and an SSE live feed (`/api/live`), so the demo still works if the console is incomplete.
+- **Time travel:** a slider for days 1–56, play/pause at 0.7 s/day (0.5×/1×/2×), step buttons, `←/→` and `Space`. Replay calls are debounced and coalesced, with one request in flight at a time. Errors show a toast and the UI stays responsive.
+- **Chart:** log-scale model risk with its CI band, weekly EPDS against the cutoff of 13, the model's "elevated" threshold from `metrics.thresholds`, and drift runs shaded. The future is shown as a faint ghost line.
+- **Track:** EPDS week dots, milestone pins (Watch, model flag, EPDS ≥ 13, hard trigger) and alert markers taken from the replay events. For Meera, once both milestones are reached, an animated **"N days earlier"** bracket appears, with N computed from the data (15). Between the two milestones a live counter reads "Flagged N days ago · EPDS still below 13".
+- **Judge mode:** six numbered callouts. Every number comes from the data: the prosody value count, `drift.baselineDays`, the signals that changed, and AUROC/Brier from `metrics.json`. A callout whose figure is missing is hidden.
+- **Results drawer:** headline metrics, ablation, lead time, false alarms and fairness gaps. Everything is read from `metrics.json` and `fairness.json` and labelled synthetic and not clinically validated.
