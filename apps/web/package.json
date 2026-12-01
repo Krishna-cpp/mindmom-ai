@@ -14,7 +14,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:generate": "prisma generate",
     "localdb": "tsx scripts/localdb.ts",
-    "demo:reset": "tsx --env-file=.env scripts/demo-reset.ts"
+    "demo:reset": "tsx --env-file=.env scripts/demo-reset.ts",
+    "postinstall": "prisma generate"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.15.0",

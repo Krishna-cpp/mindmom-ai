@@ -64,6 +64,7 @@ async function main() {
   await waitPort(54329);
   console.log("[up] postgres ready");
   const ex = (c) => execSync(c, { cwd: web, stdio: "inherit", shell: true });
+  ex("pnpm exec prisma generate");
   ex("pnpm exec prisma db push --skip-generate");
   ex("pnpm exec prisma db execute --file prisma/sql/audit_append_only.sql --schema prisma/schema.prisma");
   const py = path.join(ml, sh ? ".venv/Scripts/python.exe" : ".venv/bin/python");
