@@ -11,7 +11,9 @@ __pycache__/
 *.pyc
 .pytest_cache/
 services/ml/data/
+# model artifacts v0.1.0 are committed (served by start:all without retraining)
 services/ml/artifacts/**/*.joblib
+!services/ml/artifacts/v0.1.0/*.joblib
 playwright-report/
 test-results/
 apps/web/prisma/dev.db*

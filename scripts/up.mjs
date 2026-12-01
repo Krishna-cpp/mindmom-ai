@@ -5,12 +5,13 @@
  *  2. starts Docker-free Postgres (embedded) on :54329
  *  3. applies the Prisma schema + append-only audit trigger (idempotent)
  *  4. seeds the demo (cohort + Ananya/Meera/Lakshmi) if the DB is empty
- *  5. starts the ML service on :8000 (if services/ml/.venv exists) and the web app on :3000
+ *  5. starts the web app on :3000 and, in parallel, sets up services/ml (venv + runtime deps once)
+ *     and serves the committed model artifacts on :8000 — no retraining; skipped gracefully without Python
  * Ctrl+C stops everything.
  */
-import { spawn, execSync } from "node:child_process";
+import { spawn, spawnSync, execSync } from "node:child_process";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { randomBytes } from "node:crypto";
+import { randomBytes, createHash } from "node:crypto";
 import net from "node:net";
 import path from "node:path";
 
@@ -51,6 +52,51 @@ function ensureEnv() {
   console.log("[up] created apps/web/.env with fresh keys");
 }
 
+/** Find a Python 3.10–3.12 interpreter (wheels for the pinned numpy/lightgbm exist for these). */
+function findPython() {
+  // MM_PYTHON=none simulates a machine without Python; MM_PYTHON=/path/to/python forces one.
+  if (process.env.MM_PYTHON === "none") return null;
+  if (process.env.MM_PYTHON) return { cmd: process.env.MM_PYTHON, pre: [], version: "env" };
+  const candidates = sh ? [["py", ["-3.11"]], ["py", ["-3.12"]], ["py", ["-3.10"]], ["python", []], ["python3", []]] : [["python3.11", []], ["python3", []], ["python", []]];
+  for (const [cmd, pre] of candidates) {
+    const r = spawnSync(cmd, [...pre, "-c", "import sys;print('%d.%d'%sys.version_info[:2])"], { encoding: "utf8", shell: false });
+    const v = r.status === 0 ? r.stdout.trim() : "";
+    const [maj, min] = v.split(".").map(Number);
+    if (maj === 3 && min >= 10 && min <= 12) return { cmd, pre, version: v };
+  }
+  return null;
+}
+
+const runP = (cmd, args, cwd, name) =>
+  new Promise((resolve, reject) => {
+    const p = run(cmd, args, cwd, name);
+    p.on("exit", (code) => (code === 0 ? resolve() : reject(new Error(`${name} exited ${code}`))));
+  });
+
+/** Fresh clone: create services/ml/.venv, install runtime deps once, serve the COMMITTED artifacts (no retraining). */
+async function startML() {
+  const venvPy = path.join(ml, sh ? ".venv/Scripts/python.exe" : ".venv/bin/python");
+  const model = path.join(ml, "artifacts/v0.1.0/model.joblib");
+  if (!existsSync(model)) throw new Error("model artifacts missing (services/ml/artifacts/v0.1.0)");
+  if (!existsSync(venvPy)) {
+    const py = findPython();
+    if (!py) throw new Error("Python 3.10–3.12 not found; install it to enable risk scoring");
+    console.log(`[ml] creating virtualenv with Python ${py.version}…`);
+    await runP(py.cmd, [...py.pre, "-m", "venv", ".venv"], ml, "ml-setup");
+  }
+  const req = path.join(ml, "requirements-serve.txt");
+  const stamp = path.join(ml, ".venv/.mm-serve-req.sha256");
+  const want = createHash("sha256").update(readFileSync(req)).digest("hex");
+  if (!existsSync(stamp) || readFileSync(stamp, "utf8").trim() !== want) {
+    console.log("[ml] installing runtime dependencies (first run only, a few minutes)…");
+    await runP(venvPy, ["-m", "pip", "install", "--disable-pip-version-check", "-q", "-r", "requirements-serve.txt"], ml, "ml-setup");
+    writeFileSync(stamp, want);
+  }
+  run(venvPy, ["-m", "uvicorn", "api.main:app", "--port", "8000"], ml, "ml");
+  await waitPort(8000, 120_000);
+  console.log("[ml] risk-scoring service ready on :8000 (committed model v0.1.0, synthetic-trained)");
+}
+
 async function main() {
   // Windows MAX_PATH (260): embedded Postgres' extension files sit ~110 chars deep in node_modules,
   // so a long checkout path makes initdb fail with 'extension "plpgsql" is not available'.
@@ -67,12 +113,8 @@ async function main() {
   ex("pnpm exec prisma generate");
   ex("pnpm exec prisma db push --skip-generate");
   ex("pnpm exec prisma db execute --file prisma/sql/audit_append_only.sql --schema prisma/schema.prisma");
-  const py = path.join(ml, sh ? ".venv/Scripts/python.exe" : ".venv/bin/python");
-  if (existsSync(py)) {
-    run(py, ["-m", "uvicorn", "api.main:app", "--port", "8000"], ml, "ml");
-  } else {
-    console.warn("[up] services/ml/.venv not found — run `cd services/ml && make setup && make all` for scoring. The safety layer and demo work without it.");
-  }
+  // ML runs in parallel with the web app: first page load never waits for pip.
+  void startML().catch((e) => console.warn(`[ml] not started (${e.message}). The safety layer, crisis flow and demo still work.`));
   try {
     const n = execSync(`pnpm exec tsx --env-file=.env -e "import('./lib/db').then(async({prisma})=>{console.log(await prisma.mother.count());await prisma.$disconnect()})"`, { cwd: web, shell: true }).toString().trim().split("\n").pop();
     if (n === "0") ex("pnpm demo:reset");
