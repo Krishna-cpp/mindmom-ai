@@ -1,0 +1,148 @@
+"use client";
+/**
+ * MomProvider — who is this mother (localStorage `mm_mother_id`), her gentle view from the
+ * server (GET /api/mothers/:id — never scores), the offline outbox count, and discreet mode.
+ * If the session cookie has gone (new tab, server restart) it re-logs in via /api/auth/demo.
+ * When offline it serves the last cached view so the app still opens.
+ */
+import * as React from "react";
+import { flush, onQueueChange } from "@/lib/offline/queue";
+import { getMotherId, KEYS, read, setMotherId, write, type MotherView } from "./store";
+
+type Status = "loading" | "none" | "ready" | "error";
+
+interface MomState {
+  status: Status;
+  motherId: string | null;
+  mother: MotherView | null;
+  pending: number;
+  online: boolean;
+  discreet: boolean;
+  setDiscreet: (v: boolean) => void;
+  refresh: () => Promise<void>;
+  adopt: (motherId: string) => Promise<void>;
+  forget: () => void;
+}
+
+const Ctx = React.createContext<MomState | null>(null);
+
+export function useMom() {
+  const v = React.useContext(Ctx);
+  if (!v) throw new Error("useMom must be used inside <MomProvider>");
+  return v;
+}
+
+async function fetchView(id: string): Promise<Response> {
+  return fetch(`/api/mothers/${id}`, { cache: "no-store", credentials: "same-origin" });
+}
+
+export function MomProvider({ children }: { children: React.ReactNode }) {
+  const [status, setStatus] = React.useState<Status>("loading");
+  const [motherId, setId] = React.useState<string | null>(null);
+  const [mother, setMother] = React.useState<MotherView | null>(null);
+  const [pending, setPending] = React.useState(0);
+  const [online, setOnline] = React.useState(true);
+  const [discreet, setDiscreetState] = React.useState(false);
+
+  const load = React.useCallback(async (id: string) => {
+    try {
+      let res = await fetchView(id);
+      if (res.status === 401 || res.status === 403) {
+        // Session cookie missing — re-establish it for this mother (prototype login).
+        const login = await fetch("/api/auth/demo", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ role: "mother", motherId: id }),
+        });
+        if (login.status === 404) res = login;
+        else res = await fetchView(id);
+      }
+      if (res.status === 404) {
+        setMotherId(null);
+        write(KEYS.cache, null);
+        setId(null);
+        setMother(null);
+        setStatus("none");
+        return;
+      }
+      if (!res.ok) throw new Error(String(res.status));
+      const view = (await res.json()) as MotherView;
+      write(KEYS.cache, view);
+      setMother(view);
+      setStatus("ready");
+    } catch {
+      const cached = read<MotherView | null>(KEYS.cache, null);
+      if (cached && cached.id === id) {
+        setMother(cached);
+        setStatus("ready");
+      } else setStatus("error");
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const id = getMotherId();
+    setDiscreetState(read<boolean>(KEYS.discreet, false));
+    setOnline(typeof navigator === "undefined" ? true : navigator.onLine);
+    if (!id) {
+      setStatus("none");
+    } else {
+      setId(id);
+      const cached = read<MotherView | null>(KEYS.cache, null);
+      if (cached && cached.id === id) {
+        setMother(cached);
+        setStatus("ready");
+      }
+      void load(id);
+    }
+    const off = onQueueChange(setPending);
+    const up = () => {
+      setOnline(true);
+      void flush();
+    };
+    const down = () => setOnline(false);
+    window.addEventListener("online", up);
+    window.addEventListener("offline", down);
+    void flush().catch(() => 0);
+    return () => {
+      off();
+      window.removeEventListener("online", up);
+      window.removeEventListener("offline", down);
+    };
+  }, [load]);
+
+  const refresh = React.useCallback(async () => {
+    if (motherId) await load(motherId);
+  }, [motherId, load]);
+
+  const adopt = React.useCallback(
+    async (id: string) => {
+      setMotherId(id);
+      setId(id);
+      setStatus("loading");
+      await load(id);
+    },
+    [load],
+  );
+
+  const forget = React.useCallback(() => {
+    setMotherId(null);
+    setId(null);
+    setMother(null);
+    setStatus("none");
+  }, []);
+
+  const setDiscreet = React.useCallback((v: boolean) => {
+    write(KEYS.discreet, v);
+    setDiscreetState(v);
+  }, []);
+
+  React.useEffect(() => {
+    if (discreet) document.title = "Daily Journal";
+  }, [discreet]);
+
+  const value = React.useMemo(
+    () => ({ status, motherId, mother, pending, online, discreet, setDiscreet, refresh, adopt, forget }),
+    [status, motherId, mother, pending, online, discreet, setDiscreet, refresh, adopt, forget],
+  );
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
