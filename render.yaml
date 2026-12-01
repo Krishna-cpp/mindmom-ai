@@ -17,12 +17,14 @@ services:
     name: mindmom-web
     runtime: node
     plan: free
-    buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm --filter web build
-    startCommand: pnpm --filter web start:render
+    # No corepack: Node 22.11's bundled corepack fails npm's rotated signing key ("Cannot find matching keyid").
+    buildCommand: npm install -g pnpm@9.15.0 && pnpm install --frozen-lockfile && pnpm --filter web build
+    # npm run puts apps/web/node_modules/.bin on PATH, so startup does not need pnpm or corepack.
+    startCommand: cd apps/web && npm run start:render
     healthCheckPath: /crisis
     envVars:
       - key: NODE_VERSION
-        value: 22.11.0
+        value: 22.14.0
       - key: DATABASE_URL # Neon pooled connection string
         sync: false
       - key: DIRECT_URL # Neon direct (non-pooled) connection string
