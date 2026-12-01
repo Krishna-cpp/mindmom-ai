@@ -11,7 +11,8 @@
     "redteam": "pnpm --filter web redteam",
     "db:push": "pnpm --filter web db:push",
     "db:seed": "pnpm --filter web db:seed",
-    "contrast": "node packages/design-tokens/contrast-check.mjs"
+    "contrast": "node packages/design-tokens/contrast-check.mjs",
+    "up": "node scripts/up.mjs"
   },
   "devDependencies": {
     "turbo": "^2.3.3"

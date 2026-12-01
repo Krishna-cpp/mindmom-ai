@@ -1,0 +1,117 @@
+# MindMom AI
+
+**Listening between the visits.** MindMom is a continuous, private, multimodal screening prototype for postpartum depression (PPD) in India. It never diagnoses. It flags mothers who may need support to their care team in time, and it keeps a crisis pathway that never depends on the AI.
+
+> Code Red '26 · BMSIT&M · **Unisys Problem Statement 10**
+> ⚠️ **Prototype. All model numbers come from synthetic data and are not clinically validated.** In an emergency call **112**. Tele-MANAS (free, 24×7): **14416** / 1800-89-14416.
+
+| Landing | Mother app | Clinician console |
+|---|---|---|
+| ![landing](apps/web/e2e/__screens__/home-desktop-fold.png) | ![mom](apps/web/e2e/__screens__/mom-08-home.png) | ![clinic](apps/web/e2e/__screens__/clinic-mother.png) |
+| **Demo room: Meera, day 42** | **Demo room: Lakshmi, crisis day** | **ASHA mode** |
+| ![demo](apps/web/e2e/__screens__/demo-meera-d42.png) | ![crisis](apps/web/e2e/__screens__/demo-lakshmi-d28.png) | ![asha](apps/web/e2e/__screens__/asha-home.png) |
+
+## Quick start (one command)
+
+Needs **Node 20+**, **pnpm 9** and **Python 3.11**. Docker is not needed.
+
+```bash
+pnpm install
+pnpm up        # .env with fresh keys → local Postgres :54329 → schema + audit trigger → demo seed → ML :8000 → web :3000
+```
+
+Then open http://localhost:3000 for the **landing** page, plus:
+
+| Route | Surface |
+|---|---|
+| `/mom` | mother PWA |
+| `/clinic` | clinician console |
+| `/asha` | ASHA mode |
+| `/demo` | live demo room |
+
+ML model (first time only, about 3 minutes):
+```bash
+cd services/ml && python -m venv .venv && .venv/Scripts/pip install -r requirements.txt   # Windows
+# macOS/Linux: .venv/bin/pip install -r requirements.txt
+make all          # synth → train → safety classifier → eval report → demo personas (mingw32-make on Windows)
+```
+Without the ML service, the app still runs. The safety layer, crisis flow and demo replay (precomputed by the same model) all work offline.
+
+Useful commands:
+```bash
+pnpm --filter web test        # unit + integration + red-team (needs Postgres from `pnpm up` or `pnpm --filter web localdb`)
+pnpm --filter web redteam     # regenerates tests/redteam/RESULTS.md
+pnpm --filter web demo:reset  # reset demo: 60-mother cohort + Ananya / Meera / Lakshmi
+cd services/ml && python -m pytest -q
+```
+
+## What makes it different
+
+1. **Personal-baseline drift detection.** Each mother is compared to *herself* using rolling z-scores, CUSUM and Bayesian online change-point detection (BOCPD) across mood, sleep, voice and language. On the synthetic test set it flags gradual declines a median **17 days earlier** than an EPDS ≥ 13 rule. Adding drift raises specificity from 0.851 to 0.900 at the same sensitivity.
+2. **Privacy by architecture.** Voice prosody is extracted in the browser, and only a small numeric vector is uploaded; raw audio never leaves the phone. The mother can see exactly what was sent ("What left my phone").
+3. **A hard-wired safety layer, independent of the model.** Three detectors are OR-ed: a multilingual lexicon (en, hi, Hinglish, kn, romanised Kannada, now also third-person reports), an ML classifier and an LLM judge. EPDS item 10 > 0, crisis language or "talk to someone now" goes straight to the crisis screen and an urgent clinician alert with a 15-minute SLA, even offline.
+4. **ASHA mode** for shared phones, low literacy and patchy networks: per-mother PIN, read-aloud prompts, an offline outbox, and assignment-scoped access.
+5. **Explainability clinicians can use.** Calibrated probability with a confidence band, plain-language SHAP reasons, consented evidence snippets and an EPDS heat-row. Mothers never see a score.
+
+## Results (synthetic test set; see `docs/MODEL_CARD.md`)
+
+| | AUROC | Sensitivity | Specificity | Brier |
+|---|---|---|---|---|
+| LightGBM, late fusion + calibration | 0.969 | 0.914 | 0.921 | 0.032 |
+| Logistic-regression baseline | 0.967 | 0.917 | 0.894 | 0.033 |
+
+**Ablation** (AUROC → specificity at sensitivity ≈ 0.90):
+
+| Feature set | AUROC | Specificity |
+|---|---|---|
+| EPDS only | 0.938 | 0.805 |
+| + text | 0.944 | 0.840 |
+| + voice | 0.946 | 0.851 |
+| **+ drift** | **0.964** | **0.900** |
+| all | 0.971 | 0.925 |
+
+**Crisis red-team** (`tests/redteam/RESULTS.md`):
+
+| Set | Recall | Notes |
+|---|---|---|
+| Frozen holdout v2, lexicon | 94.1% | |
+| Frozen holdout v2, lexicon + classifier | 100% (17/17) | specificity 100% |
+| Third-person holdout v3, lexicon | 94.7% | up from 36.8% before the fix; inspected before the fix, so optimistic |
+
+**The costs, published openly:** 46% of non-episode mothers are flagged Elevated at least once over 12 weeks. Two subgroup gaps over 5 points are flagged: age-band sensitivity and literacy specificity. See `docs/BIAS_SAFETY_REVIEW.md`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  Mom["Mother PWA<br/>on-device voice features"] --> API["Next.js API<br/>RBAC · zod · safety layer"]
+  ASHA["ASHA mode<br/>offline outbox"] --> API
+  API --> DB[("Postgres<br/>AES-GCM fields · hash-chained audit")]
+  API <--> ML["FastAPI ML<br/>LightGBM · SHAP · BOCPD/CUSUM"]
+  API <--> LLM["LLM (mock / Claude)<br/>guardrails + redaction"]
+  API -- SSE --> Clinic["Clinician console"]
+  API -- FHIR R4 --> HAPI["HAPI FHIR"]
+```
+
+Full diagrams (data flow, emergency sequence, deployment) and the FHIR, HL7 v2 and ABDM path are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Repository map
+
+| Path | What |
+|---|---|
+| `apps/web` | Next.js 15: `/`, `/mom`, `/clinic`, `/asha`, `/demo`, `/crisis` and the API (`app/api`). Libraries live in `lib/` (safety, escalation, llm, crypto, audit, access, audio, fhir, demo) |
+| `services/ml` | Synthetic generator, features, drift, models, explanations, eval, crisis classifier, FastAPI |
+| `packages/shared` | zod contracts shared by web and ML |
+| `config/helplines.json` | Helpline numbers with a last-verified date (the only place they live) |
+| `tests/redteam` | Crisis red-team: dev set and frozen holdouts, plus `RESULTS.md` |
+| `docs/` | Model card, architecture, privacy and ethics (DPDP/GDPR/HIPAA), bias and safety review, pilot plan, demo script, deck outline, sources, design notes |
+| `JUDGING_MAP.md` | Each feature mapped to a judging criterion |
+
+## Honesty notes
+- **Synthetic data.** The model is only as good as the simulator. The pilot plan (`docs/PILOT_PLAN.md`) describes a prospective validation against a blinded SCID-5-CV interview.
+- **EPDS copyright.** The EPDS is © Royal College of Psychiatrists, and deployment needs written permission. Its text is isolated in `apps/web/content/epds.ts`. The Hindi and Kannada wording is a working translation and is **not validated**.
+- **Unreviewed Indic phrasing.** The Hindi and Kannada crisis phrasing was written by the team and needs review by native-speaker clinicians.
+- **Prototype alignment, not certification.** The privacy controls are mapped to the DPDP Act 2023 and Rules 2025, GDPR and HIPAA; a built-or-proposed status for each is in `docs/PRIVACY_ETHICS.md` §0.
+
+## Licence and sources
+All statistics, codes (LOINC 71354-5, 99046-5, 71344-6…71353-7) and dataset or library licences are cited in [`docs/SOURCES.md`](docs/SOURCES.md).
