@@ -193,7 +193,7 @@ fill(b, [
     label("WHAT IS NEW", 2),
     bullet(Wb("Personal-baseline drift: "), W("Meera flagged "), R("15 days"), W(" before her EPDS reached 13")),
     bullet(Wb("Private voice: "), W("analysed on the phone; only 26 numbers are sent")),
-    bullet(Wb("Safety outside the AI: "), W("caught "), R("18/19"), W(" third-person crisis reports on a frozen holdout")),
+    bullet(Wb("Safety outside the AI: "), W("caught "), R("17/17"), W(" crisis messages on a clean frozen holdout (lexicon + classifier)")),
     bullet(Wb("ASHA mode: "), W("shared phones, read-aloud, per-mother PIN, offline sync")),
     bullet(Wb("Explainable triage: "), W("plain-language reasons and confidence band for clinicians")),
     label("WHO PAYS", 14),
