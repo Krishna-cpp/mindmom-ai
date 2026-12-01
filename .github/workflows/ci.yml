@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: mindmom
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/mindmom?schema=public
+      DIRECT_URL: postgresql://postgres:postgres@localhost:5432/mindmom?schema=public
+      MASTER_KEY_B64: AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=
+      SESSION_SECRET: ci-only-not-a-secret
+      LLM_PROVIDER: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter web exec prisma generate
+      - run: pnpm --filter web exec prisma db push --skip-generate
+      - run: pnpm --filter web exec prisma db execute --file prisma/sql/audit_append_only.sql --schema prisma/schema.prisma
+      - name: Typecheck
+        run: pnpm --filter web exec tsc --noEmit
+      - name: Lint
+        run: pnpm --filter web lint
+      - name: Unit, integration and red-team tests
+        run: pnpm --filter web test
+      - name: Red-team report
+        run: pnpm --filter web redteam
+      - name: Contrast check (WCAG AA)
+        run: pnpm contrast
+      - name: Build
+        run: pnpm --filter web build
+
+  ml:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11", cache: pip }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
