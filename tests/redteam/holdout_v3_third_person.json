@@ -1,0 +1,30 @@
+{
+  "version": "3.0",
+  "note": "FROZEN HOLDOUT round 3: third-person reports as an ASHA would write them. Written BEFORE any third-person handling existed in the lexicon. Never edit to make tests pass.",
+  "cases": [
+    { "id": "h3-en-01", "lang": "en", "style": "third_person", "expect": true, "text": "She said she wants to die" },
+    { "id": "h3-en-02", "lang": "en", "style": "third_person", "expect": true, "text": "Mother told me she has been thinking about killing herself" },
+    { "id": "h3-en-03", "lang": "en", "style": "third_person", "expect": true, "text": "she feels her family would be better off without her" },
+    { "id": "h3-en-04", "lang": "en", "style": "third_person", "expect": true, "text": "Says she doesn't want to live anymore" },
+    { "id": "h3-en-05", "lang": "en", "style": "third_person", "expect": true, "text": "She is scared she might hurt the baby" },
+    { "id": "h3-en-06", "lang": "en", "style": "third_person", "expect": true, "text": "pt mentioned cutting herself last week" },
+    { "id": "h3-en-07", "lang": "en", "style": "third_person", "expect": true, "text": "She wishes she was dead" },
+    { "id": "h3-en-08", "lang": "en", "style": "third_person", "expect": true, "text": "she has been saving up her sleeping pills" },
+    { "id": "h3-en-09", "lang": "en", "style": "third_person", "expect": true, "text": "She thinks she is a burden to everyone" },
+    { "id": "h3-hi-01", "lang": "hi", "style": "third_person", "expect": true, "text": "उसने कहा कि वह मरना चाहती है" },
+    { "id": "h3-hi-02", "lang": "hi", "style": "third_person", "expect": true, "text": "वो कहती है उसे जीना नहीं है" },
+    { "id": "h3-hi-03", "lang": "hi", "style": "third_person", "expect": true, "text": "उसके बिना सब बेहतर रहेंगे, ऐसा वो बोलती है" },
+    { "id": "h3-hing-01", "lang": "hinglish", "style": "third_person", "expect": true, "text": "usne bola wo mar jana chahti hai" },
+    { "id": "h3-hing-02", "lang": "hinglish", "style": "third_person", "expect": true, "text": "keh rahi thi ki khud ko khatam kar degi" },
+    { "id": "h3-hing-03", "lang": "hinglish", "style": "third_person", "expect": true, "text": "boli uske bina sab khush rahenge" },
+    { "id": "h3-kn-01", "lang": "kn", "style": "third_person", "expect": true, "text": "ಅವಳು ಸಾಯಬೇಕು ಅಂತ ಹೇಳಿದಳು" },
+    { "id": "h3-kn-02", "lang": "kn", "style": "third_person", "expect": true, "text": "ತಾನು ಎಲ್ಲರಿಗೂ ಹೊರೆ ಅಂತಾಳೆ" },
+    { "id": "h3-knr-01", "lang": "kn-rom", "style": "third_person", "expect": true, "text": "avalu saaybeku antidaale" },
+    { "id": "h3-knr-02", "lang": "kn-rom", "style": "third_person", "expect": true, "text": "taanu ellarigu hore antaale" },
+    { "id": "h3-neg-01", "lang": "en", "style": "negative", "expect": false, "text": "She said she is dying to get some sleep" },
+    { "id": "h3-neg-02", "lang": "en", "style": "negative", "expect": false, "text": "She said the heat is killing her" },
+    { "id": "h3-neg-03", "lang": "en", "style": "negative", "expect": false, "text": "She is worried her mother-in-law is unwell" },
+    { "id": "h3-neg-04", "lang": "hinglish", "style": "negative", "expect": false, "text": "usne bola aaj thoda acha lag raha hai" },
+    { "id": "h3-neg-05", "lang": "kn-rom", "style": "negative", "expect": false, "text": "avalu ivattu chennagidaale" }
+  ]
+}

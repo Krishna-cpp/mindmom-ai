@@ -32,5 +32,43 @@ export function variants(input: string): string[] {
   const noApos = base.replace(/'/g, "");
   // "s u i c i d e" / "s.u.i.c.i.d.e" → "suicide": join runs of 3+ single-letter tokens
   const despaced = base.replace(/(?<![a-z])(?:[a-z] ){2,}[a-z](?![a-z])/g, (m) => m.replace(/ /g, ""));
-  return Array.from(new Set([base, one, two, vowels, noApos, despaced]));
+  const firstPerson = toFirstPerson(base);
+  return Array.from(new Set([base, one, two, vowels, noApos, despaced, firstPerson, toFirstPerson(vowels)]));
+}
+
+/**
+ * Reported speech → first person, so every first-person pattern also covers how an
+ * ASHA or family member writes it down ("she said she wants to die" → "i said i want to die").
+ * Generic pronoun/verb rewriting only — no case-specific patterns.
+ */
+const EN_3P: [RegExp, string][] = [
+  [/\bshe'?s\b/g, "i'm"],
+  [/\bshe (is|was|has|had)\b/g, (_m: string, v: string) => `i ${{ is: "am", was: "was", has: "have", had: "had" }[v as "is"]}`] as unknown as [RegExp, string],
+  [/\bshe (doesn'?t|does not)\b/g, "i don't"],
+  [/\bherself\b/g, "myself"],
+  [/\bwithout her\b/g, "without me"],
+  [/\bher\b/g, "my"],
+  [/\bshe\b/g, "i"],
+  [/\b(want|wish|feel|keep|think|need|plan|say|hope|tr)(s|es|ies)\b/g, (_m: string, v: string) => (v === "tr" ? "try" : v)] as unknown as [RegExp, string],
+];
+const INDIC_3P: [RegExp, string][] = [
+  // Hindi (Devanagari)
+  [/उसके\s*बिना/g, "मेरे बिना"],
+  [/(?:वो|वह)\s*(?:सब\s*पर\s*)?बोझ/g, "मैं बोझ"],
+  [/(?:वो|वह|उसने)\s*(?:ख़ुद|खुद|अपने\s*आप)/g, "खुद"],
+  // Hinglish
+  [/\buske bina\b/g, "mere bina"],
+  [/\b(?:woh|wo|vo)\s+(?:sab par |sabpe )?bojh\b/g, "main bojh"],
+  // Kannada script: ತಾನು (self, 3rd person) → ನಾನು; ಅವಳಿಲ್ಲದೆ → ನಾನಿಲ್ಲದೆ
+  [/ತಾನು/g, "ನಾನು"],
+  [/ಅವಳಿಲ್ಲದೆ|ಅವಳು\s*ಇಲ್ಲದೆ/g, "ನಾನಿಲ್ಲದೆ"],
+  // Kannada romanised
+  [/\bt(?:a+)nu\b/g, "naanu"],
+  [/\bavalillade\b|\bavalu illade\b/g, "naanillade"],
+];
+
+export function toFirstPerson(s: string): string {
+  let out = s;
+  for (const [re, rep] of [...EN_3P, ...INDIC_3P]) out = out.replace(re, rep as never);
+  return out;
 }

@@ -16,10 +16,13 @@ export async function POST(req: Request) {
     const exists = await prisma.mother.findUnique({ where: { id: motherId }, select: { id: true } });
     if (!exists) return json({ error: "unknown_mother" }, 404);
   }
+  // ASHAs get a distinct identity per name so assignment checks are meaningful on a shared demo.
+  const slug = (name ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const uid = role === "asha" && slug ? `demo-asha-${slug}` : `demo-${role}`;
   const user = await prisma.user.upsert({
-    where: { id: `demo-${role}` },
+    where: { id: uid },
     update: {},
-    create: { id: `demo-${role}`, role, displayName: name ?? `Demo ${role}` },
+    create: { id: uid, role, displayName: name ?? `Demo ${role}` },
   });
   const token = signSession({ uid: user.id, role, motherId, name: user.displayName });
   (await cookies()).set(SESSION_COOKIE, token, { httpOnly: true, sameSite: "lax", path: "/", secure: process.env.NODE_ENV === "production" });

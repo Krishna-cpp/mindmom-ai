@@ -6,7 +6,8 @@
 import { CheckInInput } from "@mindmom/shared";
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
-import { json, error, zodError, getSession, canAccessMother } from "@/lib/http";
+import { json, error, zodError, getSession } from "@/lib/http";
+import { authorizeMother } from "@/lib/access";
 import { sealForMother } from "@/lib/crypto";
 import { screenText } from "@/lib/escalation";
 import { audit } from "@/lib/audit";
@@ -18,7 +19,7 @@ export async function POST(req: Request) {
   if (!parsed.success) return zodError(parsed.error);
   const b = parsed.data;
   const s = await getSession();
-  if (!canAccessMother(s, b.motherId) || (s!.role !== "mother" && s!.role !== "asha")) return error(403, "forbidden");
+  if (!(await authorizeMother(s, b.motherId, "checkins", { roles: ["mother", "asha"] }))) return error(403, "forbidden");
 
   if (b.clientId) {
     const dup = await prisma.checkIn.findUnique({ where: { clientId: b.clientId }, select: { id: true } });

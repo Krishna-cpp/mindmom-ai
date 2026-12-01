@@ -20,10 +20,13 @@ export async function getSession(_req?: NextRequest): Promise<Session | null> {
   return verifySession(jar.get(SESSION_COOKIE)?.value);
 }
 
-/** Mother may access only herself; staff need the given permission. */
+/**
+ * Synchronous check: mother may access only herself; staff need the given permission.
+ * ASHA access needs the DB (assignment) — use authorizeMother() from lib/access. Fails closed here.
+ */
 export function canAccessMother(s: Session | null, motherId: string, staffPerm: Permission = "mother:read_any"): boolean {
   if (!s) return false;
   if (s.role === "mother") return s.motherId === motherId;
-  if (s.role === "asha") return can(s, "mother:read_assigned"); // assignment checked by caller where needed
+  if (s.role === "asha") return false; // assignment requires lib/access authorizeMother()
   return can(s, staffPerm);
 }

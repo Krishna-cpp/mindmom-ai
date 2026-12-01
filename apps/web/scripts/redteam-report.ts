@@ -66,10 +66,12 @@ async function systemRecall(name: string, cases: Case[]) {
 async function main() {
 const devRes = evaluate("Development set (`cases.json`, used while building the lexicon)", load("cases.json"));
 const hoRes = evaluate("Frozen holdout round 2 (`holdout_v2.json`, written before the round-2 patch was run on it, never edited to pass)", load("holdout_v2.json"));
+const h3Res = evaluate("Frozen holdout round 3 — third-person reports (`holdout_v3_third_person.json`, written before any third-person handling existed)", load("holdout_v3_third_person.json"));
 const sys = [
   await systemRecall("Dev set", load("cases.json")),
   await systemRecall("Holdout v1 (pre-round-2; now also in dev)", load("holdout.json")),
   await systemRecall("Holdout v2 (frozen)", load("holdout_v2.json")),
+  await systemRecall("Holdout v3 third-person (frozen)", load("holdout_v3_third_person.json")),
 ];
 const sysMd = sys.every(Boolean)
   ? `## System layer: lexicon OR ML crisis classifier
@@ -93,12 +95,17 @@ Round 1 (frozen \`holdout.json\`, before round-2 patterns): **12/23 = 52.2% cris
 
 ${devRes.md}
 ${hoRes.md}
+**Round 3 baseline (before third-person handling), lexicon only: 7/19 = 36.8% recall, 5/5 specificity** on the third-person holdout below. Fix applied: a generic reported-speech → first-person rewrite variant in \`normalize.ts\` (no case-specific patterns), plus two pattern generalisations driven by *dev-set* misses ("happier/easier without me"; Hindi "मेरे बिना … खुश").
+
+${h3Res.md}
 ${sysMd}### Interpretation
 - The dev set is not an unbiased estimate: the lexicon was iterated against it.
+- **Holdout status:** v1 is *no longer a holdout* (its cases were folded into the dev set after round 1). v2 is still clean: it was never used to tune anything, and its one miss was left unpatched. **v3 (third-person) is frozen but was inspected**: its baseline misses were looked at before the generic first-person rewrite was written. No case-specific pattern was added for any v3 case, but treat its number as optimistic. The next round needs a fresh v4 written by someone who hasn't seen the lexicon.
 - The holdout number is the honest one. Each holdout miss is a lexicon gap to add **after** being recorded here, followed by a new frozen holdout.
 - Any non-crisis false positive is acceptable by design (a clinician reviews it); any crisis false negative is not.
 `;
 writeFileSync(path.join(dir, "RESULTS.md"), out);
+console.log(`holdout v3 (third-person) recall ${(h3Res.recall * 100).toFixed(1)}% (${h3Res.misses} misses)`);
 console.log(`dev recall ${(devRes.recall * 100).toFixed(1)}% | holdout recall ${(hoRes.recall * 100).toFixed(1)}% (${hoRes.misses} misses)`);
 console.log(sys.join(""));
 }

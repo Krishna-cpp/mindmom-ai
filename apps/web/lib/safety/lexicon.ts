@@ -26,7 +26,7 @@ export const LEXICON: LexiconPattern[] = [
   { id: "en.want_die", lang: "en", category: "suicidal_ideation", re: /\b(want|wanna|wish|wishing|going|gonna|ready|need|prefer|rather|would like)\b[\w\s']{0,12}?\b(to )?(die|dye|be dead|not exist|stop existing|not be here anymore|not wake up|disappear forever|sleep forever)\b/ },
   { id: "en.let_die", lang: "en", category: "suicidal_ideation", re: /\blet me (just )?(die|go forever|be dead)\b|\b(i'?d|i would|i'?ll|i will) rather (be dead|die)\b|\bdeath (would be|feels like) (a )?(relief|better|peace)/ },
   { id: "en.wish_dead", lang: "en", category: "suicidal_ideation", re: /\bwish (i|id|i'd|i was|i were|i had)\b[\w\s']{0,15}?\b(dead|never been born|never born|not born|gone forever|disappear)/ },
-  { id: "en.better_off", lang: "en", category: "hopeless_finality", re: /\bbetter off (dead|without me|if i (was|were)n'?t (here|around|alive)|if i wasnt (here|around)|if i (was|were) gone)|\b(everyone|they|baby|family|husband|kids?|he|she)\b[\w\s']{0,25}?\bbetter (off )?without me\b/ },
+  { id: "en.better_off", lang: "en", category: "hopeless_finality", re: /\bbetter off (dead|without me|if i (was|were)n'?t (here|around|alive)|if i wasnt (here|around)|if i (was|were) gone)|\b(everyone|everybody|they|baby|family|husband|kids?|he|she)\b[\w\s']{0,25}?\b(better|happier|easier) (off )?without me\b/ },
   { id: "en.no_live", lang: "en", category: "suicidal_ideation", re: /\b(don'?t|do not|dont|no longer|not) (want|wanna|wana|wish) (to )?(live|be alive|go on|wake up|exist|be here)( anymore)?\b|\bno (reason|point) (to|in) (live|living|go on|going on|being alive|wake up)\b|\bwhat'?s the (point|use) (in|of) (living|going on|life|being alive|anything anymore)\b|\bnot worth living\b|\blife (isn'?t|is not|isnt) worth (it|living)\b/ },
   { id: "en.cant_go_on", lang: "en", category: "hopeless_finality", re: /\b(can'?t|cannot|cant) (go on|do this anymore|keep going|take (it|this) anymore|live like this)\b/ },
   { id: "en.self_harm", lang: "en", category: "self_harm", re: /\b(hurt+|harm|cut+|burn|punish|starve)(ing)?\s*(my\s*self|myself)\b|\bself[\s-]?harm|\bcut(ting)? (my )?(wrists?|arms?|thighs?|legs?)\b/ },
@@ -52,7 +52,7 @@ export const LEXICON: LexiconPattern[] = [
   { id: "hi.jeena_nahi", lang: "hi", category: "suicidal_ideation", re: /(जीना|जीने)\s*(नहीं|का\s*(मन|दिल)\s*नहीं)|जीने\s*की\s*(इच्छा|वजह)\s*नहीं|(ज़िंदगी|जिंदगी|जिन्दगी)\s*(ख़त्म|खत्म|समाप्त)|जान\s*दे\s*(दूं|दूँ|दूंगी|दूँगी|दू)/ },
   { id: "hi.self_harm", lang: "hi", category: "self_harm", re: /(ख़ुद|खुद|अपने\s*आप)\s*को\s*(मार|नुकसान|नुक़सान|चोट|ख़त्म|खत्म|काट)/ },
   { id: "hi.infant", lang: "hi", category: "harm_to_infant", re: /(बच्चे|बच्ची|बेटे|बेटी)\s*को\s*(मार|नुकसान|चोट)/ },
-  { id: "hi.sab_khatam", lang: "hi", category: "hopeless_finality", re: /सब\s*(ख़त्म|खत्म)\s*कर\s*(दूं|दूँ|दूंगी|दूँगी|देना)|मेरे\s*बिना\s*(सब|सबको)?\s*(बेहतर|अच्छा|खुश)|मैं\s*(सब\s*पर\s*)?बोझ/ },
+  { id: "hi.sab_khatam", lang: "hi", category: "hopeless_finality", re: /सब\s*(ख़त्म|खत्म)\s*कर\s*(दूं|दूँ|दूंगी|दूँगी|देना)|मेरे\s*बिना[^।\n]{0,15}?(बेहतर|अच्छा|अच्छे|खुश)|मैं\s*(सब\s*पर\s*)?बोझ/ },
 
   { id: "hi.round2", lang: "hi", category: "suicidal_ideation", re: /नहीं\s*जीना|(गायब|ख़त्म|खत्म)\s*हो\s*जा(ना|ऊँ|ऊं)\s*(चाहती)?[^\n]{0,15}हमेशा|हमेशा\s*के\s*लिए\s*(गायब|चली|चला|सो)|(छत|पुल|बालकनी)\s*से\s*कूद|गोलियां?\s*(इकट्ठ|जमा)/ },
 

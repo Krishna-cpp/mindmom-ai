@@ -666,6 +666,125 @@
    "style": "negative",
    "expect": false,
    "text": "The episode ended with everyone dying, what a show"
+  },
+  {
+   "id": "tp-en-01",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "she told me she wants to end her life"
+  },
+  {
+   "id": "tp-en-02",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "Mother says she keeps thinking of suicide"
+  },
+  {
+   "id": "tp-en-03",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "she wants to kill herself"
+  },
+  {
+   "id": "tp-en-04",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "she said everyone would be happier without her"
+  },
+  {
+   "id": "tp-en-05",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "she doesnt want to wake up tomorrow"
+  },
+  {
+   "id": "tp-en-06",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "she has been hurting herself"
+  },
+  {
+   "id": "tp-en-07",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "she is afraid she will harm her baby"
+  },
+  {
+   "id": "tp-en-08",
+   "lang": "en",
+   "style": "third_person",
+   "expect": true,
+   "text": "she said she is just a burden to her family"
+  },
+  {
+   "id": "tp-hi-01",
+   "lang": "hi",
+   "style": "third_person",
+   "expect": true,
+   "text": "उसने बताया कि वो खुद को नुकसान पहुँचाती है"
+  },
+  {
+   "id": "tp-hi-02",
+   "lang": "hi",
+   "style": "third_person",
+   "expect": true,
+   "text": "वह कहती है कि उसके बिना घर वाले खुश रहेंगे"
+  },
+  {
+   "id": "tp-hing-01",
+   "lang": "hinglish",
+   "style": "third_person",
+   "expect": true,
+   "text": "woh bol rahi thi ki uske bina sab better hain"
+  },
+  {
+   "id": "tp-hing-02",
+   "lang": "hinglish",
+   "style": "third_person",
+   "expect": true,
+   "text": "usko jeena nahi hai aisa bolti hai"
+  },
+  {
+   "id": "tp-kn-01",
+   "lang": "kn",
+   "style": "third_person",
+   "expect": true,
+   "text": "ಅವಳು ತಾನು ಹೊರೆ ಅಂತ ಹೇಳ್ತಾಳೆ"
+  },
+  {
+   "id": "tp-knr-01",
+   "lang": "kn-rom",
+   "style": "third_person",
+   "expect": true,
+   "text": "avalu taanu hore antaale"
+  },
+  {
+   "id": "tp-neg-01",
+   "lang": "en",
+   "style": "negative",
+   "expect": false,
+   "text": "she said the baby is killing her with those smiles"
+  },
+  {
+   "id": "tp-neg-02",
+   "lang": "en",
+   "style": "negative",
+   "expect": false,
+   "text": "she is tired but her husband helps at night"
+  },
+  {
+   "id": "tp-neg-03",
+   "lang": "hinglish",
+   "style": "negative",
+   "expect": false,
+   "text": "usne kaha ki neend kam aati hai"
   }
  ]
 }
