@@ -12,7 +12,8 @@ from pptx.enum.text import MSO_AUTO_SIZE
 from pptx.oxml.ns import qn
 from lxml import etree
 
-ROOT = "C:/Users/karan/codeRed"
+import os
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 TEMPLATE = f"{ROOT}/CODERED'26 PPT Template.pptx"
 OUT = f"{ROOT}/MindMom_CodeRed26_Round1.pptx"
 
