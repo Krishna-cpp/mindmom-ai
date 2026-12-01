@@ -1,28 +1,45 @@
 {
   "lastVerified": "2026-12-01",
-  "verifiedBy": "web search of official/institutional pages; re-verify before demo",
+  "verifiedBy": "DGHS NMHP page + MHA office memo (see docs/SOURCES.md); re-verify before demo",
   "country": "IN",
   "helplines": [
     {
       "id": "tele-manas",
       "name": "Tele-MANAS",
       "numbers": [
-        { "display": "14416", "tel": "14416" },
-        { "display": "1-800-891-4416", "tel": "18008914416" }
+        {
+          "display": "14416",
+          "tel": "14416"
+        },
+        {
+          "display": "1800-89-14416",
+          "tel": "18008914416"
+        }
       ],
-      "description": "National Tele Mental Health Programme (MoHFW, NIMHANS nodal centre). Free counselling, emotional support and referral.",
+      "description": "National Tele Mental Health Programme (MoHFW; NIMHANS nodal centre). Free counselling, emotional support and referral.",
       "hours": "24×7",
-      "languages": ["en", "hi", "kn", "and ~20 Indian languages"],
+      "languages": [
+        "en",
+        "hi",
+        "~20 Indian languages (Kannada on calls unverified)"
+      ],
       "scope": "crisis",
-      "source": "https://jipmer.edu.in/Tele-MANAS"
+      "source": "https://dghs.mohfw.gov.in/national-mental-health-programme.php"
     },
     {
       "id": "erss-112",
       "name": "Emergency (ERSS)",
-      "numbers": [{ "display": "112", "tel": "112" }],
+      "numbers": [
+        {
+          "display": "112",
+          "tel": "112"
+        }
+      ],
       "description": "National emergency response number for immediate danger.",
-      "hours": "24×7",
-      "languages": ["multi"],
+      "hours": "Single emergency number in all States/UTs (police, fire, ambulance)",
+      "languages": [
+        "multi"
+      ],
       "scope": "emergency",
       "source": "https://112.gov.in/"
     }

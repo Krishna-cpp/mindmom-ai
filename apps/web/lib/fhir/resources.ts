@@ -3,14 +3,17 @@
  * no name/phone/address). Codes:
  *   - LOINC 71354-5  Edinburgh Postnatal Depression Scale [EPDS] (panel)      — verified, see docs/SOURCES.md
  *   - LOINC 99046-5  Total score [EPDS]                                        — verified, see docs/SOURCES.md
- *   - Item-level LOINC codes: populated in EPDS_ITEM_LOINC only after verification (else linkId only).
+ *   - Item-level LOINC codes 71344-6 … 71353-7 — verified, see docs/SOURCES.md
  * Custom CodeSystem for MindMom-specific concepts lives under SYSTEM_URL.
  */
 export const SYSTEM_URL = "https://mindmom.example.org/fhir";
 const LOINC = "http://loinc.org";
 
 /** Fill only with codes verified against loinc.org (docs/SOURCES.md). Empty → linkId only. */
-export const EPDS_ITEM_LOINC: Record<number, string> = {};
+export const EPDS_ITEM_LOINC: Record<number, string> = {
+  1: "71344-6", 2: "71345-3", 3: "71346-1", 4: "71347-9", 5: "71348-7",
+  6: "71349-5", 7: "71350-3", 8: "71351-1", 9: "71352-9", 10: "71353-7",
+}; // verified via NLM LOINC mirror; panel/total/item10 cross-checked on tx.fhir.org (docs/SOURCES.md)
 
 export interface FhirInput {
   pseudoId: string;
