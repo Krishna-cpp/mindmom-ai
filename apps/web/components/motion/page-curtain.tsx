@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { useRouter } from "next/navigation";
 import * as React from "react";
 import { ease } from "./tokens";

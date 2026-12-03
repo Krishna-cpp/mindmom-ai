@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
+import { LayoutGroup, motion, useReducedMotion } from "@/components/motion/lite";
 import * as React from "react";
 import { spring } from "../motion/tokens";
 import { cn } from "./cn";

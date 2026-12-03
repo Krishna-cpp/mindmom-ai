@@ -1,7 +1,7 @@
 "use client";
 
 import type { ConsentScopes, ProsodyFeatures, WearableFeatures } from "@mindmom/shared";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { AudioLines, Lock, MessageCircleHeart, Mic, PenLine, ShieldCheck, Square, Trash2, Watch } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

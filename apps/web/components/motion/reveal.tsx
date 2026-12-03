@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion, type HTMLMotionProps } from "framer-motion";
+import { motion, useReducedMotion, type HTMLMotionProps } from "@/components/motion/lite";
 import * as React from "react";
 import { dur, ease } from "./tokens";
 

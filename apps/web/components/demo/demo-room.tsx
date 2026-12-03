@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "@/components/motion/lite";
 import { BarChart3, ChevronLeft, ChevronRight, Database, Loader2, Pause, Play, RotateCcw, Sparkles } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";

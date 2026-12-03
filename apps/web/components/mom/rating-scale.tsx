@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/components/motion/lite";
 import * as React from "react";
 import { cn } from "@/components/ui/cn";
 

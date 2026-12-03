@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "@/components/motion/lite";
 import { Activity, ExternalLink, Radio, RotateCw } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";

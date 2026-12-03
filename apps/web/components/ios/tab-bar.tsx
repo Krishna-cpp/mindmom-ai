@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/components/motion/lite";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import * as React from "react";

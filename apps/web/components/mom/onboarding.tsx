@@ -1,7 +1,7 @@
 "use client";
 
 import type { ConsentScopes } from "@mindmom/shared";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { Check, ChevronLeft, Ear, BookOpen, BookOpenText, Sparkles, X as XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";

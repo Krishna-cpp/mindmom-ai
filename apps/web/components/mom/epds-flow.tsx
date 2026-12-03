@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { Check, Clock, Languages, MessageCircleHeart, Phone } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

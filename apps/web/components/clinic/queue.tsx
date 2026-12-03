@@ -1,7 +1,7 @@
 "use client";
 
 import type { ActionType, AlertKind } from "@mindmom/shared";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { Check, CheckCheck, ChevronDown, ChevronsUp, ExternalLink, Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";

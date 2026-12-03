@@ -57,7 +57,7 @@
   /* type families (next/font variables set on <html>) */
   --font-sans: var(--font-ui), var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, "Noto Sans", sans-serif;
   --font-display: var(--font-serif), var(--font-deva), var(--font-knda), "Iowan Old Style", Georgia, serif;
-  --font-mono: var(--font-code), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* type scale — iOS-flavoured names; display sizes are fluid */
   --text-display-2xl: clamp(3.25rem, 1.6rem + 8.4vw, 10.5rem);
@@ -270,3 +270,9 @@ html.lenis, html.lenis body { height: auto; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ---- Redesign: restrained motion + soft circle ---------------------------------- */
+.mm-enter { animation: mm-enter 180ms ease-out both; }
+@keyframes mm-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mm-enter { animation: none; } }
+.mm-soft-circle { background: radial-gradient(circle at 35% 30%, #f3c9b4 0%, #d98a6c 55%, #c47358 100%); }

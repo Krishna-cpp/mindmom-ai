@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { ChevronDown, Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";

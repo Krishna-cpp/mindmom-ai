@@ -1,9 +1,9 @@
-import { Geist_Mono, Instrument_Serif, Inter_Tight, Noto_Sans_Devanagari, Noto_Sans_Kannada } from "next/font/google";
+import { Instrument_Serif, Inter_Tight, Noto_Sans_Devanagari, Noto_Sans_Kannada } from "next/font/google";
 
 /** Display serif — headlines, large numbers, the "voice" of MindMom. */
 export const fontSerif = Instrument_Serif({
   weight: "400",
-  style: ["normal", "italic"],
+  style: ["normal"],
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
@@ -33,11 +33,4 @@ export const fontKnda = Noto_Sans_Kannada({
   preload: false,
 });
 
-/** Mono — clinic data, Kbd, IDs. */
-export const fontCode = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-code",
-  display: "swap",
-});
-
-export const fontVariables = [fontSerif, fontUi, fontDeva, fontKnda, fontCode].map((f) => f.variable).join(" ");
+export const fontVariables = [fontSerif, fontUi, fontDeva, fontKnda].map((f) => f.variable).join(" ");

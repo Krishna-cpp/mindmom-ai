@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/components/motion/lite";
 import { BookHeart, CloudOff, HeartHandshake, MessageCircleHeart, RefreshCw, Shield, Sun, Waves } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";

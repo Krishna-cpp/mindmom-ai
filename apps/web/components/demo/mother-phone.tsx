@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { BatteryMedium, HeartHandshake, Mic, Moon, Phone, ShieldCheck, Siren, Smile, Watch } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
