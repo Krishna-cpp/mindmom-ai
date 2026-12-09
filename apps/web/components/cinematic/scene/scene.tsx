@@ -24,6 +24,7 @@ const SceneCanvas = dynamic(() => import("./scene-canvas"), { ssr: false, loadin
 
 export function Scene({ still, className, label, ...rest }: SceneProps) {
   const [mount, setMount] = React.useState(false);
+  const [live, setLive] = React.useState(false); // canvas is rendering → fade the still out (no double image)
   React.useEffect(() => {
     let cancelled = false;
     void import("./gl").then(({ shouldUseStill }) => {
@@ -38,8 +39,8 @@ export function Scene({ still, className, label, ...rest }: SceneProps) {
   }, []);
   return (
     <div className={cn("relative", className)} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true}>
-      <div className="absolute inset-0">{still}</div>
-      {mount && <SceneCanvas {...rest} />}
+      <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: live ? 0 : 1 }}>{still}</div>
+      {mount && <SceneCanvas {...rest} onReady={() => setLive(true)} />}
     </div>
   );
 }

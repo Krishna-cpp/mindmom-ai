@@ -2,7 +2,7 @@
 import * as React from "react";
 import { ParticleScene, type OrbState, type SceneMode } from "./gl";
 
-export default function SceneCanvas({ mode, bloom, orbState, getAmplitude }: { mode: SceneMode; bloom?: number; orbState?: OrbState; getAmplitude?: () => number }) {
+export default function SceneCanvas({ mode, bloom, orbState, getAmplitude, onReady }: { mode: SceneMode; bloom?: number; orbState?: OrbState; getAmplitude?: () => number; onReady?: () => void }) {
   const ref = React.useRef<HTMLCanvasElement>(null);
   const scene = React.useRef<ParticleScene | null>(null);
   const [ready, setReady] = React.useState(false);
@@ -13,6 +13,7 @@ export default function SceneCanvas({ mode, bloom, orbState, getAmplitude }: { m
       scene.current = new ParticleScene(ref.current, { mode, bloom, orbState, getAmplitude });
       scene.current.start();
       setReady(true);
+      onReady?.();
     } catch (e) {
       console.warn("[scene] WebGL unavailable, using still:", e instanceof Error ? e.message : e);
       scene.current = null; // stay on the still
