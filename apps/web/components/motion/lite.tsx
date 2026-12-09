@@ -64,10 +64,16 @@ export function useReducedMotion(): boolean {
   const [reduce, setReduce] = React.useState(false);
   React.useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const on = () => setReduce(mq.matches);
+    const root = document.documentElement;
+    const on = () => setReduce(mq.matches || root.classList.contains("mm-reduced-motion"));
+    const observer = new MutationObserver(on);
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
     on();
     mq.addEventListener("change", on);
-    return () => mq.removeEventListener("change", on);
+    return () => {
+      mq.removeEventListener("change", on);
+      observer.disconnect();
+    };
   }, []);
   return reduce;
 }

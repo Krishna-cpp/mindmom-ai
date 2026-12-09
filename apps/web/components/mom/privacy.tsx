@@ -2,30 +2,27 @@
 
 import type { ConsentScopes } from "@mindmom/shared";
 import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
-import { BookHeart, ChevronDown, Code2, Languages, MicOff, NotebookPen, ShieldCheck, Trash2 } from "lucide-react";
+import { ChevronDown, Code2, MicOff, NotebookPen, ShieldCheck, Trash2 } from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
-import { LargeTitleHeader } from "@/components/ios/large-title";
-import { Sheet } from "@/components/ios/sheet";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
-import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toaster";
 import { ConsentList, SCOPE_ORDER } from "./consent-list";
 import { useMom } from "./mom-context";
-import { BackHome, HelpPill } from "./shell";
+import { DawnBackdrop } from "./dawn-backdrop";
+import { PrivacySettings } from "./privacy-settings";
+import { applyAccessibility } from "./settings-store";
 import { KEYS, read, wipeDevice, type LastUpload } from "./store";
-import { WearableConnect } from "./wearable-connect";
+import { getConsent, updateConsent, type ConsentRecord } from "@/lib/services/consent";
+import { deleteMyData } from "@/lib/services/mother";
+import { ServiceError } from "@/lib/services/http";
 
-interface ConsentRecord {
-  id: string;
-  version: string;
-  scopes: ConsentScopes;
-  grantedAt: string;
-  revokedAt: string | null;
-}
+const Sheet = dynamic(() => import("@/components/ios/sheet").then((module) => module.Sheet));
+const WearableConnect = dynamic(() => import("./wearable-connect").then((module) => module.WearableConnect));
 
 const fmtNum = (v: unknown) => (typeof v === "number" ? (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(Math.abs(v) < 1 ? 3 : 2)) : v == null ? "—" : String(v));
 
@@ -33,9 +30,11 @@ export function Privacy() {
   const t = useTranslations("privacy");
   const tf = useTranslations("privacy.fields");
   const tsc = useTranslations("consent.scopes");
+  const more = useTranslations("mom.more");
   const router = useRouter();
   const reduce = useReducedMotion();
-  const { mother, motherId, refresh, discreet, setDiscreet } = useMom();
+  const { mother, motherId, refresh } = useMom();
+  const ts = useTranslations("privacy.preferences");
 
   const [last, setLast] = React.useState<LastUpload | null>(null);
   const [raw, setRaw] = React.useState(false);
@@ -58,8 +57,7 @@ export function Privacy() {
   const loadHistory = React.useCallback(async () => {
     if (!motherId) return;
     try {
-      const r = await fetch(`/api/mothers/${motherId}/consent`, { cache: "no-store" });
-      if (r.ok) setHistory(((await r.json()) as { history: ConsentRecord[] }).history);
+      setHistory((await getConsent(motherId)).history);
     } catch {
       /* offline */
     }
@@ -67,14 +65,13 @@ export function Privacy() {
   React.useEffect(() => void loadHistory(), [loadHistory]);
 
   async function update(key: keyof ConsentScopes, value: boolean) {
-    if (!consent || !motherId) return;
+    if (!consent || !motherId || saving) return;
     const prev = consent;
     const next = { ...consent, [key]: value };
     setConsent(next);
     setSaving(true);
     try {
-      const r = await fetch(`/api/mothers/${motherId}/consent`, { method: "PUT", headers: { "content-type": "application/json" }, body: JSON.stringify(next) });
-      if (!r.ok) throw new Error();
+      await updateConsent(motherId, next);
       toast.success(value ? t("savedOn", { what: tsc(`${key}.title`) }) : t("savedOff", { what: tsc(`${key}.title`) }));
       void refresh();
       void loadHistory();
@@ -90,10 +87,12 @@ export function Privacy() {
     if (!motherId) return;
     setDeleting(true);
     try {
-      const r = await fetch(`/api/mothers/${motherId}`, { method: "DELETE" });
-      if (!r.ok && r.status !== 404) throw new Error();
+      await deleteMyData(motherId).catch((error: unknown) => {
+        if (!(error instanceof ServiceError) || error.status !== 404) throw error;
+      });
       await fetch("/api/auth/demo", { method: "DELETE" }).catch(() => null);
-      await wipeDevice();
+      await wipeDevice(motherId);
+      applyAccessibility({ largerText: false, reduceMotion: false });
       router.replace("/mom/goodbye");
     } catch {
       toast(t("deleteError"));
@@ -108,12 +107,18 @@ export function Privacy() {
   const fieldLabel = (k: string) => (tf.has(k) ? tf(k) : k);
 
   return (
-    <div className="pb-16">
-      <LargeTitleHeader leading={<BackHome />} trailing={<HelpPill compact />} title={t("title")} subtitle={t("subtitle")} />
+    <main className="relative px-4 py-5 sm:px-0">
+      <DawnBackdrop />
+      <div className="relative space-y-3">
+        <GlassPanel className="!p-4 sm:!p-6">
+          <DisplayTitle size="lg" lead={more("privacy")} />
+          <p className="mt-2 text-sm text-ink-muted">{t("subtitle")}</p>
+        </GlassPanel>
+        <PrivacySettings />
 
       {/* What left my phone */}
-      <section id="left" aria-labelledby="left-h" className="mx-4 scroll-mt-20 overflow-hidden rounded-xl bg-surface-raised ring-1 ring-border" data-testid="left-panel">
-        <div className="p-5">
+      <GlassCard as="section" id="left" aria-labelledby="left-h" className="scroll-mt-24 !p-4 sm:!p-6" data-testid="left-panel">
+        <div>
           <h2 id="left-h" className="font-display text-title-1 text-ink">
             {t("leftTitle")}
           </h2>
@@ -125,7 +130,7 @@ export function Privacy() {
           </div>
         </div>
 
-        <div className="px-5 pb-5">
+        <div className="mt-3">
           {!last ? (
             <p className="rounded-lg bg-surface-sunken p-4 text-subhead text-ink-muted">{t("nothingYet")}</p>
           ) : (
@@ -177,19 +182,20 @@ export function Privacy() {
             </>
           )}
         </div>
-      </section>
+      </GlassCard>
 
       {/* Choices */}
-      <div className="mt-10 px-5">
-        <h2 className="font-display text-title-1 text-ink">{t("choicesTitle")}</h2>
+      <GlassCard as="section" className="!p-4 sm:!p-6">
+        <MonoLabel as="h2">{ts("dataSharing")}</MonoLabel>
         <p className="mt-1 text-subhead text-ink-muted">{t("choicesBody")}</p>
-      </div>
-      <div className={cn("mt-4 px-4 transition-opacity", saving && "opacity-80")}>
-        {consent ? <ConsentList value={consent} onChange={(k, v) => void update(k, v)} /> : <div className="h-64 animate-pulse rounded-lg bg-surface-sunken" />}
-      </div>
+        <div className={cn("mt-4", saving && "opacity-80")}>
+          {consent ? <ConsentList value={consent} onChange={(k, v) => void update(k, v)} disabled={saving} /> : <div className="h-64 motion-safe:animate-pulse rounded-lg bg-surface-sunken" />}
+        </div>
+      </GlassCard>
 
       {/* history */}
-      <div className="mt-4 px-4">
+      <GlassCard as="section" className="!p-4 sm:!p-6">
+        <MonoLabel as="h2" className="mb-2 block">{ts("consent")}</MonoLabel>
         <button
           type="button"
           onClick={() => setShowHistory((s) => !s)}
@@ -219,48 +225,26 @@ export function Privacy() {
             {history && !history.length && <li className="text-footnote text-ink-muted">{t("historyEmpty")}</li>}
           </ol>
         )}
-      </div>
+      </GlassCard>
 
       {/* wearable */}
-      <div className="mt-10">
+      <GlassCard className="!p-0">
         <WearableConnect consented={!!consent?.wearable} onEnableConsent={() => void update("wearable", true)} />
-      </div>
-
-      {/* settings */}
-      <div className="mt-10 px-5">
-        <h2 className="font-display text-title-1 text-ink">{t("settingsTitle")}</h2>
-      </div>
-      <div className="mx-4 mt-4 flex flex-col divide-y divide-border/70 overflow-hidden rounded-xl bg-surface-raised ring-1 ring-border/60">
-        <div className="flex items-center gap-3 p-4">
-          <span className="grid size-8 place-items-center rounded-[9px] bg-accent-soft text-accent-soft-ink"><BookHeart className="size-[18px]" /></span>
-          <div className="flex-1">
-            <p id="discreet-l" className="text-callout text-ink">{t("discreet")}</p>
-            <p className="text-footnote text-ink-muted">{t("discreetBody")}</p>
-          </div>
-          <Switch aria-labelledby="discreet-l" checked={discreet} onCheckedChange={setDiscreet} />
-        </div>
-        <div className="flex flex-col gap-3 p-4">
-          <p className="flex items-center gap-3 text-callout text-ink">
-            <Languages aria-hidden className="size-5 text-ink-muted" />
-            {t("language")}
-          </p>
-          <LocaleSwitcher variant="full" className="w-full" />
-        </div>
-      </div>
+      </GlassCard>
 
       {/* delete */}
-      <div className="mx-4 mt-10 rounded-xl bg-surface p-5 ring-1 ring-border/70">
+      <GlassCard as="section" className="!p-4 sm:!p-6">
         <h2 className="text-headline font-semibold text-ink">{t("deleteTitle")}</h2>
         <p className="mt-1 text-subhead text-ink-muted">{t("deleteIntro")}</p>
         <Button variant="outline" size="lg" block className="mt-4" leadingIcon={<Trash2 />} onClick={() => setDelOpen(true)} data-testid="delete-open">
           {t("delete")}
         </Button>
-      </div>
-      <p className="mx-6 mt-4 flex items-start gap-2 text-caption text-ink-muted">
+      </GlassCard>
+      <p className="mm-glass flex items-start gap-2 rounded-xl p-3 text-caption text-ink-muted">
         <ShieldCheck aria-hidden className="mt-0.5 size-3.5 shrink-0" /> {t("footer")}
       </p>
 
-      <Sheet
+      {delOpen && <Sheet
         open={delOpen}
         onOpenChange={(v) => !deleting && setDelOpen(v)}
         title={t("deleteSheetTitle")}
@@ -286,8 +270,9 @@ export function Privacy() {
         </ul>
         <h3 className="mt-5 text-footnote font-semibold uppercase tracking-[0.08em] text-ink-muted">{t("deleteKeptTitle")}</h3>
         <p className="mt-2 text-subhead text-ink-muted">{t("deleteKept")}</p>
-      </Sheet>
-    </div>
+      </Sheet>}
+      </div>
+    </main>
   );
 }
 

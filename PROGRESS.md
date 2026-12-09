@@ -33,8 +33,13 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
   - Screening dates use the latest reflection date available in the mother view. The appointments card is ready for care team data in step 4.
   - First-load JS in kB: home 179, check-in 190, mood 185, EPDS 196, insights 179. Vitest 168/168 and mother E2E 1/1.
 
+- [x] Step 3c, Garden, wellness, journal, support, and privacy
+  - Mobile pages reserve space below the dock and safe area. The More sheet includes all mother destinations, with urgent help directly on the dock.
+  - The static garden reflects distinct check-in days and completed breathing sessions. The journal stays on-device. Support requests and audio are labelled simulations, and urgent help uses the real crisis route.
+  - Privacy settings preserve real consent, the upload details panel, and real data deletion. Accessibility preferences are stored on-device.
+  - First-load JS in kB: garden 179, wellness 179, journal 184, support 176, privacy 189. Vitest 174/174 and mother E2E 1/1.
+
 ## Pending (in order)
-3c. Garden, wellness, journal, support, privacy
 4. Clinician, ASHA, family (+ backend), admin, demo room
 5. Workflows 1–3 with E2E specs
 6. Quality pass: screenshots ×2, lint, tsc, all tests, build, Lighthouse, deck rebuild
@@ -46,4 +51,4 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
 - Fonts: Instrument Serif, Inter, Geist Mono and Noto Sans (Deva + Knda): 4 families.
 
 ## Exact next step
-3c: garden, wellness, journal, support, privacy
+4: backend additions (family link, support requests, ASHA follow-ups, appointments) + clinician console restyle

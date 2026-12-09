@@ -3,7 +3,7 @@ import type { TrendPoint } from "./trend-chart";
 
 export type Metric = "mood" | "sleep" | "energy";
 
-function dayKey(date: Date) {
+export function dayKey(date: Date) {
   return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
 }
 

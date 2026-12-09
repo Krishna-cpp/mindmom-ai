@@ -9,12 +9,18 @@ import * as React from "react";
 import { cn } from "@/components/ui/cn";
 import { Dock } from "@/components/cinematic/dock";
 import { useMom } from "./mom-context";
+import { applyAccessibility, readSettings } from "./settings-store";
 
 export function MomShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { status, motherId } = useMom();
   const isEntry = pathname === "/mom";
+
+  React.useEffect(() => {
+    applyAccessibility(readSettings());
+    return () => applyAccessibility({ largerText: false, reduceMotion: false });
+  }, []);
 
   // Any /mom/* sub-route needs a mother; send newcomers to onboarding.
   React.useEffect(() => {
@@ -23,7 +29,7 @@ export function MomShell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <div className={cn("relative mx-auto min-h-dvh w-full max-w-[560px]", status === "ready" && "pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
+      <div className={cn("relative mx-auto min-h-dvh w-full max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
         {children}
       </div>
       {status === "ready" && <Dock role="mother" motherId={motherId} />}

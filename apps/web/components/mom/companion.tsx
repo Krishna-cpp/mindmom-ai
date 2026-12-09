@@ -52,7 +52,7 @@ export function Companion({ motherId }: { motherId: string }) {
     const now = performance.now();
     if (now - lastSample.current < 50) return;
     lastSample.current = now;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("mm-reduced-motion")) return;
     levels.current.push(level);
     levels.current.shift();
     waveform.current?.querySelectorAll<HTMLElement>("span").forEach((bar, index) => {

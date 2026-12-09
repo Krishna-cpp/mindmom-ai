@@ -15,6 +15,7 @@ export const KEYS = {
   literacy: "mm_literacy",
   lastEpds: "mm_last_epds_local",
   lastCheckin: "mm_last_checkin_local",
+  settings: "mm_mother_settings",
 } as const;
 
 export function read<T>(key: string, fallback: T): T {
@@ -72,9 +73,13 @@ export interface PendingWearable {
 }
 
 /** Wipe everything MindMom keeps on this device (localStorage + the IndexedDB outbox + caches). */
-export async function wipeDevice() {
+export async function wipeDevice(motherId: string) {
   try {
     for (const k of Object.values(KEYS)) window.localStorage.removeItem(k);
+    for (const key of ["journal", "wellness-sessions", "garden-days"]) {
+      window.localStorage.removeItem(`mm:${key}:${motherId}`);
+      window.localStorage.removeItem(`mm:${key}`);
+    }
     window.localStorage.removeItem("mm_help_queue");
     window.sessionStorage.clear();
   } catch {

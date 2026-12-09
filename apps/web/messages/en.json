@@ -138,6 +138,124 @@
     }
   },
   "mom": {
+    "more": {
+      "epds": "Weekly screening",
+      "garden": "Wellness garden",
+      "wellness": "Wellness hub",
+      "journal": "Journal",
+      "support": "Talk to someone",
+      "privacy": "Privacy & settings"
+    },
+    "garden": {
+      "title": "Wellness garden",
+      "body": "Every check-in adds a bloom. Your breathing sessions add blooms too.",
+      "scene": "A quiet lavender garden with flowers and layered hills.",
+      "more": "And more blooms",
+      "wellness": "Visit the wellness hub"
+    },
+    "wellness": {
+      "title": "Wellness hub",
+      "breathing": "Breathing exercise",
+      "pattern": "Breathing pattern",
+      "start": "Start",
+      "pause": "Pause",
+      "reset": "Reset",
+      "complete": "Session complete",
+      "seconds": "{seconds} seconds",
+      "simulated": "Simulated audio — no sound in prototype",
+      "audioPlay": "Play",
+      "audioPause": "Pause",
+      "patterns": {
+        "box": "Box · 4–4–4–4",
+        "calm": "Calm · 4–7–8",
+        "simple": "Simple · 4–6"
+      },
+      "phases": {
+        "in": "Breathe in",
+        "hold": "Hold",
+        "out": "Breathe out"
+      },
+      "topics": {
+        "mindfulness": {
+          "title": "Mindfulness",
+          "tips": [
+            "Notice the weight of your feet on the floor.",
+            "Name one sound you can hear.",
+            "Let your next breath come at its own pace."
+          ]
+        },
+        "relaxation": {
+          "title": "Relaxation",
+          "tips": [
+            "Let your shoulders settle.",
+            "Unclench your jaw if that feels comfortable.",
+            "Rest your hands somewhere supported."
+          ]
+        },
+        "selfCare": {
+          "title": "Self-care",
+          "tips": [
+            "Keep some water within reach.",
+            "Ask someone to take one small task.",
+            "Give yourself a moment to sit without doing anything."
+          ]
+        },
+        "sleep": {
+          "title": "Sleep support",
+          "tips": [
+            "Dim the lights when you have a chance to rest.",
+            "Keep a familiar, quiet bedtime routine when you can.",
+            "Ask someone you trust to share a task before bedtime."
+          ]
+        },
+        "journaling": {
+          "title": "Journaling prompts",
+          "tips": [
+            "What felt manageable today?",
+            "What kind of help would feel welcome?",
+            "What would you say to a friend having your day?"
+          ]
+        }
+      }
+    },
+    "journal": {
+      "title": "Journal",
+      "privacy": "Private to you. Stored only on this device. Never shared with your care team.",
+      "new": "New entry",
+      "entry": "Your entry",
+      "tag": "Mood tag (optional)",
+      "noTag": "No tag",
+      "save": "Save entry",
+      "cancel": "Cancel",
+      "entries": "Entries",
+      "search": "Search entries",
+      "filter": "Filter by mood",
+      "allTags": "All moods",
+      "noMatches": "Nothing matches this search.",
+      "empty": "No entries yet.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirm": "Delete this entry from this device?",
+      "storageError": "This device couldn’t save the change."
+    },
+    "support": {
+      "title": "Talk to someone",
+      "urgent": "Urgent help",
+      "emergency": "Emergency services",
+      "tollFree": "Tele-MANAS toll-free",
+      "urgentAction": "Get urgent help",
+      "professional": "Professional support",
+      "professionalBody": "Tele-MANAS offers mental health support by phone.",
+      "demo": "Demo: no message sent",
+      "demoLabel": "Demo",
+      "message": "Optional message",
+      "send": "Send demo request",
+      "requests": {
+        "family": "Trusted family member",
+        "callback": "Request a clinician callback",
+        "asha": "Contact my ASHA worker"
+      }
+    },
     "mood": {
       "title": "Mood check-in",
       "choose": "What feels closest today?",
@@ -603,6 +721,25 @@
     "careTeamDesc": "They can see your check-ins and will reach out if needed"
   },
   "privacy": {
+    "preferences": {
+      "notifications": "Notifications",
+      "simulated": "Simulated notifications",
+      "reminders": "Check-in reminders",
+      "careUpdates": "Care team updates",
+      "accessibility": "Accessibility",
+      "largerText": "Larger text",
+      "reduceMotion": "Reduce motion",
+      "profile": "Profile",
+      "name": "Name",
+      "birthDate": "Baby’s birth date",
+      "missing": "Unavailable",
+      "trusted": "Trusted contact",
+      "familyLater": "Family access arrives with the family app.",
+      "revoke": "Revoke (demo)",
+      "revokedDemo": "Demo: revocation recorded on this device.",
+      "consent": "Consent management",
+      "dataSharing": "Data-sharing permissions"
+    },
     "title": "Privacy",
     "voiceStays": "Your voice never leaves this phone.",
     "export": "Download my data",
@@ -615,7 +752,7 @@
     "nothingYet": "Nothing has been sent yet. After your next check-in you'll see exactly what was shared.",
     "lastSent": "Last check-in · {when}",
     "waiting": "waiting to send",
-    "journalText": "Journal text",
+    "journalText": "Check-in text",
     "textNotSent": "None",
     "textScreenedOnly": "Safety-checked, not stored",
     "textStored": "Stored, encrypted",

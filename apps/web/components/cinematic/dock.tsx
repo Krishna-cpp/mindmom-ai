@@ -10,7 +10,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   Activity, Bell, CalendarDays, ClipboardList, HandHeart, Heart, Home, LayoutGrid, LifeBuoy, LogOut,
-  Settings, Shield, Sparkles, UserCog, Users,
+  BookOpen, Flower2, Handshake, Settings, Shield, Sparkles, UserCog, Users, Wind,
 } from "lucide-react";
 import { cn } from "../ui/cn";
 
@@ -25,10 +25,14 @@ const ITEMS: Record<DockRole, { main: Item[]; more?: Item[] }> = {
       { href: "/mom/checkin", label: "Check-in", icon: Heart },
     ],
     more: [
+      { href: "/mom/mood", label: "Mood", icon: Heart },
       { href: "/mom/epds", label: "Weekly screening", icon: ClipboardList },
+      { href: "/mom/garden", label: "Wellness garden", icon: Flower2 },
+      { href: "/mom/wellness", label: "Wellness hub", icon: Wind },
+      { href: "/mom/journal", label: "Journal", icon: BookOpen },
+      { href: "/mom/support", label: "Talk to someone", icon: Handshake },
       { href: "/mom/privacy", label: "Privacy & settings", icon: Settings },
       { href: "/mom/insights", label: "Insights", icon: Activity, mobileOnly: true },
-      { href: "/mom/mood", label: "Mood", icon: Heart },
     ],
   },
   clinician: {
@@ -55,14 +59,18 @@ ITEMS.counselor = ITEMS.clinician;
 export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRole; motherId?: string | null; notifications?: number; dark?: boolean }) {
   const path = usePathname();
   const t = useTranslations("mom.trends");
+  const routes = useTranslations("mom.more");
   const router = useRouter();
   const [moreOpen, setMoreOpen] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const { main, more = [] } = ITEMS[role];
   const showHelp = role === "mother" || role === "asha";
-  const localized = (item: Item) => item.href === "/mom/insights"
-    ? { ...item, label: t("title") }
-    : item.href === "/mom/mood" ? { ...item, label: t("moodNav") } : item;
+  const localized = (item: Item) => {
+    const route = item.href.split("/").at(-1)!;
+    if (route === "insights") return { ...item, label: t("title") };
+    if (route === "mood") return { ...item, label: t("moodNav") };
+    return role === "mother" && routes.has(route) ? { ...item, label: routes(route) } : item;
+  };
   const helpHref = role === "mother" ? `/crisis?from=button${motherId ? `&m=${encodeURIComponent(motherId)}` : ""}` : "/crisis";
   const active = (href: string) => (href === "/mom" || href === "/clinic" || href === "/admin" ? path === href : path?.startsWith(href));
 
@@ -122,7 +130,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
 
       {moreOpen && (
         <div className="fixed inset-0 z-50 flex items-end bg-[var(--mm-overlay)] sm:items-center sm:justify-center" onClick={() => setMoreOpen(false)}>
-          <div role="dialog" aria-label="More" className="mm-glass mm-enter w-full rounded-t-[28px] p-4 sm:w-[420px] sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
+          <div role="dialog" aria-label="More" className="mm-glass mm-enter max-h-[85dvh] w-full overflow-y-auto rounded-t-[28px] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:w-[420px] sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
             <div className="grid grid-cols-2 gap-2">
               {more.map((it) => (
                 <Link key={it.href} href={it.href} aria-current={active(it.href) ? "page" : undefined} onClick={() => setMoreOpen(false)} className={cn("flex min-h-14 items-center gap-3 rounded-2xl px-4 text-[15px] font-medium hover:bg-[var(--mm-accent-soft)]", it.mobileOnly && "sm:hidden")}>

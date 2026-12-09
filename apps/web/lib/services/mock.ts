@@ -32,8 +32,9 @@ export function localStore<T>(key: string, initial: T) {
     set(v: T) {
       try {
         localStorage.setItem(k, JSON.stringify(v));
+        return true;
       } catch {
-        /* private mode: ignore */
+        return false;
       }
     },
   };
