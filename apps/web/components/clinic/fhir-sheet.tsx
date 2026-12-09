@@ -36,7 +36,7 @@ export function FhirSheet({ motherId, open, onOpenChange }: { motherId: string; 
   const [sendErr, setSendErr] = React.useState<{ code: number; msg: string } | null>(null);
   const [copied, setCopied] = React.useState(false);
   const json = React.useMemo(() => (q.data ? JSON.stringify(q.data.bundle, null, 2) : ""), [q.data]);
-  const entries = q.data?.bundle.entry ?? [];
+  const entries = React.useMemo(() => q.data?.bundle.entry ?? [], [q.data]);
   const byType = React.useMemo(() => {
     const m = new Map<string, number>();
     for (const e of entries) m.set(e.resource.resourceType, (m.get(e.resource.resourceType) ?? 0) + 1);

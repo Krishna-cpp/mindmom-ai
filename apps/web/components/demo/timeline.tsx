@@ -104,18 +104,11 @@ export function Timeline({
 }
 
 /* Pin layout helper (kept for its unit test; the slider no longer draws milestone pins). */
-const PIN_TONE = {
-  watch: "bg-tier-watch-soft text-tier-watch ring-tier-watch/40",
-  elevated: "bg-tier-elevated-soft text-tier-elevated ring-tier-elevated/50",
-  urgent: "bg-tier-urgent-soft text-tier-urgent ring-tier-urgent/50",
-  lilac: "bg-lilac-soft text-lilac-ink ring-lilac/50",
-} as const;
-
 interface PinSpec {
   key: string;
   show: boolean;
   day: number | null;
-  tone: keyof typeof PIN_TONE;
+  tone: "watch" | "elevated" | "urgent" | "lilac";
   label: string;
   preferLow?: boolean;
 }

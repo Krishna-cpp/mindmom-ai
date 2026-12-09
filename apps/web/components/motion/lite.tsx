@@ -48,8 +48,7 @@ function make(tag: string) {
   return C;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export const motion: Record<string, React.ComponentType<any>> = new Proxy({}, { get: (_t, tag: string) => make(tag) });
+export const motion: Record<string, ReturnType<typeof make>> = new Proxy({}, { get: (_t, tag: string) => make(tag) });
 
 export function AnimatePresence({ children }: { children?: React.ReactNode; initial?: boolean; mode?: string; custom?: unknown; onExitComplete?: () => void }) {
   return <>{children}</>;
@@ -78,9 +77,9 @@ export function useReducedMotion(): boolean {
   return reduce;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type HTMLMotionProps<T extends keyof React.JSX.IntrinsicElements = "div"> = React.ComponentProps<T> & Record<string, any>;
+export type HTMLMotionProps<T extends keyof React.JSX.IntrinsicElements = "div"> = React.ComponentProps<T> & Record<string, unknown>;
 export type PanInfo = { offset: { x: number; y: number }; velocity: { x: number; y: number } };
 export function useDragControls() {
-  return { start: (_e?: unknown) => {} };
+  const start: (event?: unknown) => void = () => {};
+  return { start };
 }

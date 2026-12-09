@@ -1,4 +1,4 @@
-import { NextResponse, type NextRequest } from "next/server";
+import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import type { ZodError } from "zod";
 import { SESSION_COOKIE, can, verifySession, type Permission, type Session } from "./rbac";
@@ -15,7 +15,7 @@ export function zodError(e: ZodError) {
   return error(400, "invalid_request", e.flatten());
 }
 
-export async function getSession(_req?: NextRequest): Promise<Session | null> {
+export async function getSession(): Promise<Session | null> {
   const jar = await cookies();
   return verifySession(jar.get(SESSION_COOKIE)?.value);
 }

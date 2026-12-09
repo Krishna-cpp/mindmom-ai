@@ -12,7 +12,17 @@ import { createRequire } from "node:module";
 
 const require = createRequire(import.meta.url);
 // sharp ships with Next.js (not a direct dependency), so resolve it through next's own node_modules.
-type Sharp = (input?: Buffer | string, opts?: object) => any; // eslint-disable-line @typescript-eslint/no-explicit-any
+interface SharpPipeline {
+  removeAlpha(): SharpPipeline;
+  raw(): SharpPipeline;
+  toBuffer(opts: { resolveWithObject: true }): Promise<{ data: Buffer; info: { width: number; height: number } }>;
+  clone(): SharpPipeline;
+  resize(opts: { width: number }): SharpPipeline;
+  avif(opts: { quality: number; effort: number }): SharpPipeline;
+  webp(opts: { quality: number; alphaQuality: number }): SharpPipeline;
+  toFile(file: string): Promise<unknown>;
+}
+type Sharp = (input: Buffer, opts?: { raw: { width: number; height: number; channels: number } }) => SharpPipeline;
 const sharp = require(require.resolve("sharp", { paths: [path.dirname(require.resolve("next/package.json"))] })) as Sharp;
 
 const B = process.env.BASE_URL ?? "http://localhost:3000";
