@@ -13,7 +13,7 @@ const Onboarding = dynamic(() => import("@/components/mom/onboarding").then((mod
 export default function MomEntry() {
   const { status, refresh } = useMom();
   const t = useTranslations("common.states");
-  if (status === "loading") return <HomeSkeleton label={t("loading")} />;
+  if (status === "loading") return <HomeSkeleton variant="home" label={t("loading")} />;
   if (status === "none") return <Onboarding />;
   if (status === "error") return <ErrorState onRetry={refresh} />;
   return <Home />;

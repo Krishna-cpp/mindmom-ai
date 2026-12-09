@@ -1,6 +1,6 @@
 /**
  * 1440x900 screenshots of the main pages for visual before/after review (WebGL live via software GL).
- *   OUT=<dir> PREFIX=before npx tsx e2e/page-shots.ts
+ *   OUT=<dir> PREFIX=before [ONLY=landing,mom] npx tsx e2e/page-shots.ts
  */
 import { chromium } from "@playwright/test";
 
@@ -11,6 +11,9 @@ const PREFIX = process.env.PREFIX ?? "shot";
 type Shot = { name: string; path: string; role?: "mother" | "clinician" | "family"; scene?: boolean; scrollTo?: string };
 const SHOTS: Shot[] = [
   { name: "landing", path: "/?hq=1", scene: true },
+  { name: "landing-why", path: "/", scrollTo: "#why" },
+  { name: "landing-companion", path: "/", scrollTo: "section:nth-of-type(4)" },
+  { name: "landing-privacy", path: "/", scrollTo: "#privacy" },
   { name: "landing-roles", path: "/?hq=1", scrollTo: "[data-theme='clinic']" },
   { name: "signin", path: "/signin" },
   { name: "mom", path: "/mom", role: "mother" },
@@ -23,7 +26,8 @@ const SHOTS: Shot[] = [
   const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const demo = await (await fetch(`${B}/api/demo`)).json();
   const meera = demo.personas.find((p: { id: string }) => p.id === "meera").motherId;
-  for (const s of SHOTS) {
+  const only = process.env.ONLY?.split(",");
+  for (const s of SHOTS.filter((x) => !only || only.includes(x.name))) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
     const p = await ctx.newPage();
     if (s.role) {

@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronRight, HeartHandshake, Waves } from "lucide-react";
+import { Magnetic } from "@/components/cinematic/fx";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -55,7 +56,7 @@ export function Home() {
     <div className="px-4 py-5 sm:px-0 lg:px-6 lg:py-8">
       {/* phone: one column. desktop: greeting across the top, check-in left, companion + paths right. */}
       <div className="relative space-y-3 lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-6 lg:space-y-0">
-        <GlassCard as="header" className="!py-5 lg:col-span-2 lg:!px-10 lg:!py-9">
+        <GlassCard as="header" className="mm-rise [--i:0] !py-5 lg:col-span-2 lg:!px-10 lg:!py-9">
           <MonoLabel className="block min-h-[3.2em] text-ink-muted lg:min-h-0">
             {dateLabel}
             {week > 0 && <> · {t("week", { week })}</>}
@@ -65,24 +66,28 @@ export function Home() {
         </GlassCard>
 
         {/* (a) Today's check-in */}
-        <GlassCard as="section" aria-labelledby="today-checkin" className="flex min-h-[22rem] flex-col justify-center !py-5 sm:min-h-[19rem] lg:min-h-[26rem] lg:!px-10">
+        <GlassCard as="section" aria-labelledby="today-checkin" className="mm-rise [--i:1] flex min-h-[22rem] flex-col justify-center !py-5 sm:min-h-[19rem] lg:min-h-[26rem] lg:!px-10">
           <MonoLabel className="text-ink-muted">{primaryEpds ? t("epdsTitle") : t("todayCheckin")}</MonoLabel>
           <h2 id="today-checkin" className="mt-2 font-display text-[1.75rem] leading-[1.2] text-ink lg:text-[2.4rem]">
             {primaryEpds ? t("epdsBody") : doneToday ? t("doneTitle") : t(`prompts.${prompt}`)}
           </h2>
           <div className="lg:max-w-md">
             {primaryEpds ? (
-              <Button asChild size="xl" block className="mt-4 lg:mt-8">
-                <Link href="/mom/epds" data-testid="home-epds">
-                  {t("epdsTitle")}
-                </Link>
-              </Button>
+              <Magnetic strength={0.12} className="!block mt-4 lg:mt-8">
+                <Button asChild size="xl" block>
+                  <Link href="/mom/epds" data-testid="home-epds">
+                    {t("epdsTitle")}
+                  </Link>
+                </Button>
+              </Magnetic>
             ) : (
-              <Button asChild size="xl" block variant={doneToday ? "outline" : "primary"} className="mt-4 lg:mt-8">
-                <Link href="/mom/checkin" data-testid="home-checkin">
-                  {doneToday ? t("checkinAgain") : t("checkinCta")}
-                </Link>
-              </Button>
+              <Magnetic strength={0.12} className="!block mt-4 lg:mt-8">
+                <Button asChild size="xl" block variant={doneToday ? "outline" : "primary"}>
+                  <Link href="/mom/checkin" data-testid="home-checkin">
+                    {doneToday ? t("checkinAgain") : t("checkinCta")}
+                  </Link>
+                </Button>
+              </Magnetic>
             )}
             {!doneToday && <p className="mt-3 text-center text-callout text-ink-muted lg:text-left">{t("takesAMinute")}</p>}
             {doneToday && !due && <p className="mt-3 text-center text-callout text-ink-muted lg:text-left">{t("doneToday")}</p>}
@@ -100,7 +105,7 @@ export function Home() {
           {/* companion tile: desktop only (the dock already links it on phones) */}
           <Link
             href="/mom/companion"
-            className="relative hidden min-h-[11rem] items-center gap-5 overflow-hidden rounded-[var(--mm-radius-xl)] bg-[radial-gradient(ellipse_at_30%_50%,#1a0f33_0%,#0b0616_70%)] px-6 py-5 text-white motion-safe:transition-opacity hover:opacity-95 lg:flex"
+            className="mm-rise [--i:2] relative hidden min-h-[11rem] items-center gap-5 overflow-hidden rounded-[var(--mm-radius-xl)] bg-[radial-gradient(ellipse_at_30%_50%,#1a0f33_0%,#0b0616_70%)] px-6 py-5 text-white motion-safe:transition-opacity hover:opacity-95 lg:flex"
           >
             <OrbStill className="h-28 w-28 shrink-0" sizes="112px" />
             <span>

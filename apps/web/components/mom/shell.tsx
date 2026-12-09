@@ -23,6 +23,12 @@ export function MomShell({ children }: { children: React.ReactNode }) {
     return () => applyAccessibility({ largerText: false, reduceMotion: false });
   }, []);
 
+  // Motion system on (globals.css "Motion system"), unless the OS asks for reduced motion. Gated per container via
+  // data-mm-motion, so staff surfaces never animate even after client navigation.
+  React.useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mm-motion");
+  }, []);
+
   // Any /mom/* sub-route needs a mother; send newcomers to onboarding.
   React.useEffect(() => {
     if (status === "none" && !isEntry && !pathname.startsWith("/mom/goodbye")) router.replace("/mom");
@@ -33,7 +39,7 @@ export function MomShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SkyBackdrop />
-      <div className={cn("relative mx-auto min-h-dvh w-full", wide ? "max-w-[1240px]" : "max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
+      <div data-mm-motion className={cn("relative mx-auto min-h-dvh w-full", wide ? "max-w-[1240px]" : "max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
         {children}
       </div>
       {status === "ready" && <Dock role="mother" motherId={motherId} />}

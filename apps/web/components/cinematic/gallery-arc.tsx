@@ -3,6 +3,7 @@
  * violet light streaks, reflective floor). CSS 3D only, no WebGL, server component. The real items sit in the
  * middle; dim empty panels (aria-hidden) extend the arc to the edges. Narrow screens: horizontal scroll-snap row.
  */
+import { Tilt } from "./fx";
 import * as React from "react";
 import { cn } from "../ui/cn";
 
@@ -45,6 +46,7 @@ export function GalleryArc({ items, className }: { items: Item[]; className?: st
               )}
               style={{ ["--ry" as string]: `${-k * 11}deg`, ["--tz" as string]: `${-Math.pow(a, 1.8) * 22}px`, opacity: ghost ? Math.max(0.35, 0.95 - a * 0.08) : 1 }}
             >
+              <Tilt className={cn("rounded-[18px]", ghost && "pointer-events-none")} max={ghost ? 0 : 7}>
               <div
                 className={cn(
                   "mm-reveal flex aspect-[3/4.2] flex-col rounded-[18px] border p-5 text-white",
@@ -67,6 +69,7 @@ export function GalleryArc({ items, className }: { items: Item[]; className?: st
                   </>
                 )}
               </div>
+              </Tilt>
             </li>
           );
         })}
