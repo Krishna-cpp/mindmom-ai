@@ -1,17 +1,17 @@
-import { Instrument_Serif, Inter_Tight, Noto_Sans_Devanagari, Noto_Sans_Kannada } from "next/font/google";
+import { Geist_Mono, Instrument_Serif, Inter, Noto_Sans_Devanagari, Noto_Sans_Kannada } from "next/font/google";
 
-/** Display serif — headlines, large numbers, the "voice" of MindMom. */
+/** Display: tall, condensed editorial serif (caps statements) + true italic for the one emotional word. */
 export const fontSerif = Instrument_Serif({
   weight: "400",
-  style: ["normal"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
   variable: "--font-serif",
   display: "swap",
 });
 
 /** UI sans — everything else. */
-export const fontUi = Inter_Tight({
-  subsets: ["latin", "latin-ext"],
+export const fontUi = Inter({
+  subsets: ["latin"],
   variable: "--font-ui",
   display: "swap",
 });
@@ -33,4 +33,13 @@ export const fontKnda = Noto_Sans_Kannada({
   preload: false,
 });
 
-export const fontVariables = [fontSerif, fontUi, fontDeva, fontKnda].map((f) => f.variable).join(" ");
+/** Mono: small uppercase labels and metadata (not preloaded). */
+export const fontCode = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-code",
+  display: "swap",
+  preload: false,
+});
+
+export const fontVariables = [fontSerif, fontUi, fontDeva, fontKnda, fontCode].map((f) => f.variable).join(" ");

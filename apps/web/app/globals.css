@@ -57,7 +57,7 @@
   /* type families (next/font variables set on <html>) */
   --font-sans: var(--font-ui), var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, "Noto Sans", sans-serif;
   --font-display: var(--font-serif), var(--font-deva), var(--font-knda), "Iowan Old Style", Georgia, serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: var(--font-code, ui-monospace), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* type scale — iOS-flavoured names; display sizes are fluid */
   --text-display-2xl: clamp(3.25rem, 1.6rem + 8.4vw, 10.5rem);
@@ -210,3 +210,42 @@
 @keyframes mm-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mm-enter { animation: none; } }
 .mm-soft-circle { background: radial-gradient(circle at 35% 30%, #f3c9b4 0%, #d98a6c 55%, #c47358 100%); }
+
+/* ---- Cinematic identity (docs/REDESIGN_PLAN.md §2) -------------------------------------------------------- */
+.mm-glass {
+  background: var(--mm-glass);
+  border: 1px solid var(--mm-glass-border);
+  box-shadow: var(--mm-shadow-md);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.mm-glass-glow { box-shadow: 0 0 0 1px #aa96d559, 0 0 32px -6px #aa96d58c, var(--mm-shadow-md); }
+/* Scroll-driven reveals (stand-in for ScrollCraft): native view timelines, IntersectionObserver fallback
+   adds .mm-in. Disabled under reduced motion. Never used on staff surfaces or on help/crisis UI. */
+.mm-reveal { opacity: 1; }
+@supports (animation-timeline: view()) {
+  .mm-reveal { animation: mm-reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 28%; }
+}
+@supports not (animation-timeline: view()) {
+  .mm-reveal { opacity: 0; transform: translateY(16px); transition: opacity 600ms ease-out, transform 600ms ease-out; }
+  .mm-reveal.mm-in { opacity: 1; transform: none; }
+}
+@keyframes mm-reveal { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.mm-parallax { animation: mm-parallax linear both; animation-timeline: view(); }
+@keyframes mm-parallax { from { transform: translateY(6%); } to { transform: translateY(-6%); } }
+.mm-drift { animation: mm-drift 24s ease-in-out infinite alternate; }
+@keyframes mm-drift { from { transform: translate3d(-1.5%, 0, 0); } to { transform: translate3d(1.5%, -1%, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mm-reveal, .mm-reveal.mm-in { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .mm-parallax, .mm-drift { animation: none !important; }
+}
+/* Layer reserved for safety UI: help-now and crisis controls always sit above scenes and docks. */
+.mm-safety-layer { position: relative; z-index: 60; }
+/* Dock */
+.mm-dock-btn { display: flex; min-height: 44px; min-width: 44px; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; padding: 4px 10px; color: var(--mm-ink-muted); transition: background-color 150ms ease, color 150ms ease; }
+.mm-dock-btn:hover { color: var(--mm-ink); background: var(--mm-accent-soft); }
+.mm-dock-active { color: var(--mm-ink); background: var(--mm-accent-soft); }
+.mm-dock-label { font-size: 11px; font-weight: 500; line-height: 1; }
+@media (min-width: 640px) { .mm-dock-btn { flex-direction: row; gap: 8px; flex: 0 0 auto; padding: 8px 14px; } .mm-dock-label { font-size: 13px; } }
+.mm-menu-item { display: flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 12px; padding: 0 12px; font-size: 14px; }
+.mm-menu-item:hover { background: var(--mm-accent-soft); }

@@ -9,109 +9,125 @@
    Tailwind v4 mapping lives in apps/web/app/globals.css (@theme inline).
    ========================================================================== */
 
+/* Cinematic lavender identity (docs/REDESIGN_PLAN.md §2). Palette:
+   plum #21152F · violet-deep #35214D · purple-muted #7964A8 · lavender #AA96D5 · lilac #D8C9EF
+   blush #E8BCD5 · ivory #F8F4FA · amber #F2A65A (orb highlights only). */
 :root,
 [data-theme="mother"] {
   color-scheme: light;
 
   /* ---- surfaces ---- */
-  --mm-bg: #f6f1ea;               /* bone */
-  --mm-surface: #fbf8f3;          /* card on bone */
-  --mm-surface-raised: #ffffff;   /* sheets, popovers */
-  --mm-surface-sunken: #efe7dc;   /* wells, inputs, segmented track */
-  --mm-overlay: #2a1b2e66;        /* scrim behind sheets */
+  --mm-bg: #f8f4fa;               /* ivory */
+  --mm-surface: #fdfbfe;          /* glass card (solid fallback) */
+  --mm-surface-raised: #ffffff;
+  --mm-surface-sunken: #eee6f6;   /* wells, inputs, segmented track */
+  --mm-overlay: #21152f73;        /* scrim behind sheets */
 
   /* ---- ink ---- */
-  --mm-ink: #2a1b2e;              /* deep plum */
-  --mm-ink-muted: #5c4a5e;        /* secondary copy (AA on bg/surface) */
-  --mm-ink-subtle: #8b7a84;       /* placeholders, large/UI only (3:1) */
-  --mm-ink-inverse: #fbf8f3;
+  --mm-ink: #21152f;              /* plum */
+  --mm-ink-muted: #574a6b;        /* secondary copy (AA on bg/surface) */
+  --mm-ink-subtle: #7f7393;       /* placeholders, large/UI only (3:1) */
+  --mm-ink-inverse: #f8f4fa;
 
   /* ---- lines ---- */
-  --mm-border: #e6dccf;
-  --mm-border-strong: #8f7f88;    /* UI boundary (3:1 on bg) */
+  --mm-border: #e3d9ef;
+  --mm-border-strong: #85789a;    /* UI boundary (3:1 on bg) */
 
-  /* ---- accent: terracotta / peach ---- */
-  --mm-accent: #a3472a;           /* fill for primary buttons */
-  --mm-accent-hover: #8e3b21;
-  --mm-accent-ink: #fff8f2;       /* text on accent */
-  --mm-accent-soft: #f6dccb;      /* peach wash */
-  --mm-accent-soft-ink: #7a3218;  /* text on peach wash */
+  /* ---- accent: violet ---- */
+  --mm-accent: #5e4494;           /* primary fill */
+  --mm-accent-hover: #4e3780;
+  --mm-accent-ink: #fbf8fe;       /* text on accent */
+  --mm-accent-soft: #ebe2f7;      /* lilac wash */
+  --mm-accent-soft-ink: #45306f;
 
   /* ---- supporting hues ---- */
   --mm-sage: #8fa68a;
-  --mm-sage-soft: #dfe7d8;
+  --mm-sage-soft: #e2ebdf;
   --mm-sage-ink: #34502f;
-  --mm-lilac: #b9a7c9;
-  --mm-lilac-soft: #ebe2f2;
-  --mm-lilac-ink: #4f3966;
-  --mm-honey-soft: #f4e6c4;       /* gentle "worth a look" — never red */
+  --mm-lilac: #aa96d5;
+  --mm-lilac-soft: #efe8f8;
+  --mm-lilac-ink: #45306f;
+  --mm-honey-soft: #f7ead8;       /* gentle "worth a look" — never red */
   --mm-honey-ink: #6a4c10;
+  --mm-blush: #e8bcd5;
+  --mm-amber: #f2a65a;            /* orb highlights only */
 
   /* ---- focus ---- */
-  --mm-focus: #6d4596;
+  --mm-focus: #6d4ab0;
 
   /* ---- status (mother side: soft, never alarming) ---- */
   --mm-positive: var(--mm-sage-ink);
   --mm-attention: var(--mm-honey-ink);
-  --mm-destructive-soft: #f3ddd5; /* "delete my data" etc. — clay, not red */
-  --mm-destructive-soft-ink: #7a2e1a;
+  --mm-destructive-soft: #f6e0e6;
+  --mm-destructive-soft-ink: #7a2e44;
 
-  /* ---- clinic-only tiers (defined here for completeness; do NOT use on mother screens) ---- */
+  /* ---- clinic-only tiers (do NOT use on mother screens) ---- */
   --mm-tier-low: #4d7a5c;
   --mm-tier-watch: #8a6a12;
   --mm-tier-elevated: #a8501f;
-  --mm-tier-urgent: #a8501f;      /* intentionally NOT red on mother theme */
+  --mm-tier-urgent: #a8501f;
 
-  /* ---- orb palette (read at runtime by <Orb />) ---- */
-  --mm-orb-1: #f2b59b;            /* peach */
-  --mm-orb-2: #d9785a;            /* terracotta */
-  --mm-orb-3: #b9a7c9;            /* lilac */
-  --mm-orb-4: #a9bfa2;            /* sage */
-  --mm-orb-glow: #fff1e6;
+  /* ---- orb / scene palette (read at runtime by the shared scene) ---- */
+  --mm-orb-1: #aa96d5;
+  --mm-orb-2: #7964a8;
+  --mm-orb-3: #e8bcd5;
+  --mm-orb-4: #f2a65a;
+  --mm-orb-glow: #f8f4fa;
+  --mm-sky-top: #9b86cc;
+  --mm-sky-mid: #c4b2e6;
+  --mm-sky-low: #e8bcd5;
+  --mm-horizon: #4a3466;
+  --mm-water: #8f7bbd;
 
-  /* ---- grain ---- */
-  --mm-grain-opacity: 0.05;
+  /* ---- glass ---- */
+  --mm-glass: #fdfbfecc;
+  --mm-glass-border: #ffffff99;
+  --mm-scrim: #21152f8c;
+
+  --mm-grain-opacity: 0;
   --mm-grain-blend: multiply;
 
   /* ---- elevation ---- */
-  --mm-shadow-sm: 0 1px 2px #2a1b2e0f, 0 1px 1px #2a1b2e0a;
-  --mm-shadow-md: 0 2px 6px #2a1b2e0d, 0 12px 28px -8px #2a1b2e1f;
-  --mm-shadow-lg: 0 4px 12px #2a1b2e10, 0 32px 64px -16px #2a1b2e2e;
+  --mm-shadow-sm: 0 1px 2px #21152f0f, 0 1px 1px #21152f0a;
+  --mm-shadow-md: 0 2px 6px #21152f0d, 0 12px 28px -8px #21152f24;
+  --mm-shadow-lg: 0 4px 12px #21152f12, 0 32px 64px -16px #21152f33;
 }
 
 [data-theme="clinic"] {
   color-scheme: dark;
 
-  --mm-bg: #0b0b0f;
-  --mm-surface: #15151b;
-  --mm-surface-raised: #1e1e26;
-  --mm-surface-sunken: #08080b;
+  --mm-bg: #120b1c;               /* near-black plum */
+  --mm-surface: #1b1328;
+  --mm-surface-raised: #241a35;
+  --mm-surface-sunken: #0c0713;
   --mm-overlay: #000000a6;
 
-  --mm-ink: #edeaf0;
-  --mm-ink-muted: #a8a3b0;
-  --mm-ink-subtle: #8c8795;
-  --mm-ink-inverse: #0b0b0f;
+  --mm-ink: #f1ecf8;
+  --mm-ink-muted: #b7abcb;
+  --mm-ink-subtle: #948aa8;
+  --mm-ink-inverse: #120b1c;
 
-  --mm-border: #2a2a33;
-  --mm-border-strong: #6b6775;
+  --mm-border: #33264a;
+  --mm-border-strong: #75689a;
 
-  --mm-accent: #f0a07e;
-  --mm-accent-hover: #f5b496;
-  --mm-accent-ink: #1c0f0a;
-  --mm-accent-soft: #f0a07e1f;
-  --mm-accent-soft-ink: #f2b59b;
+  --mm-accent: #aa96d5;           /* lavender */
+  --mm-accent-hover: #bba9e0;
+  --mm-accent-ink: #1a1027;
+  --mm-accent-soft: #aa96d524;
+  --mm-accent-soft-ink: #d8c9ef;
 
   --mm-sage: #8fb59a;
   --mm-sage-soft: #8fb59a1f;
   --mm-sage-ink: #a9d1b4;
-  --mm-lilac: #b9a7c9;
-  --mm-lilac-soft: #b9a7c91f;
-  --mm-lilac-ink: #cdbfe0;
+  --mm-lilac: #aa96d5;
+  --mm-lilac-soft: #aa96d51f;
+  --mm-lilac-ink: #d8c9ef;
   --mm-honey-soft: #d9b45a1f;
   --mm-honey-ink: #e6c677;
+  --mm-blush: #e8bcd5;
+  --mm-amber: #f2a65a;
 
-  --mm-focus: #c8b3e0;
+  --mm-focus: #d8c9ef;
 
   --mm-positive: var(--mm-sage-ink);
   --mm-attention: var(--mm-honey-ink);
@@ -128,13 +144,22 @@
   --mm-tier-elevated-soft: #f59a621a;
   --mm-tier-urgent-soft: #ff7a701f;
 
-  --mm-orb-1: #f2b59b;
-  --mm-orb-2: #c9603f;
-  --mm-orb-3: #8e78a8;
-  --mm-orb-4: #6f8f78;
-  --mm-orb-glow: #ffd9c4;
+  --mm-orb-1: #aa96d5;
+  --mm-orb-2: #7964a8;
+  --mm-orb-3: #e8bcd5;
+  --mm-orb-4: #f2a65a;
+  --mm-orb-glow: #f8f4fa;
+  --mm-sky-top: #21152f;
+  --mm-sky-mid: #35214d;
+  --mm-sky-low: #4a3466;
+  --mm-horizon: #120b1c;
+  --mm-water: #2a1d3d;
 
-  --mm-grain-opacity: 0;          /* no grain on the console: density + legibility win */
+  --mm-glass: #241a35cc;
+  --mm-glass-border: #aa96d533;
+  --mm-scrim: #0c0713b3;
+
+  --mm-grain-opacity: 0;
   --mm-grain-blend: soft-light;
 
   --mm-shadow-sm: 0 1px 0 #ffffff08 inset, 0 1px 2px #00000066;

@@ -6,8 +6,15 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
 - [x] Step 0: read the docs and routes, studied the 3 references, and created the `cinematic` branch from `redesign` @ `a11bc04` (reason in the plan, §header). Wrote the plan.
   - Baseline on `a11bc04`: tsc clean, lint 0 errors, build OK (shared JS 172 kB), vitest 155/155, E2E 4/4.
 
+- [x] Step 1, Foundation:
+  - Cinematic lavender tokens: contrast check passes.
+  - Fonts: Instrument Serif (+ italic), Inter, Geist Mono, Noto Indic.
+  - `components/cinematic/`: glass primitives, LavenderWorld/BloomStill/OrbStill stills, the shared raw-WebGL2 `Scene` (lazy, idle-mounted, adaptive, pause off-screen, DPR ≤ 1.5), the dock with help always outside More, and the reveal CSS/observer.
+  - `lib/services/*`: 13 typed modules.
+  - Removed three / @react-three / gsap / lenis / framer-motion.
+  - New guard test: webgl-budget (13/13).
+
 ## Pending (in order)
-1. Foundation: tokens, fonts, glass components, dock, `lib/services/*` skeleton, shared WebGL scene and fallbacks
 2. Landing page, then sign-in / role select
 3. Mother app (companion first)
 4. Clinician, ASHA, family (+ backend), admin, demo room
@@ -21,4 +28,4 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
 - Fonts: Instrument Serif, Inter, Geist Mono and Noto Sans (Deva + Knda): 4 families.
 
 ## Exact next step
-Foundation: create `packages/design-tokens/tokens.css` cinematic palette, then `components/cinematic/*`.
+Landing page (`app/page.tsx`) as the cinematic scroll story, using Scene(mode=sculpture) + LavenderWorld + DisplayTitle + GalleryArc; then `/signin`.
