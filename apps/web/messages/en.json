@@ -89,7 +89,7 @@
       "orb": "A softly breathing circle",
       "dragHandle": "Drag down to close"
     },
-    "disclaimer": "MindMom is a screening and support prototype. It does not provide a diagnosis and does not replace clinical care. In an emergency call 112. Tele-MANAS 14416."
+    "disclaimer": "MindMom is a screening and support prototype. Please speak with your care team about clinical concerns. In an emergency call 112. Tele-MANAS 14416."
   },
   "landing": {
     "meta": {
@@ -1079,7 +1079,7 @@
       "baselineDays": "{n}-day baseline",
       "none": "No model score yet",
       "noneBody": "Scores appear after a few check-ins, or when the ML service is reachable. Safety triggers work without it.",
-      "disclaimer": "Synthetic-trained prototype, not clinically validated. A screening flag that needs human review, never a diagnosis."
+      "disclaimer": "Synthetic data · not clinically validated. A screening flag for human review."
     },
     "whyPanel": {
       "sub": "plain-language model reasons",
@@ -1755,7 +1755,7 @@
       "body": "A thoughtful space for maternal mental well-being, early screening and real human support.",
       "start": "Get started",
       "demo": "See the demo",
-      "note": "Screening and support · never a diagnosis"
+      "note": "Screening and support prototype"
     },
     "why": {
       "label": "01 · Why this matters",
@@ -1846,7 +1846,7 @@
       "demo": "See the demo"
     },
     "footer": {
-      "disclaimer": "MindMom is a screening and support prototype. It never diagnoses and does not replace clinical care.",
+      "disclaimer": "MindMom is a screening and support prototype. Please speak with your care team about clinical concerns.",
       "help": "Need to talk to someone now?",
       "built": "Code Red ’26 · Unisys PS-10"
     }

@@ -206,8 +206,7 @@ export function Companion({ motherId }: { motherId: string }) {
           </select>
         </div>
         <div className="relative -mt-6 lg:-mt-10">
-          {/* warm rim halo behind the orb (pure CSS, sits under the particles) */}
-          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,transparent_50%,#ff7a5970_60%,#c04ae855_67%,transparent_78%)]" />
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[94%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,#8c54bd32_0%,#8c54bd20_36%,#b4766c14_58%,transparent_73%)]" />
           <Scene mode="orb" orbState={state} getAmplitude={getAmplitude} still={<OrbStill state={state} className="mx-auto block h-full max-w-full" />} className="h-[clamp(340px,80vh,900px)]" />
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
             <MonoLabel role="status" className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white">{t(`states.${state}`)}</MonoLabel>
