@@ -37,7 +37,7 @@ export function WorldBackdrop() {
       <Scene
         mode="sculpture"
         bloom={bloom}
-        className="absolute inset-x-0 top-[6%] mx-auto h-[62vh] max-w-[900px]"
+        className="absolute inset-x-0 top-[0%] mx-auto h-[64vh] max-w-[1000px]"
         still={<BloomStill className="mx-auto h-full" />}
       />
     </div>

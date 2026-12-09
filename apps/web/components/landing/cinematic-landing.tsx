@@ -34,7 +34,7 @@ export async function CinematicLanding() {
       <WorldBackdrop />
       <RevealObserver />
 
-      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-[#21152f33] px-[var(--mm-gutter)] py-3 backdrop-blur-md">
+      <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between bg-gradient-to-b from-[#21152f40] to-transparent px-[var(--mm-gutter)] pb-6 pt-3">
         <Link href="/" className="font-display text-2xl tracking-[-0.01em] text-white drop-shadow-sm">MindMom</Link>
         <nav aria-label="Sections" className="hidden items-center gap-8 sm:flex">
           {(["why", "how", "privacy"] as const).map((k) => (
@@ -123,14 +123,14 @@ export async function CinematicLanding() {
         </div>
       </section>
 
-      <section className="relative py-32" data-theme="clinic">
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-24 h-24 bg-gradient-to-b from-transparent to-[var(--mm-bg)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-24 h-24 bg-gradient-to-t from-transparent to-[var(--mm-bg)]" />
+      <section className="relative bg-[#07040b] pb-24 pt-48" data-theme="clinic">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-40 h-40 bg-gradient-to-b from-transparent to-[#07040b]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-40 h-40 bg-gradient-to-t from-transparent to-[#07040b]" />
         <div className="mx-auto max-w-[1200px] px-[var(--mm-gutter)] text-center">
           <MonoLabel as="p" className="mm-reveal text-[var(--mm-accent)]">{t("roles.label")}</MonoLabel>
           <DisplayTitle as="h2" size="lg" lead={t("roles.titleLead")} em={t("roles.titleEm")} className="mm-reveal mt-3 text-[var(--mm-ink)]" />
         </div>
-        <GalleryArc items={roles} className="mt-14" />
+        <GalleryArc items={roles} className="mt-6" />
       </section>
 
       <section id="privacy" className="relative px-[var(--mm-gutter)] py-28">

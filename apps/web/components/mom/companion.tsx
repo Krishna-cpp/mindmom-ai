@@ -203,8 +203,10 @@ export function Companion({ motherId }: { motherId: string }) {
             {LANGUAGES.map((lang) => <option key={lang} value={lang}>{lang.toUpperCase()}</option>)}
           </select>
         </div>
-        <div className="relative mt-4 overflow-hidden rounded-3xl bg-[#241735] text-white">
-          <Scene mode="orb" orbState={state} getAmplitude={getAmplitude} still={<OrbStill state={state} className="mx-auto h-full max-w-full" />} className="h-[clamp(200px,36vh,320px)]" />
+        <div className="relative mt-4 overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_center,#1a0f33_0%,#0b0616_62%,#050309_100%)] text-white">
+          {/* warm rim halo behind the orb (pure CSS, sits under the particles) */}
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,transparent_50%,#ff7a5970_60%,#c04ae855_67%,transparent_78%)]" />
+          <Scene mode="orb" orbState={state} getAmplitude={getAmplitude} still={<OrbStill state={state} className="mx-auto h-full max-w-full" />} className="h-[clamp(260px,46vh,440px)]" />
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
             <MonoLabel role="status" className="mm-glass rounded-full px-4 py-2 text-ink">{t(`states.${state}`)}</MonoLabel>
           </div>

@@ -15,7 +15,8 @@ const PREFIX = process.env.PREFIX ?? "shot";
 
   // landing hero + roles gallery
   const lp = await b.newPage({ viewport: vp });
-  await lp.goto(B + "/", { waitUntil: "load", timeout: 90_000 });
+  await lp.goto(B + "/?hq=1", { waitUntil: "load", timeout: 90_000 });
+  await lp.waitForTimeout(3000); // hydrate first
   await lp.mouse.move(700, 400);
   await lp.mouse.down(); // first interaction → the particle scene mounts
   await lp.mouse.up();
@@ -35,11 +36,14 @@ const PREFIX = process.env.PREFIX ?? "shot";
   const meera = demo.personas.find((p: { id: string }) => p.id === "meera").motherId;
   await cp.request.post(`${B}/api/auth/demo`, { data: { role: "mother", motherId: meera } });
   await cp.addInitScript((id) => localStorage.setItem("mm_mother_id", id), meera); // same as the /signin demo panel
-  await cp.goto(B + "/mom/companion", { waitUntil: "load", timeout: 90_000 });
-  await cp.mouse.move(20, 20);
-  await cp.mouse.down();
-  await cp.mouse.up();
-  await cp.waitForTimeout(4000);
+  await cp.goto(B + "/mom/companion?hq=1", { waitUntil: "load", timeout: 90_000 });
+  await cp.waitForTimeout(3000); // let React hydrate so the first-interaction listener exists
+  // first interaction without clicking anything (the desktop dock sits top-left); repeat until hydrated
+  for (let i = 0; i < 20 && !(await cp.locator("canvas").count()); i++) {
+    await cp.keyboard.press("Shift");
+    await cp.waitForTimeout(1500);
+  }
+  await cp.waitForTimeout(8000); // software GL: let the full-quality orb settle
   await cp.screenshot({ path: `${OUT}/${PREFIX}-orb.png`, timeout: 120_000 });
   await ctx.close();
   await b.close();

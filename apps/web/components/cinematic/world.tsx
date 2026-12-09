@@ -5,45 +5,90 @@
 import * as React from "react";
 import { cn } from "../ui/cn";
 
-/** Lavender world: hazy sky, soft cloud light, dusky horizon, still water with reflection. */
+/* Deterministic procedural shapes (same output on server and client). */
+function rand(seed: number) {
+  let x = seed >>> 0;
+  return () => ((x = (x * 1664525 + 1013904223) >>> 0) / 4294967296);
+}
+/** Standing stones along the horizon: irregular blocky silhouettes, baseline y=100 in a 1440x100 box. */
+const STONES = (() => {
+  const r = rand(7);
+  let d = "M0 100";
+  let x = 0;
+  while (x < 1440) {
+    const w = 38 + r() * 70;
+    const h = 26 + r() * 58 * (r() < 0.18 ? 1.5 : 1);
+    const lean = (r() - 0.5) * 18;
+    d += ` L${x.toFixed(0)} 100 L${(x + 4 + lean * 0.3).toFixed(0)} ${(100 - h * 0.8).toFixed(0)} L${(x + w * 0.3 + lean).toFixed(0)} ${(100 - h).toFixed(0)} L${(x + w * 0.75 + lean).toFixed(0)} ${(100 - h * (0.82 + r() * 0.18)).toFixed(0)} L${(x + w - 3).toFixed(0)} ${(100 - h * 0.55).toFixed(0)} L${(x + w).toFixed(0)} 100`;
+    x += w + (r() < 0.35 ? 30 + r() * 120 : 2 + r() * 10);
+  }
+  return d + " L1440 100 Z";
+})();
+/** Grass fringe: thin tapering blades, baseline y=100 in a 1440x100 box. */
+const GRASS = (() => {
+  const r = rand(21);
+  let d = "";
+  for (let i = 0; i < 260; i++) {
+    const x = (i / 260) * 1440 + r() * 8;
+    const h = 30 + r() * 70;
+    const bend = (r() - 0.5) * 26;
+    d += `M${(x - 3).toFixed(1)} 100 Q${(x + bend * 0.4).toFixed(1)} ${(100 - h * 0.6).toFixed(1)} ${(x + bend).toFixed(1)} ${(100 - h).toFixed(1)} Q${(x + bend * 0.3 + 2).toFixed(1)} ${(100 - h * 0.55).toFixed(1)} ${(x + 3).toFixed(1)} 100Z`;
+  }
+  return d;
+})();
+
+/** Lavender world: periwinkle sky with pink cloud light, standing stones on a meadow horizon, a still lake that
+ *  mirrors them, and a violet grass fringe in front. Pure SVG/CSS, zero JS at runtime. */
 export function LavenderWorld({ className, variant = "dusk" }: { className?: string; variant?: "dusk" | "dawn" | "night" }) {
-  const sky =
-    variant === "night"
-      ? "linear-gradient(180deg,#120b1c 0%,#21152f 55%,#2a1d3d 100%)"
-      : variant === "dawn"
-        ? "linear-gradient(180deg,#b7a3dd 0%,#dcc8ee 45%,#f1d3e3 75%,#f8f4fa 100%)"
-        : "linear-gradient(180deg,var(--mm-sky-top) 0%,var(--mm-sky-mid) 48%,var(--mm-sky-low) 78%,#d6c2ec 100%)";
+  const night = variant === "night";
+  const sky = night
+    ? "linear-gradient(180deg,#0d0814 0%,#1a1026 55%,#241633 100%)"
+    : variant === "dawn"
+      ? "linear-gradient(180deg,#b3a2e6 0%,#d4c0f0 26%,#efd2e8 36%,#f6eaf3 100%)"
+      : "linear-gradient(180deg,#a596e3 0%,#b8a8ec 20%,#d2bcf0 34%,#dcc4ef 37%,#d6c2ec 100%)";
+  const stone = night ? "#140c1f" : variant === "dawn" ? "#9b88c2" : "#7a6a9c";
+  const meadow = night ? "#1d1129" : variant === "dawn" ? "#a57bd8" : "#7d45c4";
+  const lake = night
+    ? "linear-gradient(180deg,#1a1026,#0d0814)"
+    : variant === "dawn"
+      ? "linear-gradient(180deg,#e6d6f4 0%,#d2bdee 55%,#c2a9e6 100%)"
+      : "linear-gradient(180deg,#c8b6ef 0%,#b09ee0 50%,#9c86d4 100%)";
   return (
     <div aria-hidden className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)} style={{ background: sky }}>
-      {variant !== "night" && (
+      {!night && (
         <>
-          <div className="absolute -left-[10%] top-[8%] h-[38%] w-[55%] rounded-full bg-[#e8bcd5] opacity-40 blur-[80px]" />
-          <div className="absolute right-[-8%] top-[18%] h-[30%] w-[45%] rounded-full bg-[#f3d6e6] opacity-35 blur-[90px]" />
+          {/* cloud light: radial gradients, not filter blur (blur was the biggest paint cost on every page) */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 30% 22% at 18% 16%, #e7b6e380, transparent 70%), radial-gradient(ellipse 26% 20% at 52% 6%, #f0c6ea70, transparent 70%), radial-gradient(ellipse 30% 20% at 86% 24%, #e9bde670, transparent 70%)",
+            }}
+          />
         </>
       )}
-      {/* horizon silhouette */}
-      <svg className="absolute inset-x-0 bottom-[22%] h-[18%] w-full" viewBox="0 0 1440 160" preserveAspectRatio="none">
-        <path d="M0 92 C 160 58, 270 80, 390 64 S 630 38, 770 62 S 1010 42, 1150 64 S 1350 50, 1440 58 L1440 160 L0 160 Z" fill={variant === "night" ? "#1b1328" : "var(--mm-horizon)"} opacity={0.35} />
-        <path
-          d="M0 112 C 120 74, 210 98, 320 84 S 500 62, 620 86 S 820 54, 940 80 S 1130 64, 1250 88 S 1390 72, 1440 78 L1440 160 L0 160 Z"
-          fill={variant === "night" ? "#0c0713" : "var(--mm-horizon)"}
-          opacity={variant === "dawn" ? 0.55 : 0.85}
-        />
+      {/* horizon: stones on a meadow band */}
+      <svg className="absolute inset-x-0 top-[27%] h-[9%] w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <path d={STONES} fill={stone} opacity={night ? 1 : 0.92} />
       </svg>
-      {/* water with mirrored horizon */}
-      <div
-        className="absolute inset-x-0 bottom-0 h-[23%]"
-        style={{
-          background:
-            variant === "night"
-              ? "linear-gradient(180deg,#1b1328,#120b1c)"
-              : "linear-gradient(180deg,color-mix(in srgb,var(--mm-water) 85%,white) 0%,var(--mm-water) 60%,#6d5a9e 100%)",
-        }}
-      >
-        <svg className="absolute inset-x-0 top-0 h-[60%] w-full scale-y-[-1] opacity-30" viewBox="0 0 1440 160" preserveAspectRatio="none">
-          <path d="M0 112 C 120 74, 210 98, 320 84 S 500 62, 620 86 S 820 54, 940 80 S 1130 64, 1250 88 S 1390 72, 1440 78 L1440 160 L0 160 Z" fill="var(--mm-horizon)" />
+      <div className="absolute inset-x-0 top-[35.6%] h-[2.2%]" style={{ background: `linear-gradient(180deg, ${meadow} 0%, color-mix(in srgb, ${meadow} 55%, #c8b6ef) 100%)`, opacity: night ? 1 : 0.85 }} />
+      {/* lake with the stones mirrored, softened */}
+      <div className="absolute inset-x-0 bottom-0 top-[37.8%]" style={{ background: lake }}>
+        <svg className="absolute inset-x-0 top-0 h-[14%] w-full scale-y-[-1] opacity-30" viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path d={STONES} fill={stone} />
         </svg>
+        <div className="absolute inset-x-0 top-0 h-px bg-white/30" />
       </div>
+      {/* grass fringe */}
+      <svg className="absolute inset-x-0 bottom-0 h-[13%] w-full" viewBox="0 0 1440 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id={`mm-grass-${variant}`} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor={night ? "#2a1640" : "#9a52e6"} />
+            <stop offset="1" stopColor={night ? "#0d0814" : "#4d1d86"} />
+          </linearGradient>
+        </defs>
+        <path d={GRASS} fill={`url(#mm-grass-${variant})`} />
+      </svg>
     </div>
   );
 }
@@ -67,29 +112,32 @@ export function BloomStill({ className }: { className?: string }) {
   }
   return (
     <div aria-hidden className={cn("pointer-events-none relative aspect-square", className)}>
-      <div className="absolute inset-[22%] rounded-full bg-[#e8bcd5] opacity-40 blur-[50px]" />
+      <div className="absolute inset-[10%] rounded-full" style={{ background: "radial-gradient(circle, #e8bcd566 0%, transparent 65%)" }} />
       {dots}
     </div>
   );
 }
 
-/** Static companion orb: layered violet rings + a warm amber highlight. */
+/** Static companion orb: a dark sphere wrapped in violet → amber light ribbons with a warm rim glow. */
 export function OrbStill({ className, state = "idle" }: { className?: string; state?: string }) {
+  const ring = "conic-gradient(from 0deg, #6a4cff, #c04ae8, #ff7a59, #ffb35c, #c04ae8, #6a4cff, #8a5cff, #ff8a4c, #6a4cff)";
   return (
-    <div aria-hidden className={cn("pointer-events-none relative aspect-square rounded-full", className)} data-state={state}>
-      <div className="absolute inset-0 rounded-full" style={{ background: "radial-gradient(circle at 50% 50%, #35214d 0%, #21152f 62%, transparent 70%)" }} />
-      {[0, 1, 2, 3, 4, 5].map((i) => (
+    <div aria-hidden className={cn("pointer-events-none relative aspect-square", className)} data-state={state}>
+      <div className="absolute inset-[2%] rounded-full opacity-80" style={{ background: "radial-gradient(circle, transparent 50%, #ff7a5944 58%, #c04ae844 66%, transparent 76%)" }} />
+      <div className="absolute inset-[10%] rounded-full" style={{ background: "radial-gradient(circle at 50% 45%, #1d1240 0%, #0e0820 70%)" }} />
+      {[0, 1, 2, 3, 4].map((i) => (
         <div
           key={i}
-          className="absolute inset-[8%] rounded-full border"
+          className="absolute inset-[10%] rounded-full"
           style={{
-            borderColor: i === 4 ? "#f2a65a99" : "#aa96d566",
-            transform: `rotateX(${62 + i * 4}deg) rotateZ(${i * 31}deg)`,
-            borderWidth: i === 4 ? 2 : 1,
+            background: ring,
+            WebkitMask: "radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px))",
+            mask: "radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px))",
+            transform: `rotateX(${[0, 64, 58, 72, 40][i]}deg) rotateY(${[0, 20, -35, 50, -60][i]}deg) rotateZ(${i * 47}deg)`,
+            opacity: i === 0 ? 0.95 : 0.7,
           }}
         />
       ))}
-      <div className="absolute inset-[30%] rounded-full bg-[#aa96d5] opacity-25 blur-[24px]" />
     </div>
   );
 }
