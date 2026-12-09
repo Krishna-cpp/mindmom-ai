@@ -47,6 +47,8 @@ model User {
   createdAt   DateTime @default(now())
   mothers     Mother[] @relation("AshaMothers")
   actions     Action[]
+  familyOf    FamilyLink[]
+  followUps   FollowUpTask[] @relation("FollowUpAssignee")
 }
 
 model Mother {
@@ -71,6 +73,10 @@ model Mother {
   epds              EpdsResponse[]
   scores            RiskScore[]
   alerts            Alert[]
+  familyLinks       FamilyLink[]
+  supportRequests   SupportRequest[]
+  followUps         FollowUpTask[]
+  appointments      Appointment[]
 }
 
 model ConsentRecord {
@@ -190,4 +196,69 @@ model AuditLog {
   hash      String   @unique
 
   @@index([motherRef])
+}
+
+/// Trusted family access, granted and revocable ONLY by the mother. A family user sees support requests the mother
+/// sends to family and connection status — never check-ins, chats, journal, EPDS, scores, tiers or clinical notes.
+model FamilyLink {
+  id           String    @id @default(cuid())
+  motherId     String
+  mother       Mother    @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  familyUserId String
+  familyUser   User      @relation(fields: [familyUserId], references: [id])
+  relation     String    @default("family")
+  createdAt    DateTime  @default(now())
+  revokedAt    DateTime?
+
+  @@index([familyUserId, revokedAt])
+}
+
+/// Mother-initiated, non-urgent requests. Urgent help is NOT here — it stays on /api/help-now (hard trigger).
+model SupportRequest {
+  id             String    @id @default(cuid())
+  motherId       String
+  mother         Mother    @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  kind           String // family | callback | asha
+  messageEnc     String? // encrypted with the mother's data key
+  status         String    @default("open") // open | acknowledged
+  createdAt      DateTime  @default(now())
+  acknowledgedAt DateTime?
+  acknowledgedBy String?
+
+  @@index([motherId, kind, status])
+}
+
+/// Clinician → ASHA follow-up task.
+model FollowUpTask {
+  id             String    @id @default(cuid())
+  motherId       String
+  mother         Mother    @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  alertId        String?
+  assignedToId   String
+  assignedTo     User      @relation("FollowUpAssignee", fields: [assignedToId], references: [id])
+  createdById    String
+  note           String
+  status         String    @default("open") // open | done
+  dueAt          DateTime?
+  createdAt      DateTime  @default(now())
+  completedAt    DateTime?
+  completionNote String?
+
+  @@index([assignedToId, status])
+  @@index([motherId])
+}
+
+/// Clinician-scheduled appointment; the mother sees her own upcoming ones.
+model Appointment {
+  id          String   @id @default(cuid())
+  motherId    String
+  mother      Mother   @relation(fields: [motherId], references: [id], onDelete: Cascade)
+  clinicianId String
+  at          DateTime
+  kind        String   @default("visit") // visit | call
+  status      String   @default("scheduled") // scheduled | cancelled
+  note        String?
+  createdAt   DateTime @default(now())
+
+  @@index([motherId, at])
 }
