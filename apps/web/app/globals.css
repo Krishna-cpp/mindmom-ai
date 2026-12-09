@@ -304,6 +304,13 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 .mm-dock-active { color: var(--mm-ink); background: var(--mm-accent-soft); }
 .mm-dock-label { font-size: 11px; font-weight: 500; line-height: 1; }
 @media (min-width: 640px) { .mm-dock-btn { flex-direction: row; gap: 8px; flex: 0 0 auto; padding: 8px 14px; } .mm-dock-label { font-size: 13px; } }
+@media (640px <= width < 900px) {
+  .mm-mother-dock .mm-dock-btn:not(.mm-safety-layer) { gap: 4px; padding-inline: 4px; }
+}
+@media (640px <= width < 700px) {
+  .mm-mother-dock { padding-inline: 8px; }
+  .mm-mother-dock .mm-dock-btn:not(.mm-safety-layer) { gap: 2px; padding-inline: 0; }
+}
 .mm-menu-item { display: flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 12px; padding: 0 12px; font-size: 14px; }
 .mm-menu-item:hover { background: var(--mm-accent-soft); }
 .mm-input { min-height: 48px; border-radius: 14px; border: 1px solid var(--mm-border); background: var(--mm-surface-raised); padding: 0 14px; font-size: 16px; color: var(--mm-ink); transition: border-color 150ms ease; }

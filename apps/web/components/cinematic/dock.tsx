@@ -89,7 +89,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
         aria-label="Main"
         className={cn(
           "mm-glass fixed inset-x-1 bottom-3 z-50 flex items-center gap-0 rounded-[22px] px-1 py-1.5 sm:inset-x-auto sm:left-1/2 sm:top-4 sm:bottom-auto sm:-translate-x-1/2 sm:gap-1 sm:px-3",
-          role === "mother" && "max-sm:grid max-sm:grid-cols-6 max-sm:[&_.mm-dock-btn]:w-full max-sm:[&_.mm-dock-btn]:px-0 max-sm:[&_.mm-dock-label]:whitespace-nowrap max-sm:[&_.mm-dock-label]:text-[9px] max-[359px]:[&_.mm-dock-label]:text-[8px]",
+          role === "mother" && "mm-mother-dock max-sm:grid max-sm:grid-cols-6 max-sm:[&_.mm-dock-btn]:w-full max-sm:[&_.mm-dock-btn]:px-0 max-sm:[&_.mm-dock-label]:whitespace-nowrap max-sm:[&_.mm-dock-label]:text-[9px] max-[359px]:[&_.mm-dock-label]:text-[8px] sm:w-max sm:max-w-[calc(100%-0.5rem)]",
           dark && "[--mm-glass:#1b1328d9]",
         )}
         style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}
