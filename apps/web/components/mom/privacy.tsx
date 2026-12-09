@@ -13,7 +13,6 @@ import { cn } from "@/components/ui/cn";
 import { toast } from "@/components/ui/toaster";
 import { ConsentList, SCOPE_ORDER } from "./consent-list";
 import { useMom } from "./mom-context";
-import { DawnBackdrop } from "./dawn-backdrop";
 import { PrivacySettings } from "./privacy-settings";
 import { applyAccessibility } from "./settings-store";
 import { KEYS, read, wipeDevice, type LastUpload } from "./store";
@@ -108,7 +107,6 @@ export function Privacy() {
 
   return (
     <main className="relative px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <div className="relative space-y-3">
         <GlassPanel className="!p-4 sm:!p-6">
           <DisplayTitle size="lg" lead={more("privacy")} />

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass";
-import { LavenderWorld } from "@/components/cinematic/world";
+import { OrbStill } from "@/components/cinematic/world";
 import { Button } from "@/components/ui/button";
 import { useMom } from "./mom-context";
 import { SyncIndicator } from "./shell";
@@ -22,6 +22,7 @@ export function epdsDue(lastServer: string | null): boolean {
 
 export function Home() {
   const t = useTranslations("mom.home");
+  const tc = useTranslations("companion");
   const { mother, motherId } = useMom();
   const [now, setNow] = React.useState<Date | null>(null);
   const [localCheckin, setLocalCheckin] = React.useState<string | null>(null);
@@ -51,11 +52,11 @@ export function Home() {
   const primaryEpds = doneToday && due;
 
   return (
-    <div className="px-4 py-5 sm:px-0">
-      <div aria-hidden className="pointer-events-none fixed inset-0"><LavenderWorld variant="dawn" /></div>
-      <div className="relative space-y-3">
-        <GlassCard as="header" className="!py-5">
-          <MonoLabel className="block min-h-[3.2em] text-ink-muted">
+    <div className="px-4 py-5 sm:px-0 lg:px-6 lg:py-8">
+      {/* phone: one column. desktop: greeting across the top, check-in left, companion + paths right. */}
+      <div className="relative space-y-3 lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-6 lg:space-y-0">
+        <GlassCard as="header" className="!py-5 lg:col-span-2 lg:!px-10 lg:!py-9">
+          <MonoLabel className="block min-h-[3.2em] text-ink-muted lg:min-h-0">
             {dateLabel}
             {week > 0 && <> · {t("week", { week })}</>}
           </MonoLabel>
@@ -64,43 +65,58 @@ export function Home() {
         </GlassCard>
 
         {/* (a) Today's check-in */}
-        <GlassCard as="section" aria-labelledby="today-checkin" className="flex min-h-[22rem] flex-col justify-center !py-5 sm:min-h-[19rem]">
+        <GlassCard as="section" aria-labelledby="today-checkin" className="flex min-h-[22rem] flex-col justify-center !py-5 sm:min-h-[19rem] lg:min-h-[26rem] lg:!px-10">
           <MonoLabel className="text-ink-muted">{primaryEpds ? t("epdsTitle") : t("todayCheckin")}</MonoLabel>
-          <h2 id="today-checkin" className="mt-2 font-display text-[1.75rem] leading-[1.2] text-ink">
+          <h2 id="today-checkin" className="mt-2 font-display text-[1.75rem] leading-[1.2] text-ink lg:text-[2.4rem]">
             {primaryEpds ? t("epdsBody") : doneToday ? t("doneTitle") : t(`prompts.${prompt}`)}
           </h2>
-          {primaryEpds ? (
-            <Button asChild size="xl" block className="mt-4">
-              <Link href="/mom/epds" data-testid="home-epds">
-                {t("epdsTitle")}
-              </Link>
-            </Button>
-          ) : (
-            <Button asChild size="xl" block variant={doneToday ? "outline" : "primary"} className="mt-4">
-              <Link href="/mom/checkin" data-testid="home-checkin">
-                {doneToday ? t("checkinAgain") : t("checkinCta")}
-              </Link>
-            </Button>
-          )}
-          {!doneToday && <p className="mt-3 text-center text-callout text-ink-muted">{t("takesAMinute")}</p>}
-          {doneToday && !due && <p className="mt-3 text-center text-callout text-ink-muted">{t("doneToday")}</p>}
-          {!doneToday && due && (
-            <p className="mt-1 text-center text-callout">
-              <Link href="/mom/epds" data-testid="home-epds" className="tap inline-flex items-center text-ink underline decoration-border-strong underline-offset-4">
-                {t("epdsReady")}
-              </Link>
-            </p>
-          )}
+          <div className="lg:max-w-md">
+            {primaryEpds ? (
+              <Button asChild size="xl" block className="mt-4 lg:mt-8">
+                <Link href="/mom/epds" data-testid="home-epds">
+                  {t("epdsTitle")}
+                </Link>
+              </Button>
+            ) : (
+              <Button asChild size="xl" block variant={doneToday ? "outline" : "primary"} className="mt-4 lg:mt-8">
+                <Link href="/mom/checkin" data-testid="home-checkin">
+                  {doneToday ? t("checkinAgain") : t("checkinCta")}
+                </Link>
+              </Button>
+            )}
+            {!doneToday && <p className="mt-3 text-center text-callout text-ink-muted lg:text-left">{t("takesAMinute")}</p>}
+            {doneToday && !due && <p className="mt-3 text-center text-callout text-ink-muted lg:text-left">{t("doneToday")}</p>}
+            {!doneToday && due && (
+              <p className="mt-1 text-center text-callout lg:text-left">
+                <Link href="/mom/epds" data-testid="home-epds" className="tap inline-flex items-center text-ink underline decoration-border-strong underline-offset-4">
+                  {t("epdsReady")}
+                </Link>
+              </p>
+            )}
+          </div>
         </GlassCard>
 
-        <nav className="space-y-3">
-          {/* (b) Your week */}
-          <Row href="/mom/insights" icon={<Waves />} title={t("weeksTitle")} body={t("weeksBody")} />
-          {/* (c) Get help now: always visible */}
-          <Row href={helpHref} external testId="home-help" icon={<HeartHandshake className="text-accent" />} title={t("getHelp")} body={t("getHelpBody")} />
-        </nav>
-
-        <footer className="mm-glass rounded-md px-3 py-2 text-center text-footnote text-ink-muted">{t("disclaimer")}</footer>
+        <div className="space-y-3">
+          {/* companion tile: desktop only (the dock already links it on phones) */}
+          <Link
+            href="/mom/companion"
+            className="relative hidden min-h-[11rem] items-center gap-5 overflow-hidden rounded-[var(--mm-radius-xl)] bg-[radial-gradient(ellipse_at_30%_50%,#1a0f33_0%,#0b0616_70%)] px-6 py-5 text-white motion-safe:transition-opacity hover:opacity-95 lg:flex"
+          >
+            <OrbStill className="h-28 w-28 shrink-0" sizes="112px" />
+            <span>
+              <span className="block font-display text-3xl uppercase leading-none">{tc("title")}</span>
+              <span className="mt-2 block text-callout text-white/80">{t("saathiBody")}</span>
+            </span>
+            <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-white/70" />
+          </Link>
+          <nav className="space-y-3">
+            {/* (b) Your week */}
+            <Row href="/mom/insights" icon={<Waves />} title={t("weeksTitle")} body={t("weeksBody")} />
+            {/* (c) Get help now: always visible */}
+            <Row href={helpHref} external testId="home-help" icon={<HeartHandshake className="text-accent" />} title={t("getHelp")} body={t("getHelpBody")} />
+          </nav>
+          <footer className="mm-glass rounded-md px-3 py-2 text-center text-footnote text-ink-muted">{t("disclaimer")}</footer>
+        </div>
       </div>
     </div>
   );

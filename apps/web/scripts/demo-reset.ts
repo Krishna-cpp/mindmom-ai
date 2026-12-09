@@ -11,7 +11,7 @@ async function main() {
   const cohort = await seedCohort();
   for (const p of loadPersonas()) await replayTo(p.id, 1);
   const alerts = await prisma.alert.groupBy({ by: ["kind"], _count: true });
-  console.log(`[demo] removed ${removed} demo mothers · seeded cohort ${cohort} · personas ${loadPersonas().map((p) => p.name).join(", ")} at day 1`);
+  console.log(`[demo] removed ${removed} mothers (all, incl. test leftovers) · seeded cohort ${cohort} · personas ${loadPersonas().map((p) => p.name).join(", ")} at day 1`);
   console.log(`[demo] alerts: ${alerts.map((a) => `${a.kind}=${a._count}`).join(" ")}`);
   await prisma.$disconnect();
 }

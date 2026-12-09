@@ -40,20 +40,20 @@ export function GalleryArc({ items, className }: { items: Item[]; className?: st
               key={it?.title ?? `ghost-${i}`}
               aria-hidden={ghost || undefined}
               className={cn(
-                "shrink-0 snap-center sm:w-[190px] sm:[-webkit-box-reflect:below_14px_linear-gradient(transparent_58%,#ffffff2e)] sm:[transform:rotateY(var(--ry))_translateZ(var(--tz))]",
+                "shrink-0 snap-center sm:w-[212px] sm:[-webkit-box-reflect:below_14px_linear-gradient(transparent_72%,#ffffff14)] sm:[transform:rotateY(var(--ry))_translateZ(var(--tz))]",
                 ghost ? "hidden sm:block" : "w-[72vw] max-w-[260px]",
               )}
               style={{ ["--ry" as string]: `${-k * 11}deg`, ["--tz" as string]: `${-Math.pow(a, 1.8) * 22}px`, opacity: ghost ? Math.max(0.35, 0.95 - a * 0.08) : 1 }}
             >
               <div
                 className={cn(
-                  "mm-reveal flex aspect-[3/4.2] flex-col rounded-[18px] border p-5 text-[#f1ecf8]",
+                  "mm-reveal flex aspect-[3/4.2] flex-col rounded-[18px] border p-5 text-white",
                   ghost ? "border-[#9b7bff88]" : a < 1 ? "border-[#e0d0ff]" : "border-[#c2a6ff]",
                 )}
                 style={{
                   background: ghost
                     ? "linear-gradient(180deg,#1a1030cc,#0c0716cc), repeating-linear-gradient(90deg,#ffffff07 0 2px,transparent 2px 6px)"
-                    : "linear-gradient(180deg,#231540,#120a22)",
+                    : "linear-gradient(180deg,#2a1a4a,#160d29)",
                   boxShadow: ghost
                     ? "0 0 22px -4px #8f6bff88, inset 0 0 18px -8px #b99bff66"
                     : `0 0 0 1.5px #c9b2ffaa, 0 0 ${a < 1 ? 60 : 40}px 0px #9b6bff${a < 1 ? "ee" : "bb"}, inset 0 0 34px -6px #b99bffaa`,
@@ -62,8 +62,8 @@ export function GalleryArc({ items, className }: { items: Item[]; className?: st
                 {it && (
                   <>
                     {it.icon && <div className="mb-auto text-[#c9b2ff]">{it.icon}</div>}
-                    <h3 className="mt-8 font-display text-[1.6rem] uppercase leading-none tracking-[-0.01em]">{it.title}</h3>
-                    <p className="mt-3 text-[14px] leading-relaxed text-[#cbbfe0]">{it.body}</p>
+                    <h3 className="mt-8 font-display text-[1.65rem] uppercase leading-none tracking-[-0.01em] text-white">{it.title}</h3>
+                    <p className="mt-3 text-[15px] leading-snug text-[#eee8f8]">{it.body}</p>
                   </>
                 )}
               </div>

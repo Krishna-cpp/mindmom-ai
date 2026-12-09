@@ -7,7 +7,6 @@ import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/cinematic/glas
 import { Button } from "@/components/ui/button";
 import { bloomCount, rememberGardenDays } from "@/lib/services/garden";
 import type { MotherView } from "@/lib/services/mother";
-import { DawnBackdrop } from "./dawn-backdrop";
 import { GardenArt } from "./garden-art";
 import { dayKey } from "./trend-data";
 
@@ -28,7 +27,6 @@ export function Garden({ mother }: { mother: MotherView }) {
 
   return (
     <main className="relative px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <GlassPanel className="relative !p-4 sm:!p-6">
         <DisplayTitle size="lg" lead={t("title")} />
         <p className="mt-3 text-callout text-ink-muted">{t("body")}</p>

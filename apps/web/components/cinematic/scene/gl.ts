@@ -77,7 +77,7 @@ void main(){
   vDepth = clamp((p.z + 1.2) / 2.4, 0., 1.);
   float sc = uMode < 0.5 ? 4.4 : 2.55;
   gl_Position = vec4(p.x * sc / (d * uAspect), p.y * sc / d, 0., 1.);
-  float s = uMode > 1.5 ? (vRibbon < 0. ? 0.45 : 0.40) : (uMode > 0.5 ? 0.7 : (vRibbon < 0. ? 0.8 : 1.0));
+  float s = uMode > 1.5 ? (vRibbon < 0. ? 0.42 : 0.58) : (uMode > 0.5 ? 0.7 : (vRibbon < 0. ? 0.8 : 1.0));
   gl_PointSize = uSize * s * uDpr * (0.55 + aSeed.w * 0.9) / d * 3.2;
 }`;
 
@@ -115,7 +115,7 @@ void main(){
       float g = 0.5 + 0.5 * sin(vSeed.x * 6.2831853 + vRibbon * 1.9);
       vec3 cool = mix(vec3(0.42, 0.30, 1.0), vec3(0.78, 0.30, 0.95), vSeed.z);
       vec3 warm = mix(vec3(1.0, 0.45, 0.55), uC4 * 1.15, vSeed.z);
-      col = mix(cool, warm, smoothstep(0.25, 0.8, g) * (0.8 + 0.2 * uWarm)) * 1.15;
+      col = mix(cool, warm, smoothstep(0.25, 0.8, g) * (0.8 + 0.2 * uWarm)) * 1.4;
       col = mix(col, vec3(1.0, 0.90, 0.72), smoothstep(0.94, 1.0, g) * 0.5);
       add = 0.6;
     }

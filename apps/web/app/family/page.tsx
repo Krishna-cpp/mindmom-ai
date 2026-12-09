@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/http";
-import { LavenderWorld } from "@/components/cinematic/world";
+import { SkyBackdrop } from "@/components/cinematic/backdrops";
 import { Dock } from "@/components/cinematic/dock";
 import { FamilyApp } from "@/components/family/family-app";
 
@@ -13,7 +13,7 @@ export default async function FamilyPage() {
   if (s?.role !== "family") redirect("/signin#demo");
   return (
     <main data-theme="mother" className="relative isolate min-h-dvh px-[var(--mm-gutter)] pb-[calc(7rem+env(safe-area-inset-bottom))] pt-10">
-      <div aria-hidden className="fixed inset-0 -z-10"><LavenderWorld variant="dawn" /></div>
+      <SkyBackdrop className="-z-10" />
       <FamilyApp />
       <Dock role="family" />
     </main>

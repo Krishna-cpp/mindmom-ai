@@ -10,7 +10,6 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { assessTextSync } from "@/lib/safety";
 import { MOOD_STATES, submitCheckIn } from "@/lib/services/checkins";
 import type { MotherView } from "@/lib/services/mother";
-import { DawnBackdrop } from "./dawn-backdrop";
 import { KEYS, write, type LastUpload } from "./store";
 import { TrendChart } from "./trend-chart";
 import { series } from "./trend-data";
@@ -71,7 +70,6 @@ export function Mood({ motherId, mother, onSaved }: { motherId: string; mother: 
 
   return (
     <main className="relative space-y-3 px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <GlassPanel className="relative !p-4 sm:!p-6">
         <DisplayTitle size="lg" lead={t("title")} />
         <form className="mt-4" onSubmit={(event) => { event.preventDefault(); void save(); }}>

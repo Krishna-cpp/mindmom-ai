@@ -16,7 +16,6 @@ import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/cinematic/glas
 import { Textarea } from "@/components/ui/input";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FlowHeader } from "./flow-header";
-import { DawnBackdrop } from "./dawn-backdrop";
 import { useMom } from "./mom-context";
 import { RatingScale } from "./rating-scale";
 import { KEYS, read, write, type LastUpload, type PendingWearable } from "./store";
@@ -223,7 +222,6 @@ export function CheckinFlow() {
 
   return (
     <div className="px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <GlassPanel className="relative !p-4 sm:!p-6">
       <FlowHeader
         center={<MonoLabel className="text-ink-muted">{t("stepProgress", { step })}</MonoLabel>}

@@ -8,7 +8,6 @@ import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/cin
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { MotherView } from "@/lib/services/mother";
-import { DawnBackdrop } from "./dawn-backdrop";
 import { ScreeningHistory } from "./screening-history";
 import { TrendChart } from "./trend-chart";
 import { daysCheckedInThisMonth, series, type Metric } from "./trend-data";
@@ -38,7 +37,6 @@ export function Insights({ mother }: { mother: MotherView }) {
 
   return (
     <main className="relative px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <div className="relative">
         <GlassPanel className="!p-4 sm:!p-6">
           <DisplayTitle size="lg" lead={t("title")} />

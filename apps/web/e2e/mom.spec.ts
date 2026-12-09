@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { trackMother } from "./cleanup";
 
 /**
  * Mother app happy path + the hard safety trigger:
@@ -33,7 +34,9 @@ test("onboarding → text check-in → EPDS item 10 'Hardly ever' lands on /cris
   await page.getByTestId("rate-energy").getByRole("radio").nth(2).click();
   await page.getByTestId("checkin-submit").click();
   await expect(page.getByTestId("checkin-done")).toBeVisible();
-  expect(await page.evaluate(() => localStorage.getItem("mm_mother_id"))).toBeTruthy();
+  const motherId = await page.evaluate(() => localStorage.getItem("mm_mother_id"));
+  trackMother(motherId);
+  expect(motherId).toBeTruthy();
 
   // Weekly EPDS — items 1–9 first option, item 10 "Hardly ever" (score 1 → hard trigger)
   await page.goto("/mom/epds");

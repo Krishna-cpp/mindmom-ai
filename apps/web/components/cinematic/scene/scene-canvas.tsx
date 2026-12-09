@@ -26,5 +26,5 @@ export default function SceneCanvas({ mode, bloom, orbState, getAmplitude, onRea
     scene.current?.update({ mode, bloom, orbState, getAmplitude });
   }, [mode, bloom, orbState, getAmplitude]);
 
-  return <canvas ref={ref} className="absolute inset-0 size-full transition-opacity duration-700" style={{ opacity: ready ? 1 : 0 }} />;
+  return <canvas ref={ref} className="absolute inset-0 size-full transition-opacity duration-[600ms]" style={{ opacity: ready ? 1 : 0 }} />;
 }

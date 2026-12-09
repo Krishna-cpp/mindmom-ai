@@ -7,6 +7,7 @@ export default defineConfig({
   testMatch: /.*\.spec\.ts/,
   timeout: 180_000,
   retries: 0,
+  globalTeardown: "./e2e/cleanup.ts",
   use: {
     baseURL: BASE,
     ...devices["iPhone 14"],

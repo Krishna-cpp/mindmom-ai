@@ -8,7 +8,6 @@ import { Textarea } from "@/components/ui/input";
 import { assessTextSync } from "@/lib/safety";
 import { MOOD_STATES } from "@/lib/services/checkins";
 import { list, remove, save, type JournalEntry } from "@/lib/services/journal";
-import { DawnBackdrop } from "./dawn-backdrop";
 
 export function Journal({ motherId }: { motherId: string }) {
   const t = useTranslations("mom.journal");
@@ -76,7 +75,6 @@ export function Journal({ motherId }: { motherId: string }) {
   const field = "mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-raised px-3 text-ink";
   return (
     <main className="relative px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <div className="relative space-y-3">
         <GlassPanel className="!p-4 sm:!p-6">
           <DisplayTitle size="lg" lead={t("title")} />

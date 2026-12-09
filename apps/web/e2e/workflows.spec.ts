@@ -6,6 +6,7 @@
  * 3. ASHA offline check-in → sync → the clinician sees the new check-in.
  */
 import { expect, test, type Browser } from "@playwright/test";
+import { trackMother } from "./cleanup";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const CONSENT = { questionnaire: true, textJournal: true, voiceFeatures: true, transcripts: false, wearable: false, shareSnippets: true, research: false, trustedContact: true };
@@ -21,6 +22,7 @@ async function ashaWithMother(browser: Browser, pin?: string) {
   });
   expect(enrol.status(), await enrol.text()).toBe(201);
   const { motherId } = (await enrol.json()) as { motherId: string };
+  trackMother(motherId);
   return { ctx, page, name, motherId };
 }
 

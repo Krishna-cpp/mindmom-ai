@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/components/motion/lite";
 import { BREATH_PATTERNS, breathPhase, cycleLength, type BreathPattern } from "@/lib/services/breathing";
 import { recordWellnessSession } from "@/lib/services/garden";
-import { DawnBackdrop } from "./dawn-backdrop";
 
 const TOPICS = ["mindfulness", "relaxation", "selfCare", "sleep", "journaling"] as const;
 const PATTERNS = ["box", "calm", "simple"] as const;
@@ -72,7 +71,6 @@ export function Wellness({ motherId }: { motherId: string }) {
 
   return (
     <main className="relative px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <div className="relative space-y-3">
         <GlassPanel className="!p-4 sm:!p-6">
           <DisplayTitle size="lg" lead={t("title")} />

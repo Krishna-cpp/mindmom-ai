@@ -15,7 +15,7 @@ import path from "node:path";
 import type { Prisma } from "@prisma/client";
 import { ScoreResponse, type EpdsInput } from "@mindmom/shared";
 import { prisma } from "../db";
-import { newWrappedDataKey, openForMother, sealForMother } from "../crypto";
+import { newWrappedDataKey, sealForMother } from "../crypto";
 import { recordConsent } from "../consent";
 import { assessEpds } from "../safety";
 import { applySoftTriggers, escalateHard, screenText } from "../escalation";
@@ -154,27 +154,16 @@ function epdsItems(e: PersonaDay["epds"]): number[] | null {
   return Array.isArray(e) ? e : e.items;
 }
 
-/** Remove all demo data (personas + cohort) — real enrolled mothers are untouched. */
-/** Leftover mothers created by automated tests (E2E specs / integration tests), identified by name or pseudoId. */
-const TEST_NAME = /^(e2e|test|e2e mother|test mom)/i;
-
+/**
+ * Demo reset: erase EVERY mother (personas, cohort, test leftovers and anything enrolled by hand during a demo),
+ * cascading to all child rows, so the clinician queue shows only the freshly seeded cohort + personas.
+ * This deployment holds synthetic data only (docs/PRIVACY_ETHICS.md); the audit log keeps a tombstone.
+ */
 export async function resetDemo() {
-  const res = await prisma.mother.deleteMany({ where: { persona: { not: null } } });
-  // Also clear test leftovers so the clinician queue only shows the demo cohort + personas + real enrolments.
-  const others = await prisma.mother.findMany({ where: { persona: null }, select: { id: true, pseudoId: true, displayNameEnc: true, dataKeyWrapped: true } });
-  const testIds = others
-    .filter((m) => {
-      if (m.pseudoId.startsWith("test_")) return true;
-      try {
-        return TEST_NAME.test(openForMother(m.dataKeyWrapped, m.id, m.displayNameEnc));
-      } catch {
-        return false;
-      }
-    })
-    .map((m) => m.id);
-  const tests = testIds.length ? await prisma.mother.deleteMany({ where: { id: { in: testIds } } }) : { count: 0 };
-  await audit({ actorId: "demo", role: "system", action: "demo.reset", entity: "Mother", entityId: "*", meta: { removed: res.count, testLeftovers: tests.count } });
-  return res.count + tests.count;
+  const personas = await prisma.mother.count({ where: { persona: { not: null } } });
+  const res = await prisma.mother.deleteMany({});
+  await audit({ actorId: "demo", role: "system", action: "demo.reset", entity: "Mother", entityId: "*", meta: { removed: res.count, nonDemo: res.count - personas } });
+  return res.count;
 }
 
 /** Seed the background cohort (latest model scores → alerts) so the triage queue looks like a real clinic. */

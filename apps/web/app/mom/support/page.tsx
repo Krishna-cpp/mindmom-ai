@@ -1,7 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
 import { HELPLINES } from "@/components/crisis/helplines";
-import { DawnBackdrop } from "@/components/mom/dawn-backdrop";
 import { SupportRequest, UrgentHelpLink } from "@/components/mom/support-request";
 import { getSession } from "@/lib/http";
 
@@ -10,7 +9,6 @@ export default async function SupportPage() {
   const tel = "flex min-h-11 items-center justify-between gap-2 rounded-lg px-2 py-2 text-sm font-medium underline decoration-border-strong underline-offset-4";
   return (
     <main className="relative px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <div className="relative space-y-3">
         <GlassPanel className="!p-4 sm:!p-6">
           <DisplayTitle size="lg" lead={t("title")} />

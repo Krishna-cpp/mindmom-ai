@@ -13,7 +13,6 @@ import { HELPLINES } from "@/components/crisis/crisis-support";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { FlowHeader } from "./flow-header";
-import { DawnBackdrop } from "./dawn-backdrop";
 import { ScreeningHistory } from "./screening-history";
 import { useMom } from "./mom-context";
 import { KEYS, write } from "./store";
@@ -119,7 +118,6 @@ export function EpdsFlow() {
 
   return (
     <div className="px-4 py-5 sm:px-0">
-      <DawnBackdrop />
       <GlassPanel className="relative !p-4 sm:!p-6">
       <FlowHeader
         onBack={typeof stage === "number" ? () => go(stage === 0 ? "intro" : stage - 1, -1) : stage === "review" ? () => go(9, -1) : undefined}

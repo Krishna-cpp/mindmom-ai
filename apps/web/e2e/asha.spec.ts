@@ -4,6 +4,7 @@
  *   BASE_URL=http://localhost:3000 npx playwright test e2e/asha.spec.ts
  */
 import { expect, test } from "@playwright/test";
+import { trackMother } from "./cleanup";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 test.setTimeout(240_000);
@@ -20,6 +21,7 @@ test("offline assisted check-in queues and syncs", async ({ page, context }) => 
   });
   expect(enrol.status()).toBe(201);
   const { motherId } = await enrol.json();
+  trackMother(motherId);
 
   await page.goto(`${BASE}/asha`, { timeout: 180_000 });
   await page.getByTestId("asha-mother").filter({ hasText: name }).click();

@@ -18,3 +18,5 @@ playwright-report/
 test-results/
 apps/web/prisma/dev.db*
 .localdb/
+
+apps/web/e2e/.created-mothers.txt

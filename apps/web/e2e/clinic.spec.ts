@@ -10,6 +10,7 @@
  * 5. Selecting it and pressing R marks it reviewed (optimistic UI + server state).
  */
 import { expect, test } from "@playwright/test";
+import { trackMother } from "./cleanup";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 const CONSENT = {
@@ -43,6 +44,7 @@ test("EPDS item-10 flag arrives live with urgent styling; R marks it reviewed", 
   });
   expect(enrol.ok(), await enrol.text()).toBeTruthy();
   const { motherId } = (await enrol.json()) as { motherId: string };
+  trackMother(motherId);
 
   // --- clinician ---
   const ctx = await browser.newContext();

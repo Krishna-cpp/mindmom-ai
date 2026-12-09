@@ -190,29 +190,34 @@ export function Companion({ motherId }: { motherId: string }) {
   }
 
   return (
-    <div className="px-4 py-5 sm:px-0">
-      <GlassCard as="section" className="!p-4 sm:!p-6">
+    <div className="px-4 py-5 sm:px-0 lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-8 lg:px-6">
+      {/* full-bleed dark stage behind the whole page (covers the sky backdrop) */}
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_38%_45%,#1a0f33_0%,#0b0616_55%,#050309_100%)]" />
+      <section aria-label={t("title")} className="relative text-white lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-3">
-          <DisplayTitle lead={t("title")} size="lg" />
+          <DisplayTitle lead={t("title")} size="lg" className="text-white" />
           <select
             aria-label={t("language")}
             value={language}
             onChange={(event) => setLanguage(event.target.value as Language)}
-            className="min-h-11 min-w-16 rounded-xl border border-border bg-surface-raised px-2 text-sm text-ink"
+            className="min-h-11 min-w-16 rounded-xl border border-white/25 bg-white/10 px-2 text-sm text-white [&>option]:text-ink"
           >
             {LANGUAGES.map((lang) => <option key={lang} value={lang}>{lang.toUpperCase()}</option>)}
           </select>
         </div>
-        <div className="relative mt-4 overflow-hidden rounded-3xl bg-[radial-gradient(ellipse_at_center,#1a0f33_0%,#0b0616_62%,#050309_100%)] text-white">
+        <div className="relative -mt-6 lg:-mt-10">
           {/* warm rim halo behind the orb (pure CSS, sits under the particles) */}
           <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,transparent_50%,#ff7a5970_60%,#c04ae855_67%,transparent_78%)]" />
-          <Scene mode="orb" orbState={state} getAmplitude={getAmplitude} still={<OrbStill state={state} className="mx-auto h-full max-w-full" />} className="h-[clamp(260px,46vh,440px)]" />
+          <Scene mode="orb" orbState={state} getAmplitude={getAmplitude} still={<OrbStill state={state} className="mx-auto block h-full max-w-full" />} className="h-[clamp(340px,80vh,900px)]" />
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
-            <MonoLabel role="status" className="mm-glass rounded-full px-4 py-2 text-ink">{t(`states.${state}`)}</MonoLabel>
+            <MonoLabel role="status" className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white">{t(`states.${state}`)}</MonoLabel>
           </div>
         </div>
+      </section>
 
-        <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label={t("mode")}>
+      <div className="relative mt-4 space-y-3 lg:mt-16">
+      <GlassCard as="section" aria-label={t("mode")} className="!p-4 sm:!p-6">
+        <div className="grid grid-cols-2 gap-2" role="group" aria-label={t("mode")}>
           <Button variant={mode === "mic" ? "primary" : "outline"} aria-pressed={mode === "mic"} disabled={busy || recording} onClick={() => switchMode("mic")}><Mic aria-hidden className="size-4" /> {t("mic")}</Button>
           <Button variant={mode === "text" ? "primary" : "outline"} aria-pressed={mode === "text"} disabled={busy || recording} onClick={() => switchMode("text")}><Type aria-hidden className="size-4" /> {t("text")}</Button>
         </div>
@@ -261,7 +266,7 @@ export function Companion({ motherId }: { motherId: string }) {
         {notice && <p role="status" className="mt-3 text-sm text-ink-muted">{notice}</p>}
       </GlassCard>
 
-      <GlassCard as="section" className="mt-3 !p-4 sm:!p-6" aria-labelledby="companion-history">
+      <GlassCard as="section" className="!p-4 sm:!p-6" aria-labelledby="companion-history">
         <div className="flex items-center justify-between gap-2">
           <h2 id="companion-history" className="font-display text-2xl">{t("history")}</h2>
           <Button variant="ghost" disabled={busy || history.length === 0} onClick={() => {
@@ -280,6 +285,7 @@ export function Companion({ motherId }: { motherId: string }) {
           ))}
         </ol>
       </GlassCard>
+      </div>
     </div>
   );
 }
