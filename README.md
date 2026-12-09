@@ -5,11 +5,11 @@
 > Code Red '26 · BMSIT&M · **Unisys Problem Statement 10**
 > ⚠️ **Prototype. All model numbers come from synthetic data and are not clinically validated.** In an emergency call **112**. Tele-MANAS (free, 24×7): **14416** / 1800-89-14416.
 
+The cinematic interface pairs a scroll-led landing page with a quieter mother app and a live clinician console. The landing and companion use optional particle scenes with still-image fallbacks. Staff tools and urgent help use lightweight screens.
+
 | Landing | Mother app | Clinician console |
 |---|---|---|
-| ![landing](apps/web/e2e/__screens__/home-desktop-fold.png) | ![mom](apps/web/e2e/__screens__/mom-08-home.png) | ![clinic](apps/web/e2e/__screens__/clinic-mother.png) |
-| **Demo room: Meera, day 42** | **Demo room: Lakshmi, crisis day** | **ASHA mode** |
-| ![demo](apps/web/e2e/__screens__/demo-meera-d42.png) | ![crisis](apps/web/e2e/__screens__/demo-lakshmi-d28.png) | ![asha](apps/web/e2e/__screens__/asha-home.png) |
+| ![Landing hero](docs/visual-compare/v3/v3-landing.png) | ![Mother home](docs/visual-compare/v3/v3-mom.png) | ![Clinician triage queue after reset](docs/visual-compare/v3/clinic-reset-queue.png) |
 
 ## Quick start (one command)
 
@@ -22,14 +22,19 @@ pnpm install
 pnpm start:all # .env with fresh keys → local Postgres :54329 → schema + audit trigger → demo seed → ML :8000 → web :3000
 ```
 
-Then open http://localhost:3000 for the **landing** page, plus:
+Open `http://localhost:3000`. Choose **Demo access** at `/signin` for a Mother, Clinician, ASHA, Family, or Admin session. The Mother option opens a seeded demo profile. Explore two roles simultaneously using separate browser profiles because each profile has one session cookie.
 
 | Route | Surface |
 |---|---|
 | `/mom` | mother PWA |
+| `/mom/companion` | Saathi companion with voice features and chat |
 | `/clinic` | clinician console |
 | `/asha` | ASHA mode |
+| `/family` | linked family support requests |
+| `/admin` | aggregate activity and audit |
 | `/demo` | live demo room |
+
+See [feature status](docs/FEATURE_STATUS.md) for what is implemented or simulated, [integration](docs/INTEGRATION.md) for service setup, and [API contracts](docs/API_CONTRACTS.md) for requests and responses.
 
 **ML service:** `pnpm start:all` sets it up by itself. It finds Python 3.10–3.12, creates `services/ml/.venv`, installs the runtime-only dependencies once (about 2–3 minutes on first run), and serves the **committed model artifacts** (`services/ml/artifacts/v0.1.0`) on :8000. Nothing is retrained. This runs in parallel, so the web app is usable before ML is ready. On a fresh clone (measured): web ready in **34 s**, ML ready in **175 s**.
 Without Python, it prints a warning and carries on: the safety layer, crisis flow and demo replay (precomputed by the same model) all work.
@@ -61,7 +66,7 @@ Free Render instances sleep after about 15 minutes idle, and the first request t
 
 1. **Personal-baseline drift detection.** Each mother is compared to *herself* using rolling z-scores, CUSUM and Bayesian online change-point detection (BOCPD) across mood, sleep, voice and language. On the synthetic test set it flags gradual declines a median **17 days earlier** than an EPDS ≥ 13 rule. Adding drift raises specificity from 0.851 to 0.900 at the same sensitivity.
 2. **Privacy by architecture.** Voice prosody is extracted in the browser, and only a small numeric vector is uploaded; raw audio never leaves the phone. The mother can see exactly what was sent ("What left my phone").
-3. **A hard-wired safety layer, independent of the model.** Three detectors are OR-ed: a multilingual lexicon (en, hi, Hinglish, kn, romanised Kannada, now also third-person reports), an ML classifier and an LLM judge. EPDS item 10 > 0, crisis language or "talk to someone now" goes straight to the crisis screen and an urgent clinician alert with a 15-minute SLA, even offline.
+3. **A hard-wired safety layer, independent of the model.** The multilingual lexicon (English, Hindi, Hinglish, Kannada and romanised Kannada, including third-person reports) is supplemented by an ML classifier and an LLM judge. EPDS item 10 > 0, detected crisis language or an urgent help request opens immediate help, including offline. The server creates an urgent clinician alert with a 15-minute SLA when it receives the trigger.
 4. **ASHA mode** for shared phones, low literacy and patchy networks: per-mother PIN, read-aloud prompts, an offline outbox, and assignment-scoped access.
 5. **Explainability clinicians can use.** Calibrated probability with a confidence band, plain-language SHAP reasons, consented evidence snippets and an EPDS heat-row. Mothers never see a score.
 

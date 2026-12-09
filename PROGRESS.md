@@ -46,4 +46,4 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
   - `e2e/workflows.spec.ts`: workflows 1–3 pass, plus mom/asha/clinic/demo specs (7/7). vitest 183/183, lint 0 errors.
 
 ## Pending (in order)
-6. Overnight quality pass. The clinic reset now shows 2 crisis, 6 elevated and 10 watch alerts. The screenshot is `docs/visual-compare/v3/clinic-reset-queue.png`. The companion orb uses nine finer ribbons and regenerated stills. Next are integration and feature documentation, deck recapture, and deployment verification.
+6. Overnight quality pass. The clinic reset shows 2 crisis, 6 elevated and 10 watch alerts (`docs/visual-compare/v3/clinic-reset-queue.png`). The companion orb uses nine finer ribbons and regenerated stills. Feature status, integration, 38 API method contracts and the refreshed README are written. Deck recapture and deployment verification are next.
