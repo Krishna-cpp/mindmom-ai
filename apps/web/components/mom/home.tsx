@@ -53,7 +53,7 @@ export function Home() {
   const primaryEpds = doneToday && due;
 
   return (
-    <div className="px-4 py-5 sm:px-0 lg:px-6 lg:py-8">
+    <main className="px-4 py-5 sm:px-0 lg:px-6 lg:py-8">
       {/* phone: one column. desktop: greeting across the top, check-in left, companion + paths right. */}
       <div className="relative space-y-3 lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-6 lg:space-y-0">
         <GlassCard as="header" className="mm-rise [--i:0] !py-5 lg:col-span-2 lg:!px-10 lg:!py-9">
@@ -123,7 +123,7 @@ export function Home() {
           <footer className="mm-glass rounded-md px-3 py-2 text-center text-footnote text-ink-muted">{t("disclaimer")}</footer>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -143,7 +143,7 @@ function Row({
   testId?: string;
 }) {
   const cls =
-    "mm-glass flex min-h-[72px] items-center gap-4 rounded-[var(--mm-radius-xl)] px-5 py-3 motion-safe:transition-opacity active:opacity-80";
+    "mm-glass flex min-h-[72px] items-center gap-4 rounded-[var(--mm-radius-xl)] px-5 py-3 active:opacity-80";
   const inner = (
     <>
       <span aria-hidden className="text-ink-muted [&_svg]:size-6">
@@ -162,7 +162,7 @@ function Row({
       {inner}
     </a>
   ) : (
-    <Link href={href} data-testid={testId} className={cls}>
+    <Link href={href} data-testid={testId} className={`${cls} motion-safe:transition-opacity`}>
       {inner}
     </Link>
   );

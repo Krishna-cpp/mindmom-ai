@@ -26,7 +26,7 @@
   /* ---- ink ---- */
   --mm-ink: #21152f;              /* plum */
   --mm-ink-muted: #574a6b;        /* secondary copy (AA on bg/surface) */
-  --mm-ink-subtle: #7f7393;       /* placeholders, large/UI only (3:1) */
+  --mm-ink-subtle: #726581;       /* secondary labels and placeholders */
   --mm-ink-inverse: #f8f4fa;
 
   /* ---- lines ---- */

@@ -39,10 +39,10 @@ export function MomShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SkyBackdrop />
+      {status === "ready" && <Dock role="mother" motherId={motherId} />}
       <div data-mm-motion className={cn("relative mx-auto min-h-dvh w-full", wide ? "max-w-[1240px]" : "max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
         {children}
       </div>
-      {status === "ready" && <Dock role="mother" motherId={motherId} />}
     </>
   );
 }
@@ -75,7 +75,7 @@ export function HelpPill({ compact, className }: { compact?: boolean; className?
       data-testid="help-pill"
       className={cn(
         "relative inline-flex h-9 items-center gap-1.5 rounded-pill pl-2.5 pr-3.5 text-footnote font-medium text-ink",
-        "ring-1 ring-inset ring-border-strong transition-opacity duration-150 active:opacity-70",
+        "ring-1 ring-inset ring-border-strong active:opacity-70",
         "before:absolute before:-inset-y-1.5 before:inset-x-0",
         className,
       )}

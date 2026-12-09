@@ -79,7 +79,7 @@ const PAIRS = {
   mother: [
     ["ink", "bg", TEXT], ["ink", "surface", TEXT], ["ink", "surface-raised", TEXT], ["ink", "surface-sunken", TEXT],
     ["ink-muted", "bg", TEXT], ["ink-muted", "surface", TEXT], ["ink-muted", "surface-raised", TEXT], ["ink-muted", "surface-sunken", TEXT],
-    ["ink-subtle", "bg", UI, "placeholder / large"], ["ink-subtle", "surface-raised", UI],
+    ["ink-subtle", "bg", TEXT], ["ink-subtle", "surface-raised", TEXT],
     ["ink-inverse", "ink", TEXT, "inverted chip"],
     ["accent-ink", "accent", TEXT, "primary button"], ["accent-ink", "accent-hover", TEXT],
     ["accent", "bg", TEXT, "accent text link"], ["accent", "surface-raised", TEXT],
@@ -91,7 +91,7 @@ const PAIRS = {
   clinic: [
     ["ink", "bg", TEXT], ["ink", "surface", TEXT], ["ink", "surface-raised", TEXT],
     ["ink-muted", "bg", TEXT], ["ink-muted", "surface", TEXT], ["ink-muted", "surface-raised", TEXT],
-    ["ink-subtle", "bg", UI], ["ink-subtle", "surface", UI],
+    ["ink-subtle", "bg", TEXT], ["ink-subtle", "surface", TEXT],
     ["accent-ink", "accent", TEXT], ["accent-ink", "accent-hover", TEXT],
     ["accent", "bg", TEXT], ["accent", "surface", TEXT],
     ["accent-soft-ink", "accent-soft", TEXT], ["sage-ink", "sage-soft", TEXT], ["lilac-ink", "lilac-soft", TEXT],

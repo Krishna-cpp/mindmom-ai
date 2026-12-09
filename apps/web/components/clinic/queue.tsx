@@ -109,6 +109,10 @@ export function TriageQueue() {
   const selIndex = Math.max(0, rows.findIndex((r) => r.id === selId));
   const selected = rows[selIndex] ?? null;
   const lastIndex = React.useRef(0);
+  const closePanel = React.useCallback(() => {
+    setPanel(null);
+    listRef.current?.querySelector<HTMLElement>('[aria-selected="true"]')?.focus();
+  }, [setPanel]);
   React.useEffect(() => {
     if (!rows.length) return;
     if (!selId || !rows.some((r) => r.id === selId)) {
@@ -199,22 +203,24 @@ export function TriageQueue() {
       }
       if (e.key === "Escape" && panelMother) {
         e.preventDefault();
-        setPanel(null);
+        closePanel();
         return;
       }
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      if (target?.closest("button, a[href], summary")) return;
       if (!rows.length) return;
       const k = e.key.toLowerCase();
-      if (k === "j" || e.key === "ArrowDown") {
+      const down = k === "j" || e.key === "ArrowDown";
+      const up = k === "k" || e.key === "ArrowUp";
+      if (down || up) {
         e.preventDefault();
-        const r = rows[Math.min(rows.length - 1, selIndex + 1)]!;
+        const r = rows[Math.max(0, Math.min(rows.length - 1, selIndex + (down ? 1 : -1)))]!;
         setSelId(r.id);
+        if (target && listRef.current?.contains(target)) {
+          listRef.current.querySelector<HTMLElement>(`[data-row="${r.id}"]`)?.focus();
+        }
         if (panelMother) setPanel(r.mother.id);
-      } else if (k === "k" || e.key === "ArrowUp") {
-        e.preventDefault();
-        const r = rows[Math.max(0, selIndex - 1)]!;
-        setSelId(r.id);
-        if (panelMother) setPanel(r.mother.id);
-      } else if (e.key === "Enter" && selected) {
+      } else if ((e.key === "Enter" || (e.key === " " && target?.matches("[data-row]"))) && selected) {
         e.preventDefault();
         if (e.shiftKey) router.push(`/clinic/m/${selected.mother.id}`);
         else setPanel(selected.mother.id);
@@ -233,7 +239,7 @@ export function TriageQueue() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [rows, selIndex, selected, panelMother, setPanel, act, perms.act, router]);
+  }, [rows, selIndex, selected, panelMother, setPanel, closePanel, act, perms.act, router]);
 
   const kindValue = kinds.size === 1 ? [...kinds][0]! : "";
   const anyFilter = kinds.size > 0 || !!q || status !== "active";
@@ -359,9 +365,9 @@ export function TriageQueue() {
                 <span>{tr("queueView.colWaiting")}</span>
                 <span className="hidden @2xl:block">{tr("queueView.colStatus")}</span>
               </div>
-              <ul className="pb-16">
+              <ul role="presentation" className="pb-16">
                 {rows.map((a) => (
-                  <li key={a.id} className="mm-enter">
+                  <li key={a.id} role="presentation">
                     <QueueRow
                       a={a}
                       t={t}
@@ -389,7 +395,7 @@ export function TriageQueue() {
             motherId={panelMother}
             variant="panel"
             focusAlertId={selected?.mother.id === panelMother ? selected.id : undefined}
-            onClose={() => setPanel(null)}
+            onClose={closePanel}
           />
         </div>
       )}
@@ -430,11 +436,11 @@ function QueueRow({
       data-row={a.id}
       data-kind={a.kind}
       data-status={a.status}
-      tabIndex={-1}
+      tabIndex={selected ? 0 : -1}
       onClick={onSelect}
       className={cn(
         COLS,
-        "relative h-11 cursor-pointer border-b border-border/60 text-[13px] transition-colors duration-150",
+        "relative h-11 cursor-pointer border-b border-border/60 text-[13px] focus-visible:outline-offset-[-2px]",
         selected || inPanel ? "bg-ink/[0.06]" : "hover:bg-ink/[0.03]",
         reviewed && "opacity-60",
       )}
