@@ -130,7 +130,7 @@ export function Sheet({
                       <DialogPrimitive.Description className="sr-only">{title}</DialogPrimitive.Description>
                     )}
                   </div>
-                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-3" data-lenis-prevent>
+                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-6 pt-3">
                     {children}
                   </div>
                   {footer && <div className="pb-safe shrink-0 border-t border-border/70 px-6 pt-4">{footer}</div>}
@@ -138,7 +138,7 @@ export function Sheet({
                     <DialogPrimitive.Close
                       aria-label="Close"
                       className={cn(
-                        "absolute right-3 grid size-11 place-items-center rounded-pill text-ink-muted transition hover:bg-ink/5 hover:text-ink active:scale-95",
+                        "absolute right-3 grid size-11 place-items-center rounded-pill text-ink-muted transition hover:bg-ink/5 hover:text-ink",
                         bottom ? "top-5" : "top-4",
                       )}
                     >

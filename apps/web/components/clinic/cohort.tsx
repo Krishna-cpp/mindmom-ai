@@ -1,7 +1,7 @@
 "use client";
 
 import type { AlertKind, RiskTier } from "@mindmom/shared";
-import { BarChart3, FlaskConical, Scale, TriangleAlert } from "lucide-react";
+import { BarChart3, Scale } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
@@ -10,7 +10,7 @@ import { EmptyState } from "../ui/empty-state";
 import { Skeleton } from "../ui/skeleton";
 import { useApi } from "./api";
 import { KIND_ORDER, LOCALE_LABEL, TIER_FILL, fmtDate } from "./format";
-import { ErrorBlock, KindGlyph, Label, Panel } from "./primitives";
+import { ErrorBlock, Label, Panel } from "./primitives";
 import { PageHeader, useConsole } from "./shell";
 
 /* Shapes from services/ml eval (apps/web/data/demo/*.json). Every read is optional. */
@@ -113,30 +113,29 @@ export function CohortView() {
         title={tr("title")}
         subtitle={tr("subtitle")}
         actions={
-          <span className="inline-flex h-6 items-center gap-1.5 rounded-[6px] bg-honey-soft px-2 text-[11.5px] font-medium text-honey-ink ring-1 ring-inset ring-honey-ink/25">
-            <FlaskConical className="size-3.5" aria-hidden />
+          <span className="text-[12px] text-ink-muted" data-testid="synthetic-note">
             {tr("syntheticBadge")}
           </span>
         }
       />
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto flex max-w-[1240px] flex-col gap-3 p-5">
+        <div className="mx-auto flex max-w-[960px] flex-col gap-10 px-5 py-8">
           {/* ---------------- live cohort ---------------- */}
-          <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div className="flex flex-col gap-10">
             <Panel title={tr("tierTitle")} eyebrow={tr("tierSub", { n: totalMothers })}>
               {!perms.mothers ? (
-                <p className="text-[12.5px] text-ink-muted">{tr("tierNoAccess")}</p>
+                <p className="text-[13px] text-ink-muted">{tr("tierNoAccess")}</p>
               ) : roster.loading && !roster.data ? (
                 <Skeleton className="h-[148px]" />
               ) : totalMothers === 0 ? (
-                <p className="text-[12.5px] text-ink-muted">{tr("tierEmpty")}</p>
+                <p className="text-[13px] text-ink-muted">{tr("tierEmpty")}</p>
               ) : (
                 <TierDistribution counts={tiers} total={totalMothers} />
               )}
             </Panel>
             <Panel title={tr("alertsTitle")} eyebrow={tr("alertsSub", { n: alertTotal })}>
               {!perms.queue ? (
-                <p className="text-[12.5px] text-ink-muted">{tr("tierNoAccess")}</p>
+                <p className="text-[13px] text-ink-muted">{tr("tierNoAccess")}</p>
               ) : alerts.loading && !alerts.data ? (
                 <Skeleton className="h-[148px]" />
               ) : (
@@ -173,7 +172,7 @@ export function CohortView() {
                       <Stat label="PPV" value={pct1(lgb.ppv)} sub={tr("prevalence", { p: pct1(lgb.prevalence) })} />
                       <Stat label="Brier" value={dec(lgb.brier)} sub={tr("lowerBetter")} />
                     </div>
-                    <div className="mt-4 grid grid-cols-1 gap-3 border-t border-border pt-4 md:grid-cols-3">
+                    <div className="mt-6 grid grid-cols-1 gap-6 border-t border-border pt-6 md:grid-cols-3">
                       {lead?.median_days != null && (
                         <Callout title={tr("leadTitle")} value={tr("leadValue", { d: lead.median_days })}>
                           {tr("leadBody", {
@@ -205,7 +204,6 @@ export function CohortView() {
               <Panel
                 title={tr("fairTitle")}
                 eyebrow={f ? tr("fairSub", { limit: GAP_LIMIT }) : undefined}
-                actions={<Scale className="size-3.5 text-ink-subtle" aria-hidden />}
               >
                 {!f?.byAttribute ? (
                   <EmptyState
@@ -226,7 +224,7 @@ export function CohortView() {
               ) : null}
 
               {(m?.disclaimer || f?.unit) && (
-                <p className="px-1 text-[11.5px] leading-relaxed text-ink-subtle">
+                <p className="px-1 text-[12px] leading-relaxed text-ink-subtle">
                   {m?.disclaimer} {f?.unit ? `${tc("cohort.unit")}: ${f.unit}.` : ""} {f?.note}
                 </p>
               )}
@@ -242,18 +240,18 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
   return (
     <div>
       <Label>{label}</Label>
-      <div className="mt-1 font-mono text-[22px] font-medium leading-none text-ink tabular">{value}</div>
-      {sub && <div className="mt-1 text-[11px] text-ink-subtle">{sub}</div>}
+      <div className="mt-1 font-mono text-[20px] font-medium leading-none text-ink tabular">{value}</div>
+      {sub && <div className="mt-1 text-[12px] text-ink-subtle">{sub}</div>}
     </div>
   );
 }
 
 function Callout({ title, value, children, warn }: { title: string; value: string; children: React.ReactNode; warn?: boolean }) {
   return (
-    <div className="rounded-[8px] bg-surface-sunken p-3 ring-1 ring-inset ring-border">
+    <div data-warn={warn || undefined}>
       <Label>{title}</Label>
-      <div className={cn("mt-1 font-mono text-[17px] font-medium tabular", warn ? "text-honey-ink" : "text-ink")}>{value}</div>
-      <p className="mt-1 text-[11.5px] leading-[1.45] text-ink-muted">{children}</p>
+      <div className="mt-1 font-mono text-[20px] font-medium leading-none text-ink tabular">{value}</div>
+      <p className="mt-2 text-[12px] leading-[1.5] text-ink-muted">{children}</p>
     </div>
   );
 }
@@ -278,15 +276,15 @@ function TierDistribution({ counts, total }: { counts: Record<RiskTier | "none",
       </div>
       <ul className="mt-4 flex flex-col gap-1.5">
         {order.map((k) => (
-          <li key={k} className="grid grid-cols-[14px_minmax(0,1fr)_40px_48px] items-center gap-2 text-[12.5px]">
+          <li key={k} className="grid grid-cols-[14px_minmax(0,1fr)_40px_48px] items-center gap-2 text-[13px]">
             <span aria-hidden className="size-2 rounded-full" style={{ background: k === "none" ? "#3a3a44" : TIER_FILL[k] }} />
             <span className="text-ink-muted">{k === "none" ? tr("cohort.noScore") : tr(`tiers.${k}`)}</span>
             <span className="text-right font-mono text-ink tabular">{counts[k]}</span>
-            <span className="text-right font-mono text-[11.5px] text-ink-subtle tabular">{Math.round((counts[k] / total) * 100)}%</span>
+            <span className="text-right font-mono text-[12px] text-ink-subtle tabular">{Math.round((counts[k] / total) * 100)}%</span>
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-[11px] text-ink-subtle">{tr("cohort.tierFoot")}</p>
+      <p className="mt-3 text-[12px] text-ink-subtle">{tr("cohort.tierFoot")}</p>
     </div>
   );
 }
@@ -302,18 +300,18 @@ function AlertsOverTime({ rows }: { rows: Array<Record<string, number | string>>
   const tr = useTranslations("clinic");
   return (
     <div>
-      <div className="mb-2 flex flex-wrap gap-3 text-[11.5px] text-ink-muted">
+      <div className="mb-2 flex flex-wrap gap-3 text-[12px] text-ink-muted">
         {KIND_ORDER.map((k) => (
           <span key={k} className="inline-flex items-center gap-1.5">
-            <KindGlyph kind={k} size={9} />
+            <span aria-hidden className="size-2 rounded-[2px]" style={{ background: KIND_FILL[k] }} />
             {tr(`kindsShort.${k}`)}
           </span>
         ))}
       </div>
       <ResponsiveContainer width="100%" height={150}>
-        <BarChart data={rows} margin={{ top: 4, right: 4, bottom: 0, left: -24 }} barCategoryGap="28%">
-          <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#8c8795", fontSize: 10.5 }} interval={1} />
-          <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#8c8795", fontSize: 10.5 }} width={44} />
+        <BarChart data={rows} margin={{ top: 8, right: 4, bottom: 0, left: -8 }} barCategoryGap="28%">
+          <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#8c8795", fontSize: 12 }} interval={1} />
+          <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#8c8795", fontSize: 12 }} width={44} />
           <Tooltip
             cursor={{ fill: "rgba(237,234,240,0.04)" }}
             content={({ active, payload, label }) =>
@@ -345,7 +343,7 @@ function AlertsOverTime({ rows }: { rows: Array<Record<string, number | string>>
           ))}
         </BarChart>
       </ResponsiveContainer>
-      <p className="mt-1 text-[11px] text-ink-subtle">{tr("cohort.alertsFoot")}</p>
+      <p className="mt-1 text-[12px] text-ink-subtle">{tr("cohort.alertsFoot")}</p>
     </div>
   );
 }
@@ -357,30 +355,29 @@ function FairnessMonitor({ f }: { f: Fairness }) {
   const attrs = ATTR_ORDER.filter((a) => f.byAttribute?.[a]).concat(Object.keys(f.byAttribute ?? {}).filter((a) => !ATTR_ORDER.includes(a)));
   const overall = f.overall;
   return (
-    <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+    <div className="flex flex-col gap-6">
       {attrs.map((key) => {
         const a = f.byAttribute![key]!;
         const sensGap = a.maxSensGapPts ?? gap(a.groups.map((g) => g.sensitivity));
         const specGap = a.maxSpecGapPts ?? gap(a.groups.map((g) => g.specificity));
         const flagged = a.flagged ?? (sensGap > GAP_LIMIT || specGap > GAP_LIMIT);
         return (
-          <div key={key} className={cn("rounded-[8px] p-3 ring-1 ring-inset", flagged ? "bg-honey-soft/40 ring-honey-ink/30" : "bg-surface-sunken ring-border")}>
+          <div key={key} className="border-t border-border pt-3">
             <div className="mb-2 flex items-center gap-2">
-              <h3 className="text-[12.5px] font-semibold text-ink">{tr(`attr.${key}`)}</h3>
-              <span className="font-mono text-[11px] text-ink-subtle">
+              <h3 className="text-[13px] font-semibold text-ink">{tr(`attr.${key}`)}</h3>
+              <span className="font-mono text-[12px] text-ink-subtle">
                 Δsens {sensGap.toFixed(1)} · Δspec {specGap.toFixed(1)} {tr("pts")}
               </span>
               {flagged ? (
-                <span className="ml-auto inline-flex h-5 items-center gap-1 rounded-[5px] bg-honey-soft px-1.5 text-[11px] font-medium text-honey-ink ring-1 ring-inset ring-honey-ink/30" data-testid={`fair-flag-${key}`}>
-                  <TriangleAlert className="size-3" aria-hidden />
+                <span className="ml-auto text-[12px] font-medium text-accent" data-testid={`fair-flag-${key}`}>
                   {tr("gapFlag", { limit: GAP_LIMIT })}
                 </span>
               ) : (
-                <span className="ml-auto text-[11px] text-sage-ink">{tr("withinLimit")}</span>
+                <span className="ml-auto text-[12px] text-ink-subtle">{tr("withinLimit")}</span>
               )}
             </div>
             <table className="w-full text-[12px]">
-              <thead className="text-[10.5px] uppercase tracking-[0.06em] text-ink-subtle">
+              <thead className="text-[12px] text-ink-subtle">
                 <tr>
                   <th className="py-1 text-left font-medium">{tr("group")}</th>
                   <th className="py-1 text-right font-medium">n</th>
@@ -421,7 +418,7 @@ function DotScale({ value, overall, highlight }: { value: number; overall?: numb
         <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-border" />
         {overall != null && <div className="absolute top-0 h-3 w-px bg-ink-subtle" style={{ left: pos(overall) }} title="overall" />}
         <div
-          className={cn("absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-surface-sunken", highlight ? "bg-honey-ink" : "bg-[#338ced]")}
+          className={cn("absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-bg", highlight ? "bg-accent" : "bg-ink")}
           style={{ left: pos(value) }}
         />
       </div>
@@ -439,8 +436,8 @@ function AblationTable({ rows }: { rows: NonNullable<Metrics["ablation"]> }) {
   const best = Math.max(...rows.map((r) => r.auroc ?? 0));
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-[12.5px]">
-        <thead className="text-[10.5px] uppercase tracking-[0.06em] text-ink-subtle">
+      <table className="w-full text-[13px]">
+        <thead className="text-[12px] text-ink-subtle">
           <tr className="border-b border-border">
             <th className="py-2 text-left font-medium">{tr("features")}</th>
             <th className="py-2 text-right font-medium">#</th>
@@ -458,7 +455,7 @@ function AblationTable({ rows }: { rows: NonNullable<Metrics["ablation"]> }) {
             <tr key={r.model} className="border-b border-border/50">
               <td className="py-2 font-sans text-ink">{r.model}</td>
               <td className="py-2 text-right text-ink-subtle">{r.n_features ?? "—"}</td>
-              <td className={cn("py-2 text-right", r.auroc === best ? "text-sage-ink" : "text-ink")}>{dec(r.auroc)}</td>
+              <td className={cn("py-2 text-right text-ink", r.auroc === best && "font-semibold")}>{dec(r.auroc)}</td>
               <td className="py-2 text-right text-ink-muted">{dec(r.auprc)}</td>
               <td className="py-2 text-right text-ink-muted">{pct1(r.sensitivity)}</td>
               <td className="py-2 text-right text-ink-muted">{pct1(r.specificity)}</td>

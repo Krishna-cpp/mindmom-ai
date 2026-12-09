@@ -90,6 +90,9 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
   const roster = useApi<{ mothers: RosterMother[] }>(perms.mothers ? "/api/clinic/mothers" : null);
   const [paletteOpen, setPaletteOpen] = React.useState(false);
   const [helpOpen, setHelpOpen] = React.useState(false);
+  // ?embed=1 (demo room iframe): content only, no sidebar or top bar
+  const [embed, setEmbed] = React.useState(false);
+  React.useEffect(() => setEmbed(new URLSearchParams(window.location.search).has("embed")), []);
   const [pageCommands, setPageCommands] = React.useState<CommandGroup[]>([]);
   const [fresh, setFresh] = React.useState<Set<string>>(new Set());
 
@@ -239,7 +242,7 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
     <Ctx.Provider value={value}>
       <div className="flex h-dvh overflow-hidden bg-bg text-[13px] leading-5 text-ink">
         {/* ---------------- sidebar ---------------- */}
-        <aside className="hidden w-[232px] shrink-0 flex-col border-r border-border bg-[#0d0d12] md:flex" aria-label={t("shell.sidebar")}>
+        <aside className={cn("hidden w-[232px] shrink-0 flex-col border-r border-border bg-bg", !embed && "md:flex")} aria-label={t("shell.sidebar")}>
           <div className="flex h-12 items-center gap-2.5 px-4">
             <LogoMark size={20} />
             <div className="min-w-0 leading-tight">
@@ -247,15 +250,6 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
               <div className="truncate text-[11px] text-ink-subtle">{t("shell.console")}</div>
             </div>
           </div>
-          <button
-            type="button"
-            onClick={() => setPaletteOpen(true)}
-            className="mx-3 mb-2 flex h-8 items-center gap-2 rounded-[7px] bg-surface px-2.5 text-[12.5px] text-ink-subtle ring-1 ring-inset ring-border transition-colors hover:text-ink-muted hover:ring-border-strong/50"
-          >
-            <Search className="size-3.5" aria-hidden />
-            <span className="flex-1 text-left">{t("shell.searchShort")}</span>
-            <Kbd className="h-4 px-1 text-[10px]">⌘K</Kbd>
-          </button>
           <nav className="flex flex-col gap-px px-2 py-1">
             {nav.map((n) => {
               const active = n.href === "/clinic" ? pathname === "/clinic" || pathname.startsWith("/clinic/m/") : pathname.startsWith(n.href);
@@ -272,7 +266,7 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
                   <n.icon className={cn("size-4", active ? "text-ink" : "text-ink-subtle group-hover:text-ink-muted")} aria-hidden />
                   <span className="flex-1 truncate">{n.label}</span>
                   {!!n.urgent && (
-                    <span className="grid h-[18px] min-w-[18px] place-items-center rounded-[5px] bg-tier-urgent-soft px-1 font-mono text-[10.5px] font-semibold text-tier-urgent ring-1 ring-inset ring-tier-urgent/30">
+                    <span className="font-mono text-[11px] font-medium text-tier-urgent tabular">
                       {n.urgent}
                     </span>
                   )}
@@ -283,19 +277,9 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
           </nav>
 
           <div className="mt-auto flex flex-col gap-3 p-3">
-            <div className="rounded-[8px] bg-surface/60 p-2.5 text-[11.5px] leading-[1.45] text-ink-subtle ring-1 ring-inset ring-border">
-              <div className="mb-1.5 flex items-center gap-1.5 font-medium text-ink-muted">
-                <Keyboard className="size-3.5" aria-hidden /> {t("shell.keys")}
-              </div>
-              <KeyRow keys={["J", "K"]} label={t("keys.move")} />
-              <KeyRow keys={["↵"]} label={t("keys.open")} />
-              <KeyRow keys={["A"]} label={t("keys.ack")} />
-              <KeyRow keys={["R"]} label={t("keys.review")} />
-              <KeyRow keys={["E"]} label={t("keys.escalate")} />
-              <button type="button" onClick={() => setHelpOpen(true)} className="mt-1 text-ink-muted underline-offset-2 hover:text-ink hover:underline">
-                {t("shell.allShortcuts")} <Kbd className="ml-1 h-4 min-w-4 px-1 text-[10px]">?</Kbd>
-              </button>
-            </div>
+            <button type="button" onClick={() => setHelpOpen(true)} className="flex items-center gap-2 px-1 text-left text-[12px] text-ink-subtle hover:text-ink">
+              {t("shell.allShortcuts")} <Kbd className="h-4 min-w-4 px-1 text-[10px]">?</Kbd>
+            </button>
             <div className="flex items-center gap-2.5 rounded-[8px] px-1 py-1">
               <span className="grid size-7 place-items-center rounded-full bg-accent-soft font-medium text-[11px] text-accent-soft-ink">
                 {(session.name ?? session.role).slice(0, 1).toUpperCase()}
@@ -319,7 +303,7 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
 
         {/* ---------------- main ---------------- */}
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="flex h-12 shrink-0 items-center gap-3 border-b border-border px-4">
+          <header className={cn("flex h-12 shrink-0 items-center gap-3 border-b border-border px-4", embed && "hidden")}>
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
@@ -372,23 +356,8 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
   );
 }
 
-function KeyRow({ keys, label }: { keys: string[]; label: string }) {
-  return (
-    <div className="flex items-center justify-between gap-2 py-[1px]">
-      <span>{label}</span>
-      <span className="flex gap-0.5">
-        {keys.map((k) => (
-          <Kbd key={k} className="h-4 min-w-4 px-1 text-[10px]">
-            {k}
-          </Kbd>
-        ))}
-      </span>
-    </div>
-  );
-}
-
 const LIVE_STYLE: Record<LiveStatus, { dot: string; text: string }> = {
-  live: { dot: "bg-tier-low shadow-[0_0_0_3px_color-mix(in_oklab,var(--mm-tier-low)_22%,transparent)]", text: "text-ink-muted" },
+  live: { dot: "bg-tier-low", text: "text-ink-muted" },
   connecting: { dot: "bg-tier-watch motion-safe:animate-pulse", text: "text-ink-subtle" },
   reconnecting: { dot: "bg-tier-watch motion-safe:animate-pulse", text: "text-tier-watch" },
   offline: { dot: "bg-ink-subtle", text: "text-ink-subtle" },
@@ -445,7 +414,7 @@ function ShortcutsDialog({ open, onOpenChange }: { open: boolean; onOpenChange: 
 function ShellSkeleton() {
   return (
     <div className="flex h-dvh bg-bg" aria-busy>
-      <div className="hidden w-[232px] border-r border-border bg-[#0d0d12] md:block" />
+      <div className="hidden w-[232px] border-r border-border bg-bg md:block" />
       <div className="flex-1">
         <div className="h-12 border-b border-border" />
       </div>

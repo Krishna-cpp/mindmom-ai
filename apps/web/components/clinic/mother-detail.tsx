@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, FileJson, Maximize2, Minus, Table2, X } from "lucide-react";
+import { Check, ChevronRight, FileJson, Maximize2, Minus, X } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -13,14 +13,17 @@ import { FhirSheet } from "./fhir-sheet";
 import { LOCALE_LABEL, isActive, triggerSummary, type T } from "./format";
 import { CrisisBanner, EpdsBreakdown, Evidence, RiskCard, WhyFlagged } from "./insights";
 import { useLiveEvent, useNow } from "./live";
-import { CButton, ErrorBlock, Panel } from "./primitives";
+import { CButton, ErrorBlock } from "./primitives";
 import { NotForRole, useConsole } from "./shell";
-import { Timeline, TimelineTable, buildTimeline } from "./timeline";
+import { buildTimeline } from "./timeline";
+import { TrendChart } from "./trend";
 
 const CONSENT_KEYS = ["questionnaire", "textJournal", "voiceFeatures", "wearable", "shareSnippets", "trustedContact", "transcripts", "research"] as const;
 
 /**
  * Mother detail — full page (/clinic/m/[id]) or right-side panel in the queue.
+ * One column, top to bottom: who she is → risk tier → one trend (signal switcher)
+ * → why flagged → actions → Details (consent, EPDS, evidence, audit, FHIR).
  * Reads GET /api/mothers/:id (audited server-side as mother.viewed), the ML drift
  * series (optional) and this mother's audit trail.
  */
@@ -43,7 +46,6 @@ export function MotherDetail({
   const drift = useApi<DriftSeries>(`/api/mothers/${motherId}/drift`, { allowForbidden: true });
   const audit = useApi<AuditResponse>(q.data ? `/api/audit?motherRef=${encodeURIComponent(q.data.pseudoId)}` : null, { allowForbidden: true });
   const [fhirOpen, setFhirOpen] = React.useState(false);
-  const [asTable, setAsTable] = React.useState(false);
 
   const refetchAll = React.useCallback(() => {
     void q.refetch();
@@ -83,78 +85,51 @@ export function MotherDetail({
   const crisis = d?.alerts.filter((a) => a.kind === "hard_crisis" && isActive(a.status)) ?? [];
   const activeAlerts = d?.alerts.filter((a) => isActive(a.status)) ?? [];
   const weeks = d ? Math.max(0, Math.floor((now - new Date(d.deliveryDate).getTime()) / (7 * 86_400_000))) : 0;
-  const triggerLines = activeAlerts.filter((a) => a.kind !== "hard_crisis").map((a) => `${tr(`kindsShort.${a.kind}`)} (at flag) — ${triggerSummary(a, t)}`);
+  const triggerLines = activeAlerts.filter((a) => a.kind !== "hard_crisis").map((a) => triggerSummary(a, t));
 
   return (
-    <div className="@container flex h-full min-h-0 flex-col" data-testid="mother-detail">
+    <div className="flex h-full min-h-0 flex-col" data-testid="mother-detail">
       {/* ---------------- header ---------------- */}
-      <div className="flex min-h-[52px] shrink-0 items-center gap-3 border-b border-border px-5">
+      <div className="flex min-h-[60px] shrink-0 items-center gap-3 border-b border-border px-5">
         {d ? (
-          <div className="flex min-w-0 flex-1 items-center gap-3">
-            <span className="grid size-8 shrink-0 place-items-center rounded-full bg-lilac-soft text-[13px] font-semibold text-lilac-ink">
-              {(d.name ?? d.pseudoId).slice(0, 1).toUpperCase()}
-            </span>
-            <div className="min-w-0">
-              <div className="flex items-baseline gap-2">
-                <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em]">{d.name ?? tr("detail.unnamed")}</h1>
-                <span className="truncate font-mono text-[11.5px] text-ink-subtle">{d.pseudoId}</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-x-2 text-[11.5px] text-ink-muted">
-                <span>{tr("detail.weeksPp", { n: weeks })}</span>
-                <Dot />
-                <span>{LOCALE_LABEL[d.locale] ?? d.locale}</span>
-                <Dot />
-                <span>{tr("detail.age", { band: d.ageBand })}</span>
-                <Dot />
-                <span>{tr(`region.${d.region}`)}</span>
-                <Dot />
-                <span>{tr("detail.literacy", { level: d.literacyProxy })}</span>
-                {d.persona?.startsWith("persona:") && (
-                  <>
-                    <Dot />
-                    <span className="text-ink-subtle">{tr("detail.demoPersona")}</span>
-                  </>
-                )}
-              </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex items-baseline gap-2">
+              <h1 className="truncate text-[15px] font-semibold tracking-[-0.01em]">{d.name ?? tr("detail.unnamed")}</h1>
+              <span className="truncate font-mono text-[12px] text-ink-subtle">{d.pseudoId}</span>
             </div>
+            <p className="text-[12px] text-ink-muted">
+              {tr("detail.weeksPp", { n: weeks })} · {LOCALE_LABEL[d.locale] ?? d.locale}
+            </p>
+          </div>
+        ) : q.loading ? (
+          <div className="flex flex-1 flex-col gap-1.5">
+            <Skeleton className="h-3.5 w-40" />
+            <Skeleton className="h-3 w-56" />
           </div>
         ) : (
-          <div className="flex flex-1 items-center gap-3">
-            <Skeleton className="size-8 rounded-full" />
-            <div className="flex flex-col gap-1.5">
-              <Skeleton className="h-3.5 w-40" />
-              <Skeleton className="h-3 w-64" />
-            </div>
+          <div className="flex-1" />
+        )}
+        {panel && (
+          <div className="flex shrink-0 items-center gap-1">
+            <Link
+              href={`/clinic/m/${motherId}`}
+              className="grid size-7 place-items-center rounded-[7px] text-ink-subtle hover:bg-ink/[0.06] hover:text-ink"
+              aria-label={tr("detail.openFull")}
+              title={tr("detail.openFull")}
+            >
+              <Maximize2 className="size-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={onClose}
+              className="grid size-7 place-items-center rounded-[7px] text-ink-subtle hover:bg-ink/[0.06] hover:text-ink"
+              aria-label={tr("detail.close")}
+              title={`${tr("detail.close")} (Esc)`}
+            >
+              <X className="size-4" />
+            </button>
           </div>
         )}
-        <div className="flex shrink-0 items-center gap-1.5">
-          {perms.fhir && d && (
-            <CButton icon={<FileJson />} onClick={() => setFhirOpen(true)}>
-              {tr("detail.fhir")}
-            </CButton>
-          )}
-          {panel && (
-            <>
-              <Link
-                href={`/clinic/m/${motherId}`}
-                className="grid size-7 place-items-center rounded-[7px] text-ink-subtle hover:bg-ink/[0.06] hover:text-ink"
-                aria-label={tr("detail.openFull")}
-                title={tr("detail.openFull")}
-              >
-                <Maximize2 className="size-3.5" />
-              </Link>
-              <button
-                type="button"
-                onClick={onClose}
-                className="grid size-7 place-items-center rounded-[7px] text-ink-subtle hover:bg-ink/[0.06] hover:text-ink"
-                aria-label={tr("detail.close")}
-                title={`${tr("detail.close")} (Esc)`}
-              >
-                <X className="size-4" />
-              </button>
-            </>
-          )}
-        </div>
       </div>
 
       {/* ---------------- body ---------------- */}
@@ -166,76 +141,68 @@ export function MotherDetail({
             <ErrorBlock title={tr("states.loadFailed")} detail={q.error.message} onRetry={() => void q.refetch()} />
           </div>
         ) : d ? (
-          <div className="flex flex-col gap-3 p-4 @3xl:p-5">
-            {/* consent chips */}
-            <div className="flex flex-wrap items-center gap-1" aria-label={tr("detail.consent")}>
-              <span className="mr-1 text-[11px] font-medium uppercase tracking-[0.07em] text-ink-subtle">{tr("detail.consent")}</span>
-              {CONSENT_KEYS.map((k) => {
-                const on = !!d.consent[k];
-                return (
-                  <span
-                    key={k}
-                    className={cn(
-                      "inline-flex h-5 items-center gap-1 rounded-[5px] px-1.5 text-[11px] ring-1 ring-inset",
-                      on ? "text-ink-muted ring-border" : "text-ink-subtle/80 ring-border/60 line-through decoration-ink-subtle/50",
-                    )}
-                    title={on ? tr("detail.consentOn") : tr("detail.consentOff")}
-                  >
-                    {on ? <Check className="size-3 text-sage-ink" aria-hidden /> : <Minus className="size-3" aria-hidden />}
-                    {tr(`consent.${k}`)}
-                  </span>
-                );
-              })}
-              {d.consent.version && <span className="ml-1 font-mono text-[10.5px] text-ink-subtle">v{d.consent.version}</span>}
-            </div>
-
+          <div className={cn("mx-auto flex w-full flex-col gap-8 px-5 py-6", !panel && "max-w-[820px]")}>
             {crisis.map((a) => (
               <CrisisBanner key={a.id} alert={a} now={now} />
             ))}
 
-            {/* action bar */}
-            <div className="rounded-[10px] bg-surface p-3 ring-1 ring-border">
+            <RiskCard score={latest} prev={prev} />
+
+            <Section title={tr("trend.title")}>
+              {drift.loading && !drift.data ? (
+                <SkeletonChart height={220} />
+              ) : model ? (
+                <TrendChart model={model} height={panel ? 180 : 220} />
+              ) : (
+                <p className="py-8 text-center text-[12px] text-ink-subtle">{tr("timeline.none")}</p>
+              )}
+            </Section>
+
+            <WhyFlagged explanations={latest?.explanations ?? []} triggerLines={triggerLines} />
+
+            <Section title={tr("detail.actions")}>
               <ActionBar alerts={d.alerts} focusAlertId={focusAlertId} canAct={perms.act} onDone={refetchAll} compact={panel} />
-            </div>
+            </Section>
 
-            <div className="grid grid-cols-1 gap-3 @4xl:grid-cols-[minmax(0,1fr)_340px]">
-              {/* main column */}
-              <div className="flex min-w-0 flex-col gap-3">
-                <Panel
-                  title={tr("timeline.title")}
-                  eyebrow={tr("timeline.sub", { days: model ? Math.round((model.end - model.start) / 86_400_000) + 1 : 0 })}
-                  actions={
-                    <CButton size="xs" variant="ghost" icon={<Table2 />} aria-pressed={asTable} onClick={() => setAsTable((v) => !v)}>
-                      {asTable ? tr("timeline.viewChart") : tr("timeline.viewTable")}
-                    </CButton>
-                  }
-                  bodyClassName="p-3 pt-2"
-                >
-                  {drift.loading && !drift.data ? (
-                    <SkeletonChart height={420} />
-                  ) : model ? (
-                    asTable ? (
-                      <TimelineTable model={model} />
-                    ) : (
-                      <Timeline model={model} height={panel ? 52 : 60} />
-                    )
-                  ) : (
-                    <p className="py-8 text-center text-[12.5px] text-ink-muted">{tr("timeline.none")}</p>
-                  )}
-                </Panel>
+            {/* ---- everything else, one disclosure, collapsed by default ---- */}
+            <details className="group border-t border-border pt-4" data-testid="details">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 text-[13px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                <ChevronRight aria-hidden className="size-4 text-ink-subtle transition-transform duration-150 group-open:rotate-90 motion-reduce:transition-none" />
+                {tr("detail.details")}
+                <span className="font-normal text-[12px] text-ink-subtle">{tr("detail.detailsSub")}</span>
+              </summary>
+              <div className="mt-6 flex flex-col gap-8">
+                <Section title={tr("detail.consent")}>
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1.5" aria-label={tr("detail.consent")}>
+                    {CONSENT_KEYS.map((k) => {
+                      const on = !!d.consent[k];
+                      return (
+                        <li
+                          key={k}
+                          className={cn("inline-flex items-center gap-1 text-[12px]", on ? "text-ink-muted" : "text-ink-subtle line-through")}
+                          title={on ? tr("detail.consentOn") : tr("detail.consentOff")}
+                        >
+                          {on ? <Check className="size-3" aria-hidden /> : <Minus className="size-3" aria-hidden />}
+                          {tr(`consent.${k}`)}
+                        </li>
+                      );
+                    })}
+                    {d.consent.version && <li className="font-mono text-[12px] text-ink-subtle">v{d.consent.version}</li>}
+                  </ul>
+                </Section>
                 <EpdsBreakdown epds={d.epds} />
-                {!panel && <ActivityTimeline alerts={d.alerts} audit={audit.data} loading={audit.loading} />}
-              </div>
-
-              {/* side column */}
-              <div className="flex min-w-0 flex-col gap-3">
-                <RiskCard score={latest} prev={prev} />
-                <WhyFlagged explanations={latest?.explanations ?? []} triggerLines={triggerLines} />
                 <Evidence snippets={d.snippets} consented={!!d.consent.shareSnippets} />
-                {panel && <ActivityTimeline alerts={d.alerts} audit={audit.data} loading={audit.loading} />}
+                <ActivityTimeline alerts={d.alerts} audit={audit.data} loading={audit.loading} />
+                {perms.fhir && (
+                  <Section title={tr("detail.fhir")}>
+                    <CButton icon={<FileJson />} onClick={() => setFhirOpen(true)}>
+                      {tr("detail.fhirOpen")}
+                    </CButton>
+                  </Section>
+                )}
               </div>
-            </div>
-            <p className="pb-6 pt-1 text-center text-[11px] text-ink-subtle">{tr("detail.footer")}</p>
+            </details>
+            <p className="pb-4 text-[12px] text-ink-subtle">{tr("detail.footer")}</p>
           </div>
         ) : null}
       </div>
@@ -244,34 +211,25 @@ export function MotherDetail({
   );
 }
 
-function Dot() {
-  return <span aria-hidden className="size-[3px] rounded-full bg-ink-subtle/70" />;
+export function Section({ title, aside, children }: { title: React.ReactNode; aside?: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <section className="flex flex-col gap-3">
+      <div className="flex items-baseline gap-2">
+        <h2 className="text-[13px] font-semibold text-ink">{title}</h2>
+        {aside && <span className="text-[12px] text-ink-subtle">{aside}</span>}
+      </div>
+      {children}
+    </section>
+  );
 }
 
 function DetailSkeleton() {
   return (
-    <div className="flex flex-col gap-3 p-5" aria-busy>
+    <div className="mx-auto flex w-full max-w-[820px] flex-col gap-8 px-5 py-6" aria-busy>
       <LoadingAnnouncer label="Loading mother" />
-      <Skeleton className="h-5 w-2/3" />
-      <Skeleton className="h-[74px] w-full rounded-[10px]" />
-      <div className="grid grid-cols-1 gap-3 @4xl:grid-cols-[minmax(0,1fr)_340px]">
-        <div className="flex flex-col gap-3">
-          <div className="rounded-[10px] bg-surface p-3 ring-1 ring-border">
-            <Skeleton className="mb-3 h-3 w-40" />
-            {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="flex items-center gap-3 border-t border-border/60 py-2 first:border-t-0">
-                <Skeleton className="h-8 w-[110px]" />
-                <Skeleton className="h-10 flex-1" />
-              </div>
-            ))}
-          </div>
-          <Skeleton className="h-44 rounded-[10px]" />
-        </div>
-        <div className="flex flex-col gap-3">
-          <Skeleton className="h-52 rounded-[10px]" />
-          <Skeleton className="h-64 rounded-[10px]" />
-        </div>
-      </div>
+      <Skeleton className="h-24 w-full rounded-[10px]" />
+      <Skeleton className="h-56 w-full rounded-[10px]" />
+      <Skeleton className="h-32 w-full rounded-[10px]" />
     </div>
   );
 }

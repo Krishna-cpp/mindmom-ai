@@ -58,7 +58,7 @@ export function Chip({ className, tone, size, dot, selected, onClick, icon, chil
         onClick={onClick}
         className={cn(
           chipVariants({ tone: selected ? "inverse" : tone, size }),
-          "transition-[transform,background-color,color] duration-200 ease-spring active:scale-[0.96] motion-reduce:active:scale-100",
+          "transition-[background-color,color,opacity] duration-150 ease-out active:opacity-80",
           "before:absolute before:-inset-y-2 before:inset-x-0",
           className,
         )}

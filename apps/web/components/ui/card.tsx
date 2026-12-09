@@ -12,17 +12,17 @@ export const cardVariants = cva("relative rounded-xl text-ink", {
   variants: {
     variant: {
       surface: "bg-surface ring-1 ring-border/70",
-      raised: "bg-surface-raised shadow-md",
+      raised: "bg-surface-raised ring-1 ring-border",
       sunken: "bg-surface-sunken",
       outline: "bg-transparent ring-1 ring-border",
-      glass: "bg-surface-raised/70 ring-1 ring-white/40 backdrop-blur-xl backdrop-saturate-150 clinic:ring-white/5",
+      glass: "bg-surface-raised ring-1 ring-border clinic:ring-white/5",
       accent: "bg-accent-soft text-accent-soft-ink",
       sage: "bg-sage-soft text-sage-ink",
       lilac: "bg-lilac-soft text-lilac-ink",
     },
     padding: { none: "", sm: "p-4", md: "p-5 sm:p-6", lg: "p-7 sm:p-9" },
     interactive: {
-      true: "transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.985] motion-reduce:transform-none",
+      true: "transition-[box-shadow,opacity] duration-150 ease-out hover:ring-border-strong active:opacity-80",
       false: "",
     },
   },

@@ -9,7 +9,7 @@ import { PortalTheme } from "../theme";
 import { cn } from "./cn";
 
 /**
- * Dialog — centred modal (Radix: focus trap, Esc, aria) with a spring scale-in.
+ * Dialog — centred modal (Radix: focus trap, Esc, aria) with a short fade-in.
  * Controlled: <Dialog open={o} onOpenChange={setO} title="…" description="…">…</Dialog>
  * Or uncontrolled with `trigger={<Button>Open</Button>}`.
  * For mobile-first flows on the mother side prefer <Sheet side="bottom" />.
@@ -55,7 +55,7 @@ export function Dialog({
             <PortalTheme>
             <DialogPrimitive.Overlay asChild forceMount>
               <motion.div
-                className="fixed inset-0 z-50 bg-overlay backdrop-blur-[2px]"
+                className="fixed inset-0 z-50 bg-overlay"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -88,7 +88,7 @@ export function Dialog({
                   {!hideClose && (
                     <DialogPrimitive.Close
                       aria-label="Close"
-                      className="absolute right-3 top-3 grid size-11 place-items-center rounded-pill text-ink-muted transition hover:bg-ink/5 hover:text-ink active:scale-95"
+                      className="absolute right-3 top-3 grid size-11 place-items-center rounded-pill text-ink-muted transition hover:bg-ink/5 hover:text-ink"
                     >
                       <X className="size-5" />
                     </DialogPrimitive.Close>

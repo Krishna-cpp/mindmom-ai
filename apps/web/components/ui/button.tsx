@@ -13,14 +13,14 @@ import { cn } from "./cn";
  * size:    sm (40px tall, 48px hit area) | md (48) | lg (56) | xl (64 — the large pill CTA) | icon (44) | icon-lg (56)
  * shape:   pill (default) | rounded
  * block:   full width
- * Press feedback: CSS spring scale(.97), disabled under prefers-reduced-motion.
+ * Press feedback: 150ms opacity only.
  * `asChild` renders the child (e.g. Next <Link>) with button styling.
  */
 export const buttonVariants = cva(
   [
     "relative inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-medium",
-    "transition-[transform,background-color,color,box-shadow,opacity] duration-200 ease-spring",
-    "active:scale-[0.97] motion-reduce:active:scale-100",
+    "transition-[background-color,color,opacity] duration-150 ease-out",
+    "active:opacity-80",
     "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus",
     "disabled:pointer-events-none disabled:opacity-45 aria-disabled:pointer-events-none aria-disabled:opacity-45",
     "[&_svg]:size-[1.15em] [&_svg]:shrink-0",
@@ -28,8 +28,8 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-accent text-accent-ink shadow-sm hover:bg-accent-hover",
-        secondary: "bg-surface-raised text-ink shadow-sm ring-1 ring-border hover:ring-border-strong",
+        primary: "bg-accent text-accent-ink hover:bg-accent-hover",
+        secondary: "bg-surface-raised text-ink ring-1 ring-border hover:ring-border-strong",
         soft: "bg-accent-soft text-accent-soft-ink hover:brightness-[0.97]",
         ghost: "bg-transparent text-ink hover:bg-ink/[0.06]",
         outline: "bg-transparent text-ink ring-1 ring-inset ring-border-strong hover:bg-ink/[0.04]",

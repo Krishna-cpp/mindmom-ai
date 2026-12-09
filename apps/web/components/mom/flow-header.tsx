@@ -9,9 +9,9 @@ import { HelpPill } from "./shell";
 /** Header for full-screen flows (check-in, EPDS): close or back · centre slot · help pill. */
 export function FlowHeader({ onBack, center }: { onBack?: () => void; center?: React.ReactNode }) {
   const t = useTranslations("common.actions");
-  const btn = "grid size-11 place-items-center rounded-pill text-ink transition active:scale-95 hover:bg-ink/5";
+  const btn = "grid size-11 place-items-center rounded-pill text-ink transition-colors duration-150 hover:bg-ink/5";
   return (
-    <div className="sticky top-0 z-30 bg-bg/80 pt-safe backdrop-blur-xl">
+    <div className="sticky top-0 z-30 bg-bg pt-safe">
       <div className="relative flex h-[52px] items-center justify-between px-2">
         {onBack ? (
           <button type="button" onClick={onBack} aria-label={t("back")} className={btn}>

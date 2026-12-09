@@ -1,12 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
-import { ArrowUp, Info } from "lucide-react";
+import { ArrowUp, ChevronLeft, Info } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import * as React from "react";
 import { assessTextSync } from "@/lib/safety";
-import { OrbFallback } from "@/components/orb/orb";
 import { cn } from "@/components/ui/cn";
 import { useMom } from "./mom-context";
 import { HelpPill } from "./shell";
@@ -26,6 +26,7 @@ const SESSION_KEY = "mm_chat_session";
  */
 export function Chat() {
   const t = useTranslations("chat");
+  const ts = useTranslations("mom.shell");
   const locale = useLocale() as "en" | "hi" | "kn";
   const router = useRouter();
   const reduce = useReducedMotion();
@@ -110,11 +111,11 @@ export function Chat() {
   return (
     <div className="flex min-h-dvh flex-col">
       {/* header */}
-      <div className="sticky top-0 z-30 border-b border-border/60 bg-bg/80 pt-safe backdrop-blur-xl">
+      <div className="sticky top-0 z-30 border-b border-border bg-bg pt-safe">
         <div className="flex h-[60px] items-center gap-3 px-3">
-          <div className="size-10 shrink-0">
-            <OrbFallback size={40} mood={typing ? "listening" : "calm"} />
-          </div>
+          <Link href="/mom" aria-label={ts("home")} className="grid size-11 shrink-0 place-items-center rounded-pill text-ink hover:bg-ink/5">
+            <ChevronLeft aria-hidden className="size-6" />
+          </Link>
           <div className="min-w-0 flex-1">
             <p className="text-headline font-semibold leading-tight text-ink">{t("title")}</p>
             <p className="truncate text-caption text-ink-muted">{typing ? t("typing") : t("subtitle")}</p>
@@ -142,7 +143,7 @@ export function Chat() {
             >
               <div
                 className={cn(
-                  "max-w-[82%] whitespace-pre-wrap px-4 py-2.5 text-callout leading-relaxed shadow-sm",
+                  "max-w-[82%] whitespace-pre-wrap px-4 py-2.5 text-callout leading-relaxed",
                   m.role === "user"
                     ? "rounded-[22px] rounded-br-[8px] bg-accent text-accent-ink"
                     : "rounded-[22px] rounded-bl-[8px] bg-surface-raised text-ink ring-1 ring-border/50",
@@ -169,7 +170,7 @@ export function Chat() {
             </motion.div>
           )}
         </AnimatePresence>
-        {note && <p className="mx-auto mt-2 rounded-pill bg-honey-soft px-4 py-2 text-footnote text-honey-ink">{note}</p>}
+        {note && <p className="mx-auto mt-2 text-center text-callout text-ink-muted">{note}</p>}
         <div ref={endRef} />
       </div>
 
@@ -182,7 +183,7 @@ export function Chat() {
                 key={s}
                 type="button"
                 onClick={() => void send(s)}
-                className="h-9 shrink-0 rounded-pill bg-surface-raised px-4 text-footnote font-medium text-ink ring-1 ring-border/70 transition active:scale-95"
+                className="h-9 shrink-0 rounded-pill bg-surface-raised px-4 text-footnote font-medium text-ink ring-1 ring-border transition-opacity duration-150 active:opacity-70"
               >
                 {s}
               </button>
@@ -194,7 +195,7 @@ export function Chat() {
             e.preventDefault();
             void send(draft);
           }}
-          className="flex items-end gap-2 rounded-[26px] bg-surface-raised p-1.5 pl-4 shadow-md ring-1 ring-border/60"
+          className="flex items-end gap-2 rounded-[26px] bg-surface-raised p-1.5 pl-4 ring-1 ring-border"
         >
           <label htmlFor="chat-input" className="sr-only">
             {t("placeholder")}
@@ -220,7 +221,7 @@ export function Chat() {
             type="submit"
             aria-label={t("send")}
             disabled={!draft.trim() || typing}
-            className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition active:scale-90 disabled:opacity-35"
+            className="grid size-10 shrink-0 place-items-center rounded-full bg-accent text-accent-ink transition-opacity duration-150 active:opacity-70 disabled:opacity-35"
           >
             <ArrowUp className="size-5" />
           </button>

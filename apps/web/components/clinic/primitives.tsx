@@ -165,7 +165,7 @@ export const CButton = React.forwardRef<
   );
 });
 
-/** Section panel with a quiet header row. */
+/** Plain section: a quiet title row, then content. No card chrome. */
 export function Panel({
   title,
   eyebrow,
@@ -184,9 +184,9 @@ export function Panel({
   id?: string;
 }) {
   return (
-    <section id={id} className={cn("rounded-[10px] bg-surface ring-1 ring-border", className)}>
+    <section id={id} className={cn("flex min-w-0 flex-col gap-3", className)}>
       {(title || actions) && (
-        <header className="flex min-h-10 items-center gap-3 border-b border-border px-4">
+        <header className="flex min-h-6 items-center gap-3">
           <div className="flex min-w-0 flex-1 items-baseline gap-2">
             {title && <h2 className="truncate text-[13px] font-semibold text-ink">{title}</h2>}
             {eyebrow && <span className="truncate text-[12px] text-ink-subtle">{eyebrow}</span>}
@@ -194,21 +194,21 @@ export function Panel({
           {actions && <div className="flex shrink-0 items-center gap-1.5">{actions}</div>}
         </header>
       )}
-      <div className={cn("p-4", bodyClassName)}>{children}</div>
+      <div className={cn("min-w-0", bodyClassName)}>{children}</div>
     </section>
   );
 }
 
 /** Small uppercase label used in stat blocks. */
 export function Label({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("text-[11px] font-medium uppercase tracking-[0.07em] text-ink-subtle", className)}>{children}</div>;
+  return <div className={cn("text-[12px] text-ink-subtle", className)}>{children}</div>;
 }
 
 /** Calm error block with retry. */
 export function ErrorBlock({ title, detail, onRetry }: { title: string; detail?: string; onRetry?: () => void }) {
   const t = useTranslations("clinic");
   return (
-    <div role="alert" className="flex flex-col items-start gap-2 rounded-[10px] bg-surface p-4 ring-1 ring-border">
+    <div role="alert" className="flex flex-col items-start gap-2 py-2">
       <p className="text-[13px] font-medium text-ink">{title}</p>
       {detail && <p className="font-mono text-[12px] text-ink-subtle">{detail}</p>}
       {onRetry && (

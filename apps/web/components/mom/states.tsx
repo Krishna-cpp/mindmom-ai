@@ -1,7 +1,6 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { OrbFallback } from "@/components/orb/orb";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LoadingAnnouncer, Skeleton, SkeletonCard, SkeletonChart } from "@/components/ui/skeleton";
@@ -12,12 +11,10 @@ export function HomeSkeleton({ label }: { label?: string }) {
       <LoadingAnnouncer label={label} />
       <Skeleton className="mx-1 h-10 w-3/4 rounded-md" />
       <Skeleton className="mx-1 mt-3 h-4 w-1/2 rounded-md" />
-      <Skeleton className="mt-8 h-64 w-full rounded-2xl" />
-      <Skeleton className="mt-4 h-24 w-full rounded-xl" />
-      <div className="mt-4 grid grid-cols-2 gap-3">
-        <Skeleton className="h-36 rounded-xl" />
-        <Skeleton className="h-36 rounded-xl" />
-      </div>
+      <Skeleton className="mx-1 mt-12 h-8 w-4/5 rounded-md" />
+      <Skeleton className="mt-8 h-16 w-full rounded-pill" />
+      <Skeleton className="mt-10 h-[72px] w-full rounded-md" />
+      <Skeleton className="mt-2 h-[72px] w-full rounded-md" />
     </div>
   );
 }
@@ -39,7 +36,6 @@ export function ErrorState({ onRetry }: { onRetry: () => void }) {
   return (
     <div className="grid min-h-dvh place-items-center">
       <EmptyState
-        visual={<OrbFallback size={96} mood="calm" />}
         title={t("error")}
         action={
           <Button variant="secondary" onClick={onRetry}>

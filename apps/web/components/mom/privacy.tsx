@@ -15,7 +15,7 @@ import { Switch } from "@/components/ui/switch";
 import { toast } from "@/components/ui/toaster";
 import { ConsentList, SCOPE_ORDER } from "./consent-list";
 import { useMom } from "./mom-context";
-import { AppMark, HelpPill } from "./shell";
+import { BackHome, HelpPill } from "./shell";
 import { KEYS, read, wipeDevice, type LastUpload } from "./store";
 import { WearableConnect } from "./wearable-connect";
 
@@ -108,20 +108,20 @@ export function Privacy() {
   const fieldLabel = (k: string) => (tf.has(k) ? tf(k) : k);
 
   return (
-    <div className="pb-32">
-      <LargeTitleHeader leading={<AppMark />} trailing={<HelpPill />} title={t("title")} subtitle={t("subtitle")} />
+    <div className="pb-16">
+      <LargeTitleHeader leading={<BackHome />} trailing={<HelpPill compact />} title={t("title")} subtitle={t("subtitle")} />
 
       {/* What left my phone */}
-      <section id="left" aria-labelledby="left-h" className="mx-4 scroll-mt-20 overflow-hidden rounded-2xl bg-surface-raised shadow-md ring-1 ring-border/50" data-testid="left-panel">
-        <div className="bg-[linear-gradient(160deg,var(--mm-sage-soft),transparent_70%)] p-5">
+      <section id="left" aria-labelledby="left-h" className="mx-4 scroll-mt-20 overflow-hidden rounded-xl bg-surface-raised ring-1 ring-border" data-testid="left-panel">
+        <div className="p-5">
           <h2 id="left-h" className="font-display text-title-1 text-ink">
             {t("leftTitle")}
           </h2>
           <p className="mt-1 text-subhead text-ink-muted">{t("leftBody")}</p>
-          <div className="mt-4 flex items-center gap-3 rounded-lg bg-white/70 px-4 py-3 ring-1 ring-sage/30">
-            <MicOff aria-hidden className="size-5 text-sage-ink" />
+          <div className="mt-4 flex items-center gap-3 rounded-lg bg-surface-sunken px-4 py-3">
+            <MicOff aria-hidden className="size-5 text-ink-muted" />
             <span className="flex-1 text-callout font-medium text-ink">{t("rawAudio")}</span>
-            <span className="rounded-pill bg-sage-soft px-2.5 py-1 text-caption font-semibold text-sage-ink">{t("never")}</span>
+            <span className="rounded-pill px-2.5 py-1 text-caption font-medium text-ink ring-1 ring-border-strong">{t("never")}</span>
           </div>
         </div>
 
@@ -207,7 +207,7 @@ export function Privacy() {
                 <li key={h.id} className="rounded-lg bg-surface-raised p-4 ring-1 ring-border/60">
                   <div className="flex items-center justify-between gap-2">
                     <p className="text-subhead font-medium text-ink">{new Date(h.grantedAt).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}</p>
-                    <span className={cn("rounded-pill px-2.5 py-0.5 text-caption font-semibold", h.revokedAt ? "bg-surface-sunken text-ink-muted" : "bg-sage-soft text-sage-ink")}>
+                    <span className={cn("rounded-pill px-2.5 py-0.5 text-caption font-semibold", h.revokedAt ? "bg-surface-sunken text-ink-muted" : "text-ink ring-1 ring-border-strong")}>
                       {h.revokedAt ? t("historyReplaced") : t("historyCurrent")}
                     </span>
                   </div>
@@ -241,7 +241,7 @@ export function Privacy() {
         </div>
         <div className="flex flex-col gap-3 p-4">
           <p className="flex items-center gap-3 text-callout text-ink">
-            <span className="grid size-8 place-items-center rounded-[9px] bg-lilac-soft text-lilac-ink"><Languages className="size-[18px]" /></span>
+            <Languages aria-hidden className="size-5 text-ink-muted" />
             {t("language")}
           </p>
           <LocaleSwitcher variant="full" className="w-full" />

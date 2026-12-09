@@ -1,24 +1,18 @@
 "use client";
 
 import { motion, useReducedMotion } from "@/components/motion/lite";
-import { BookHeart, CloudOff, HeartHandshake, MessageCircleHeart, RefreshCw, Shield, Sun, Waves } from "lucide-react";
+import { BookHeart, ChevronLeft, CloudOff, HeartHandshake, MessageCircleHeart, MoreHorizontal, RefreshCw, Shield } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { TabBar } from "@/components/ios/tab-bar";
 import { cn } from "@/components/ui/cn";
 import { useMom } from "./mom-context";
-
-/** Routes that are full-screen flows (no tab bar). */
-const FLOW = ["/mom/checkin", "/mom/epds", "/mom/goodbye"];
 
 export function MomShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const { status } = useMom();
-  const t = useTranslations("mom.shell");
-  const isFlow = FLOW.some((p) => pathname.startsWith(p));
   const isEntry = pathname === "/mom";
 
   // Any /mom/* sub-route needs a mother; send newcomers to onboarding.
@@ -26,20 +20,75 @@ export function MomShell({ children }: { children: React.ReactNode }) {
     if (status === "none" && !isEntry && !pathname.startsWith("/mom/goodbye")) router.replace("/mom");
   }, [status, isEntry, pathname, router]);
 
-  const showTabs = status === "ready" && !isFlow;
+  return <div className="relative mx-auto min-h-dvh w-full max-w-[560px]">{children}</div>;
+}
 
+/** BackHome: a plain back link to /mom for sub-screens (replaces the old tab bar). */
+export function BackHome({ className }: { className?: string }) {
+  const t = useTranslations("mom.shell");
   return (
-    <div className="relative mx-auto min-h-dvh w-full max-w-[560px]">
-      {children}
-      {showTabs && (
-        <TabBar
-          items={[
-            { href: "/mom", label: t("tabs.today"), icon: <Sun strokeWidth={1.75} /> },
-            { href: "/mom/weeks", label: t("tabs.weeks"), icon: <Waves strokeWidth={1.75} /> },
-            { href: "/mom/chat", label: t("tabs.saathi"), icon: <MessageCircleHeart strokeWidth={1.75} /> },
-            { href: "/mom/privacy", label: t("tabs.you"), icon: <Shield strokeWidth={1.75} /> },
-          ]}
-        />
+    <Link
+      href="/mom"
+      className={cn("-ml-2 inline-flex min-h-11 items-center gap-1 rounded-pill px-2 text-callout text-ink-muted hover:text-ink", className)}
+    >
+      <ChevronLeft aria-hidden className="size-5" />
+      {t("home")}
+    </Link>
+  );
+}
+
+/** MoreMenu: small header menu holding the secondary screens (Saathi, Privacy). */
+export function MoreMenu() {
+  const t = useTranslations("mom.shell");
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    if (!open) return;
+    const close = (e: Event) => {
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [open]);
+  const items = [
+    { href: "/mom/chat", label: t("tabs.saathi"), icon: <MessageCircleHeart aria-hidden className="size-5" /> },
+    { href: "/mom/privacy", label: t("tabs.you"), icon: <Shield aria-hidden className="size-5" /> },
+  ];
+  return (
+    <div ref={ref} className="relative">
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        data-testid="mom-more"
+        onClick={() => setOpen((o) => !o)}
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-pill px-3 text-callout text-ink-muted transition-colors duration-150 hover:text-ink"
+      >
+        {t("more")}
+        <MoreHorizontal aria-hidden className="size-5" />
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="mm-enter absolute right-0 top-full z-50 mt-1 w-56 overflow-hidden rounded-lg bg-surface-raised py-1 shadow-md ring-1 ring-border"
+        >
+          {items.map((i) => (
+            <Link
+              key={i.href}
+              role="menuitem"
+              href={i.href}
+              onClick={() => setOpen(false)}
+              className="flex min-h-12 items-center gap-3 px-4 text-callout text-ink hover:bg-ink/[0.04]"
+            >
+              <span className="text-ink-muted">{i.icon}</span>
+              {i.label}
+            </Link>
+          ))}
+        </div>
       )}
     </div>
   );
@@ -58,13 +107,13 @@ export function HelpPill({ compact, className }: { compact?: boolean; className?
       href={href}
       data-testid="help-pill"
       className={cn(
-        "relative inline-flex h-9 items-center gap-1.5 rounded-pill bg-lilac-soft pl-2.5 pr-3.5 text-footnote font-semibold text-lilac-ink",
-        "ring-1 ring-inset ring-lilac/25 transition-transform duration-200 ease-spring active:scale-[0.96] motion-reduce:active:scale-100",
+        "relative inline-flex h-9 items-center gap-1.5 rounded-pill pl-2.5 pr-3.5 text-footnote font-medium text-ink",
+        "ring-1 ring-inset ring-border-strong transition-opacity duration-150 active:opacity-70",
         "before:absolute before:-inset-y-1.5 before:inset-x-0",
         className,
       )}
     >
-      <HeartHandshake aria-hidden className="size-4" strokeWidth={2} />
+      <HeartHandshake aria-hidden className="size-4 text-accent" strokeWidth={2} />
       <span>{compact ? t("talkShort") : t("talkNow")}</span>
     </a>
   );
@@ -81,7 +130,7 @@ export function SyncIndicator() {
       role="status"
       initial={reduce ? false : { opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-pill bg-honey-soft px-3 text-caption font-medium text-honey-ink"
+      className="inline-flex h-8 items-center gap-1.5 rounded-pill bg-surface-sunken px-3 text-caption font-medium text-ink-muted"
     >
       {online ? <RefreshCw aria-hidden className="size-3.5 motion-safe:animate-spin [animation-duration:2.4s]" /> : <CloudOff aria-hidden className="size-3.5" />}
       <span>{online ? t("syncPending", { count: pending }) : pending ? t("offlinePending", { count: pending }) : t("offline")}</span>
@@ -104,7 +153,7 @@ export function AppMark({ className }: { className?: string }) {
       {discreet ? (
         <BookHeart aria-hidden className="size-[18px] text-accent" />
       ) : (
-        <span aria-hidden className="size-[18px] rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--mm-orb-1),var(--mm-orb-2)_55%,var(--mm-orb-3))]" />
+        <span aria-hidden className="size-[18px] rounded-full bg-accent" />
       )}
       {name}
     </Link>

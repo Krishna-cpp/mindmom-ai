@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { MomProvider } from "@/components/mom/mom-context";
 import { MomShell } from "@/components/mom/shell";
 import { ServiceWorkerRegister } from "@/components/mom/sw-register";
-import { NoiseOverlay } from "@/components/motion/noise-overlay";
 import { ThemeScope } from "@/components/theme";
 
 export const metadata: Metadata = {
@@ -24,7 +23,6 @@ export default function MomLayout({ children }: { children: React.ReactNode }) {
       <MomProvider>
         <MomShell>{children}</MomShell>
       </MomProvider>
-      <NoiseOverlay position="fixed" opacity={0.035} />
       <ServiceWorkerRegister />
     </ThemeScope>
   );

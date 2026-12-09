@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "@/components/motion/lite";
 import * as React from "react";
 
 export interface TrendPoint {
@@ -33,7 +32,7 @@ function smooth(pts: [number, number][]) {
 }
 
 /**
- * TrendChart — a soft single-series area chart of her own 1–5 self-reports.
+ * TrendChart — a plain single-series line chart of her own 1–5 self-reports.
  * Fixed range (1–5), no numbers on axes, no red. Tap/hover shows the day and the word she chose.
  * A visually hidden list carries the same information for screen readers.
  */
@@ -56,8 +55,6 @@ export function TrendChart({
   formatDay: (d: Date) => string;
   emptyDayLabel: string;
 }) {
-  const reduce = useReducedMotion();
-  const id = React.useId().replace(/:/g, "");
   const [hover, setHover] = React.useState<number | null>(null);
   const n = points.length;
   const x = (i: number) => (n <= 1 ? W / 2 : (i / (n - 1)) * W);
@@ -86,43 +83,20 @@ export function TrendChart({
   return (
     <div className="relative">
       <svg viewBox={`0 0 ${W} ${H}`} className="block h-28 w-full overflow-visible" preserveAspectRatio="none" role="img" aria-label={title}>
-        <defs>
-          <linearGradient id={`g-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.38" />
-            <stop offset="100%" stopColor={color} stopOpacity="0" />
-          </linearGradient>
-        </defs>
         {/* one recessive midline ("okay") — no numbers */}
         <line x1="0" x2={W} y1={y(3)} y2={y(3)} stroke="var(--mm-border)" strokeDasharray="2 5" vectorEffect="non-scaling-stroke" />
-        {runs.map((run, ri) => {
-          const line = smooth(run);
-          const area = run.length > 1 ? `${line} L${run.at(-1)![0]},${H} L${run[0]![0]},${H} Z` : "";
-          return (
-            <g key={ri}>
-              {area && (
-                <motion.path
-                  d={area}
-                  fill={`url(#g-${id})`}
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9, delay: 0.2 }}
-                />
-              )}
-              <motion.path
-                d={line}
-                fill="none"
-                stroke={color}
-                strokeWidth={2.25}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              />
-            </g>
-          );
-        })}
+        {runs.map((run, ri) => (
+          <path
+            key={ri}
+            d={smooth(run)}
+            fill="none"
+            stroke={color}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        ))}
         {hp && hp.value != null && (
           <line x1={x(hover!)} x2={x(hover!)} y1={0} y2={H} stroke="var(--mm-ink-subtle)" strokeWidth={1} vectorEffect="non-scaling-stroke" />
         )}
@@ -154,7 +128,7 @@ export function TrendChart({
       })()}
       {hp && (
         <div
-          className="pointer-events-none absolute -top-9 -translate-x-1/2 whitespace-nowrap rounded-pill bg-ink px-3 py-1 text-caption font-medium text-ink-inverse shadow-md"
+          className="pointer-events-none absolute -top-9 -translate-x-1/2 whitespace-nowrap rounded-pill bg-ink px-3 py-1 text-caption font-medium text-ink-inverse"
           style={{ left: `${tipLeft}%` }}
         >
           {formatDay(hp.date)} · {hp.value != null ? words[Math.round(hp.value) - 1] : emptyDayLabel}

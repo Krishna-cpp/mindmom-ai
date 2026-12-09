@@ -219,12 +219,7 @@ export function CheckinFlow() {
   };
 
   return (
-    <div
-      className={cn(
-        "flex min-h-dvh flex-col transition-colors duration-700",
-        fullscreenVoice && "bg-[radial-gradient(120%_80%_at_50%_40%,var(--mm-accent-soft),var(--mm-bg)_70%)]",
-      )}
-    >
+    <div className="flex min-h-dvh flex-col">
       <FlowHeader
         onBack={stage === "rate" ? () => setStage(mode === "voice" && prosody ? "kept" : "capture") : stage === "kept" ? () => setStage("capture") : undefined}
       />
@@ -251,43 +246,31 @@ export function CheckinFlow() {
 
             {mode === "voice" ? (
               <div className="flex flex-1 flex-col items-center text-center">
-                <div className="mt-6 min-h-[6.5rem] px-2">
-                  <AnimatePresence mode="wait">
-                    <motion.h1
-                      key={voice === "processing" ? "proc" : VOICE_PROMPTS[promptIdx]}
-                      initial={{ opacity: 0, y: reduce ? 0 : 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.5 }}
-                      className="font-display text-[2rem] leading-[1.12] text-ink"
-                    >
-                      {voice === "processing" ? t("processing") : t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)}
-                    </motion.h1>
-                  </AnimatePresence>
-                </div>
-
-                <div className={cn("relative my-4 transition-[width,height] duration-700 ease-out", fullscreenVoice ? "size-[min(86vw,360px)]" : "size-[min(70vw,280px)]")}>
-                  <Orb
-                    mood={voice === "recording" ? "listening" : voice === "processing" || voice === "starting" ? "loading" : "calm"}
-                    getAmplitude={() => levelRef.current}
-                    label={voice === "recording" ? t("listening") : undefined}
-                  />
-                </div>
-
-                {voice === "recording" && (
-                  <p className="tabular font-display text-title-1 text-ink" aria-live="off">
-                    {mm}
-                    <span className="text-ink-subtle"> / 1:30</span>
-                  </p>
-                )}
-                <p className="mt-1 min-h-6 text-subhead text-ink-muted" aria-live="polite">
+                <h1 className="mt-10 px-2 font-display text-[2rem] leading-[1.15] text-ink">
+                  {voice === "processing" ? t("processing") : t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)}
+                </h1>
+                <p className="mt-3 min-h-6 text-callout text-ink-muted" aria-live="polite">
                   {voice === "recording" ? t("listening") : voice === "error" ? "" : t("voiceHint")}
                 </p>
 
+                {fullscreenVoice && (
+                  <div className="mm-enter mt-12 flex flex-col items-center gap-6">
+                    <div className="size-[min(52vw,200px)]">
+                      <Orb getAmplitude={() => levelRef.current} label={voice === "recording" ? t("listening") : undefined} />
+                    </div>
+                    {voice === "recording" && (
+                      <p className="tabular text-callout text-ink" aria-live="off">
+                        {mm}
+                        <span className="text-ink-subtle"> / 1:30</span>
+                      </p>
+                    )}
+                  </div>
+                )}
+
                 {voice === "consent" && (
-                  <div className="mt-2 w-full rounded-xl bg-surface-raised p-5 text-left shadow-md ring-1 ring-border/60">
+                  <div className="mt-8 w-full rounded-xl bg-surface-raised p-5 text-left ring-1 ring-border">
                     <p className="flex items-center gap-2 text-headline font-semibold text-ink">
-                      <AudioLines className="size-5 text-accent" /> {t("voiceConsentTitle")}
+                      <AudioLines className="size-5 text-ink-muted" /> {t("voiceConsentTitle")}
                     </p>
                     <p className="mt-2 text-subhead text-ink-muted">{t("voiceConsentBody")}</p>
                     <div className="mt-4 flex flex-col gap-2">
@@ -302,9 +285,9 @@ export function CheckinFlow() {
                 )}
 
                 {voice === "error" && (
-                  <div className="mt-2 w-full rounded-xl bg-honey-soft p-5 text-left text-honey-ink">
+                  <div className="mt-8 w-full rounded-xl p-5 text-left text-ink ring-1 ring-border">
                     <p className="text-headline font-semibold">{t("micErrorTitle")}</p>
-                    <p className="mt-1 text-subhead">{t("micError")}</p>
+                    <p className="mt-1 text-subhead text-ink-muted">{t("micError")}</p>
                     <div className="mt-4 flex gap-2">
                       <Button size="md" variant="inverse" onClick={() => setMode("text")}>
                         {t("typeInstead")}
@@ -341,8 +324,8 @@ export function CheckinFlow() {
               </div>
             ) : (
               <div className="flex flex-1 flex-col">
-                <h1 className="mt-6 font-display text-[2rem] leading-[1.12] text-ink">{t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)}</h1>
-                <p className="mt-2 text-subhead text-ink-muted">{t("journalHint")}</p>
+                <h1 className="mt-10 font-display text-[2rem] leading-[1.15] text-ink">{t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)}</h1>
+                <p className="mt-3 text-callout text-ink-muted">{t("journalHint")}</p>
                 <label htmlFor="journal" className="sr-only">
                   {t("journalLabel")}
                 </label>
@@ -375,12 +358,9 @@ export function CheckinFlow() {
 
         {stage === "kept" && prosody && (
           <motion.main key="kept" {...fade} className="flex flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <div className="mx-auto mt-2 size-36">
-              <Orb mood="calm" />
-            </div>
-            <h1 className="mt-4 text-center font-display text-large-title text-ink">{t("keptTitle")}</h1>
-            <p className="mx-auto mt-2 max-w-sm text-center text-subhead text-ink-muted">{t("keptBody", { count: countNumbers(prosody) })}</p>
-            <ul className="mt-6 flex flex-col divide-y divide-border/70 overflow-hidden rounded-xl bg-surface-raised ring-1 ring-border/60">
+            <h1 className="mt-10 text-center font-display text-[2rem] leading-[1.15] text-ink">{t("keptTitle")}</h1>
+            <p className="mx-auto mt-3 max-w-sm text-center text-callout text-ink-muted">{t("keptBody", { count: countNumbers(prosody) })}</p>
+            <ul className="mt-8 flex flex-col divide-y divide-border border-y border-border">
               <KeptRow icon={<Trash2 />} tone="sage" title={t("keptAudio")} value={t("keptAudioValue")} />
               <KeptRow icon={<ShieldCheck />} tone="sage" title={t("keptWords")} value={t("keptWordsValue")} />
               <KeptRow
@@ -404,9 +384,8 @@ export function CheckinFlow() {
 
         {stage === "rate" && (
           <motion.main key="rate" {...fade} className="flex flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <p className="mt-4 text-footnote font-semibold uppercase tracking-[0.1em] text-accent">{t("rateEyebrow")}</p>
-            <h1 className="mt-1 font-display text-large-title text-ink">{t("rateTitle")}</h1>
-            <div className="mt-6 flex flex-col gap-3">
+            <h1 className="mt-6 font-display text-[2rem] leading-[1.15] text-ink">{t("rateTitle")}</h1>
+            <div className="mt-8 flex flex-col gap-8">
               <RatingScale
                 name="mood"
                 tone="accent"
@@ -432,7 +411,7 @@ export function CheckinFlow() {
                 onChange={(v) => setRatings((r) => ({ ...r, energy: v }))}
               />
             </div>
-            <div className="sticky bottom-0 mt-auto bg-gradient-to-t from-bg via-bg to-bg/0 pb-1 pt-6">
+            <div className="sticky bottom-0 mt-auto bg-bg pb-1 pt-4">
               <Button size="xl" block disabled={!allRated} onClick={() => void submit()} data-testid="checkin-submit">
                 {t("submit")}
               </Button>
@@ -442,16 +421,13 @@ export function CheckinFlow() {
 
         {(stage === "saving" || stage === "done") && (
           <motion.main key="done" {...fade} className="flex flex-1 flex-col items-center px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
-            <div className="mt-6 size-[min(72vw,300px)]">
-              <Orb mood={stage === "saving" ? "loading" : "success"} />
-            </div>
-            <h1 className="mt-4 font-display text-[2.4rem] leading-[1.05] text-ink" data-testid={stage === "done" ? "checkin-done" : undefined}>
+            <h1 className="mt-16 font-display text-[2rem] leading-[1.15] text-ink" data-testid={stage === "done" ? "checkin-done" : undefined}>
               {stage === "saving" ? t("saving") : t("doneTitle")}
             </h1>
             {stage === "done" && (
               <>
-                <p className="mt-3 max-w-xs text-body text-ink-muted">{t(supportiveKey(ratings))}</p>
-                {queued && <p className="mt-4 rounded-pill bg-honey-soft px-4 py-2 text-footnote text-honey-ink">{t("doneQueued")}</p>}
+                <p className="mt-3 max-w-xs text-callout text-ink-muted">{t(supportiveKey(ratings))}</p>
+                {queued && <p className="mt-4 text-callout text-ink-muted">{t("doneQueued")}</p>}
                 <div className="mt-auto flex w-full flex-col gap-2 pt-8">
                   <Button asChild size="xl" block>
                     <Link href="/mom">{t("backHome")}</Link>
@@ -477,13 +453,12 @@ function supportiveKey(r: { mood?: number; sleep?: number; energy?: number }) {
   return "doneBody";
 }
 
-function KeptRow({ icon, tone, title, value }: { icon: React.ReactNode; tone: "sage" | "accent" | "lilac"; title: string; value: string }) {
-  const tones = { sage: "bg-sage-soft text-sage-ink", accent: "bg-accent-soft text-accent-soft-ink", lilac: "bg-lilac-soft text-lilac-ink" };
+function KeptRow({ icon, title, value }: { icon: React.ReactNode; tone?: "sage" | "accent" | "lilac"; title: string; value: string }) {
   return (
-    <li className="flex min-h-14 items-center gap-3 px-4 py-3">
-      <span className={cn("grid size-8 place-items-center rounded-[9px] [&_svg]:size-[18px]", tones[tone])}>{icon}</span>
+    <li className="flex min-h-14 items-center gap-3 py-3">
+      <span className="text-ink-muted [&_svg]:size-5">{icon}</span>
       <span className="flex-1 text-callout text-ink">{title}</span>
-      <span className="text-subhead text-ink-muted">{value}</span>
+      <span className="text-callout text-ink-muted">{value}</span>
     </li>
   );
 }

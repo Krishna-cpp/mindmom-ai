@@ -110,63 +110,6 @@
   --ease-in-out: var(--mm-ease-in-out);
   --ease-spring: var(--mm-ease-spring);
 
-  --animate-breathe: mm-breathe var(--mm-dur-breath) var(--mm-ease-breath) infinite;
-  --animate-shimmer: mm-shimmer 1.8s linear infinite;
-  --animate-blob: mm-blob 14s var(--mm-ease-breath) infinite;
-}
-
-@keyframes mm-breathe {
-  0%, 100% { transform: scale(0.94); }
-  40% { transform: scale(1.02); }
-}
-@keyframes mm-shimmer {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
-}
-@keyframes mm-blob {
-  0%, 100% { border-radius: 47% 53% 52% 48% / 50% 46% 54% 50%; rotate: 0deg; }
-  33% { border-radius: 54% 46% 44% 56% / 46% 55% 45% 54%; }
-  66% { border-radius: 45% 55% 56% 44% / 55% 45% 55% 45%; rotate: 120deg; }
-}
-@keyframes mm-spin { to { rotate: 360deg; } }
-@keyframes mm-rise {
-  from { transform: translateY(108%) rotate(3deg); }
-  to { transform: none; }
-}
-@keyframes mm-fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes mm-orbit { to { transform: rotate(360deg); } }
-@keyframes mm-counter-orbit { to { transform: rotate(-360deg); } }
-@keyframes mm-wave {
-  0%, 100% { transform: scaleY(0.25); }
-  50% { transform: scaleY(1); }
-}
-@keyframes mm-pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--mm-accent) 45%, transparent); }
-  60% { box-shadow: 0 0 0 7px transparent; }
-}
-
-/* Landing word-rise (CSS only — no flash before hydration) */
-.mm-rise-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0 0.06em 0.12em 0;
-  margin: 0 -0.06em -0.12em 0;
-}
-.mm-rise {
-  display: inline-block;
-  animation: mm-rise 1.15s var(--mm-ease-out) both;
-  animation-delay: calc(var(--d, 0s) + var(--i, 0) * 55ms + 120ms);
-}
-.mm-fade-up {
-  animation: mm-fade-up 1s var(--mm-ease-out) both;
-  animation-delay: var(--d, 0s);
-}
-@media (prefers-reduced-motion: reduce) {
-  .mm-rise, .mm-fade-up { animation: none !important; transform: none !important; opacity: 1 !important; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -236,9 +179,7 @@
   }
   .tap { min-height: var(--mm-tap); min-width: var(--mm-tap); }
   .skeleton-shimmer {
-    background: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--mm-ink) 6%, transparent) 50%, transparent 100%) var(--mm-surface-sunken);
-    background-size: 200% 100%;
-    animation: var(--animate-shimmer);
+    background: var(--mm-surface-sunken);
   }
   .italic-display {
     font-family: var(--font-display);
@@ -246,13 +187,6 @@
     font-weight: 400;
   }
 }
-
-/* Lenis (landing only) */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-
 
 /* Sonner theming */
 [data-sonner-toaster] {

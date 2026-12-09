@@ -7,7 +7,7 @@ import { cn } from "../ui/cn";
 import { Skeleton } from "../ui/skeleton";
 import type { AuditEntry, AuditResponse, MotherAlert } from "./api";
 import { fmtDateTime, triggerSummary, type T } from "./format";
-import { KindGlyph, Panel } from "./primitives";
+import { Panel } from "./primitives";
 
 export function IntegrityBadge({ integrity }: { integrity: AuditResponse["integrity"] | undefined }) {
   const tr = useTranslations("clinic.audit");
@@ -16,8 +16,8 @@ export function IntegrityBadge({ integrity }: { integrity: AuditResponse["integr
     <span
       data-testid="integrity"
       className={cn(
-        "inline-flex h-5 items-center gap-1 whitespace-nowrap rounded-[5px] px-1.5 text-[11px] font-medium ring-1 ring-inset",
-        integrity.ok ? "bg-sage-soft text-sage-ink ring-sage/30" : "bg-tier-urgent-soft text-tier-urgent ring-tier-urgent/40",
+        "inline-flex items-center gap-1 whitespace-nowrap text-[12px]",
+        integrity.ok ? "text-ink-muted" : "font-medium text-tier-urgent",
       )}
       title={integrity.ok ? tr("chainOkTitle", { n: integrity.checked }) : tr("chainBrokenTitle", { id: integrity.brokenAt ?? "?" })}
     >
@@ -90,15 +90,15 @@ export function ActivityTimeline({ alerts, audit, loading }: { alerts: MotherAle
           ))}
         </div>
       ) : items.length === 0 ? (
-        <p className="text-[12.5px] text-ink-muted">{tr("activity.none")}</p>
+        <p className="text-[12px] text-ink-muted">{tr("activity.none")}</p>
       ) : (
         <ol className="relative flex flex-col">
           <span aria-hidden className="absolute bottom-2 left-[9px] top-2 w-px bg-border" />
           {items.map((it, i) => (
             <li key={i} className="relative grid grid-cols-[20px_minmax(0,1fr)_auto] items-start gap-x-2.5 py-1.5">
-              <span className="relative z-10 mt-0.5 grid size-[19px] place-items-center rounded-full bg-surface">
+              <span className="relative z-10 mt-0.5 grid size-[19px] place-items-center rounded-full bg-bg">
                 {it.glyph ? (
-                  <KindGlyph kind={it.glyph} size={9} />
+                  <span className={cn("size-2 rounded-full", it.glyph === "hard_crisis" ? "bg-tier-urgent" : "bg-ink-muted")} />
                 ) : it.kind === "action" ? (
                   <span className="size-2 rounded-full bg-accent" />
                 ) : (
@@ -106,14 +106,14 @@ export function ActivityTimeline({ alerts, audit, loading }: { alerts: MotherAle
                 )}
               </span>
               <div className="min-w-0">
-                <p className={cn("text-[12.5px]", it.kind === "audit" ? "text-ink-muted" : "text-ink")}>
+                <p className={cn("text-[13px]", it.kind === "audit" ? "text-ink-muted" : "text-ink")}>
                   {it.title}
-                  {it.count && it.count > 1 ? <span className="ml-1 font-mono text-[11px] text-ink-subtle">×{it.count}</span> : null}
-                  {it.actor && <span className="ml-1.5 text-[11px] text-ink-subtle">{tr("activity.by", { who: it.actor })}</span>}
+                  {it.count && it.count > 1 ? <span className="ml-1 font-mono text-[12px] text-ink-subtle">×{it.count}</span> : null}
+                  {it.actor && <span className="ml-1.5 text-[12px] text-ink-subtle">{tr("activity.by", { who: it.actor })}</span>}
                 </p>
                 {it.detail && <p className="mt-0.5 whitespace-pre-wrap text-[12px] text-ink-muted">{it.detail}</p>}
               </div>
-              <span className="flex items-center gap-2 pt-0.5 font-mono text-[10.5px] text-ink-subtle tabular">
+              <span className="flex items-center gap-2 pt-0.5 font-mono text-[12px] text-ink-subtle tabular">
                 {it.hash && (
                   <span className="hidden items-center gap-0.5 xl:inline-flex" title={it.hash}>
                     <Link2 className="size-2.5" aria-hidden />
