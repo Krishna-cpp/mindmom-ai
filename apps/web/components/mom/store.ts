@@ -4,6 +4,7 @@
  * Every access is wrapped: private mode / blocked storage must never break the app.
  */
 import type { ConsentScopes, ProsodyFeatures, WearableFeatures } from "@mindmom/shared";
+export type { MotherDay, MotherView } from "@/lib/services/mother";
 
 export const KEYS = {
   motherId: "mm_mother_id",
@@ -14,6 +15,7 @@ export const KEYS = {
   literacy: "mm_literacy",
   lastEpds: "mm_last_epds_local",
   lastCheckin: "mm_last_checkin_local",
+  settings: "mm_mother_settings",
 } as const;
 
 export function read<T>(key: string, fallback: T): T {
@@ -52,25 +54,6 @@ export function setMotherId(id: string | null) {
   }
 }
 
-export interface MotherDay {
-  at: string;
-  mood: number | null;
-  sleep: number | null;
-  energy: number | null;
-  mode: string;
-}
-
-export interface MotherView {
-  id: string;
-  pseudoId?: string;
-  name: string | null;
-  locale: "en" | "hi" | "kn";
-  deliveryDate: string;
-  consent: ConsentScopes & { version: string | null };
-  days: MotherDay[];
-  lastEpdsAt: string | null;
-}
-
 /** Exactly what the last check-in sent (or will send, if queued). */
 export interface LastUpload {
   at: string;
@@ -90,9 +73,13 @@ export interface PendingWearable {
 }
 
 /** Wipe everything MindMom keeps on this device (localStorage + the IndexedDB outbox + caches). */
-export async function wipeDevice() {
+export async function wipeDevice(motherId: string) {
   try {
     for (const k of Object.values(KEYS)) window.localStorage.removeItem(k);
+    for (const key of ["journal", "wellness-sessions", "garden-days"]) {
+      window.localStorage.removeItem(`mm:${key}:${motherId}`);
+      window.localStorage.removeItem(`mm:${key}`);
+    }
     window.localStorage.removeItem("mm_help_queue");
     window.sessionStorage.clear();
   } catch {

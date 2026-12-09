@@ -20,6 +20,7 @@ from models.predictor import Predictor
 TODAY = date(2026, 12, 1)
 OUT = PERSONAS_PATH.parent
 N_DEMO = 60
+QUEUE_TARGET = {"low": N_DEMO - 18, "watch": 10, "elevated": 6, "hard_crisis": 2}
 NAMES = {
     "kn": ["Kavya", "Shruthi", "Divya", "Sahana", "Bhavya", "Anitha", "Chaitra", "Pavithra", "Rekha", "Spoorthi",
            "Nayana", "Ramya", "Deepa", "Harini", "Ashwini", "Megha", "Vidya", "Sowmya"],
@@ -52,11 +53,13 @@ def export_cohort(pred: Predictor) -> dict:
     rm = joblib.load(FEATURES_PATH)["rm"]
     test_rows = np.sort(rm.loc[rm["split"] == "test", "row"].unique())
     rng = np.random.default_rng(DATA_SEED + 77)
-    pick = np.sort(rng.choice(test_rows, size=N_DEMO, replace=False))
+    candidates = rng.permutation(test_rows)
     used: dict[str, set] = {}
     mothers = []
     tiers = {"low": 0, "watch": 0, "elevated": 0, "urgent": 0}
-    for j, r in enumerate(pick):
+    queue_counts = dict.fromkeys(QUEUE_TARGET, 0)
+    for r in candidates:
+        j = len(mothers)
         m = meta.iloc[r]
         k = int(rng.integers(14, 85))                     # postpartum day "today"
         delivery = TODAY - timedelta(days=k)
@@ -64,6 +67,15 @@ def export_cohort(pred: Predictor) -> dict:
         raw = cohort_to_raw(cohort, pred.featurizer, np.array([r]))
         raw = {kk: v[:, :k] for kk, v in raw.items()}
         score = pred.score_days(raw, dates, f"c{j+1:03d}")[0]
+        tier = score["tier"]
+        if score["drift"]["drifting"] or tier == "urgent" or np.any(raw["epds"][0, :, 9] > 0):
+            continue
+        # Script two new item-10 submissions after scoring. The saved model
+        # output still describes the preceding history, independent of safety.
+        kind = "hard_crisis" if tier == "low" and queue_counts["hard_crisis"] < QUEUE_TARGET["hard_crisis"] else tier
+        if queue_counts[kind] == QUEUE_TARGET[kind]:
+            continue
+        queue_counts[kind] += 1
         tiers[score["tier"]] += 1
         lang = m["language"]
         pool = [n for n in NAMES[lang] if n not in used.setdefault(lang, set())] or NAMES[lang]
@@ -83,6 +95,9 @@ def export_cohort(pred: Predictor) -> dict:
             it = cohort["epds"][r, d - 1]
             if not np.isnan(it[0]):
                 epds.append({"date": dates[d - 1].isoformat(), "items": [int(x) for x in it], "total": int(it.sum())})
+        if kind == "hard_crisis":
+            items = [0, 1, 1, 1, 0, 1, 1, 0, 1, queue_counts[kind]]
+            epds.append({"date": (TODAY + timedelta(days=1)).isoformat(), "items": items, "total": sum(items)})
         onset = int(m["onset_day"])
         mothers.append({
             "id": f"c{j+1:03d}", "name": name, "ageBand": m["age_band"], "locale": LOCALE[lang],
@@ -93,6 +108,10 @@ def export_cohort(pred: Predictor) -> dict:
             "episodeBy12Weeks": bool(m["label_ep84"]),
             "latentClass": m["cls"],
         })
+        if len(mothers) == N_DEMO:
+            break
+    if queue_counts != QUEUE_TARGET:
+        raise RuntimeError(f"Incomplete demo queue: {queue_counts}")
     out = {"generatedAt": TODAY.isoformat(), "modelVersion": pred.version, "synthetic": True,
            "disclaimer": "Synthetic held-out test-set mothers from the MindMom simulator, scored by a model trained on "
                          "synthetic data. 'label' = latent episode under way or starting within 7 days of today "

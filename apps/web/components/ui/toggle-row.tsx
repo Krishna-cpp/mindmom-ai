@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { ChevronDown, Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
@@ -73,7 +73,7 @@ export function ToggleRow({
     <div className={cn("rounded-lg bg-surface-raised ring-1 ring-border/70 clinic:bg-surface", className)}>
       <div className="flex items-start gap-4 p-4 sm:p-5">
         {icon && (
-          <div className="mt-0.5 grid size-10 shrink-0 place-items-center rounded-md bg-accent-soft text-accent-soft-ink [&_svg]:size-5">
+          <div className="mt-0.5 grid size-6 shrink-0 place-items-center text-ink-muted [&_svg]:size-5">
             {icon}
           </div>
         )}
@@ -97,7 +97,7 @@ export function ToggleRow({
               {expanded ? tc("showLess") : `${t("what")} · ${t("why")} · ${t("who")} · ${t("howLong")}`}
               <ChevronDown
                 aria-hidden
-                className={cn("size-4 transition-transform duration-300 ease-out", expanded && "rotate-180")}
+                className={cn("size-4 transition-transform duration-150 ease-out", expanded && "rotate-180")}
               />
             </button>
           )}

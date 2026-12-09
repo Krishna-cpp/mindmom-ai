@@ -16,6 +16,8 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 TEMPLATE = f"{ROOT}/CODERED'26 PPT Template.pptx"
 OUT = f"{ROOT}/MindMom_CodeRed26_Round1.pptx"
+OWNER_BACKUP = f"{ROOT}/deck/MindMom_CodeRed26_Round1.owner-backup.pptx"
+SCREENSHOTS = f"{ROOT}/deck/screens"
 
 RED = RGBColor(0xED, 0x20, 0x24)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
@@ -25,6 +27,7 @@ PANEL_LINE = RGBColor(0x3A, 0x3A, 0x44)
 
 prs = Presentation(TEMPLATE)
 S = list(prs.slides)
+owner = Presentation(OWNER_BACKUP)
 
 
 def shape(slide, sid):
@@ -105,6 +108,19 @@ def textbox(slide, x, y, w, h, paras, name):
     return tb
 
 
+def screenshot(slide, file, caption, x, y, w):
+    h = w * 900 / 1440
+    picture = slide.shapes.add_picture(f"{SCREENSHOTS}/{file}.png", Inches(x), Inches(y), Inches(w), Inches(h))
+    picture.name = caption
+    textbox(slide, x, y + h + 0.07, w, 0.38, [
+        ([(caption, SMALL, False, MUTED)], {"after": 0}),
+    ], f"{caption} caption")
+
+
+def owner_value(slide_index, shape_id):
+    return shape(owner.slides[slide_index], shape_id).text.partition(":")[2].strip()
+
+
 # Typography (slide is 20" x 11.25": these read like 14–16 pt on a 13.3" slide)
 H, LBL, BODY, SMALL = 32, 18, 21, 15
 head = lambda t: ([(t, H, True, WHITE)], {"after": 10})
@@ -130,11 +146,12 @@ fill(t, [
     ([("Private, multimodal postpartum depression screening that catches decline between visits, and never diagnoses.", 26, False, WHITE)], {"after": 0}),
 ])
 for sid, lab, val, y in [(95, "Track Name & Idea Number: ", "Track 5 – Unisys · PS 10: MindMom AI", 8.13),
-                         (96, "Team Name: ", "[FILL IN]", 8.62),
-                         (97, "Team Leader Name: ", "[FILL IN]", 9.11)]:
+                         (96, "Team Name: ", owner_value(0, 96), 8.62),
+                         (97, "Team Leader Name: ", owner_value(0, 97), 9.11)]:
     sh = shape(s, sid)
     place(sh, 1.54, y, 11.2, 0.5)
-    fill(sh, [([(lab, 24, True, WHITE), (val, 24, False, RED if val == "[FILL IN]" else WHITE)], {"after": 0})])
+    fill(sh, [([(lab, 24, True, WHITE), (val, 24, False, WHITE)], {"after": 0})])
+screenshot(s, "landing", "MindMom landing page", 13.0, 4.2, 6.45)
 
 # ---------------- Slide 2: idea & use cases ----------------
 s = S[1]
@@ -160,9 +177,9 @@ px, py, pw = 12.25, 2.35, 7.35
 img_w = pw - 0.3
 img_h = img_w * 900 / 1440
 panel(s, px, py, pw, img_h + 1.05)
-s.shapes.add_picture(f"{ROOT}/apps/web/e2e/__screens__/demo-meera-d42.png", Inches(px + 0.15), Inches(py + 0.15), Inches(img_w), Inches(img_h)).name = "Demo split screen"
+s.shapes.add_picture(f"{SCREENSHOTS}/meera-day27.png", Inches(px + 0.15), Inches(py + 0.15), Inches(img_w), Inches(img_h)).name = "Meera replay at the early flag"
 textbox(s, px + 0.15, py + img_h + 0.22, img_w, 0.75, [
-    ([("Live demo: ", SMALL, True, WHITE), ("mother's phone (left), care console (right), 8-week time-travel. Synthetic persona.", SMALL, False, MUTED)], {"after": 0}),
+    ([("Meera's early flag. ", SMALL, True, WHITE), ("The demo room replays 8 weeks of a synthetic persona's check-ins.", SMALL, False, MUTED)], {"after": 0}),
 ], "Demo caption")
 
 # ---------------- Slide 3: tech stack & show-stoppers ----------------
@@ -184,6 +201,8 @@ fill(b, [
     bullet(Wb("Hindi / Kannada wording unvalidated"), W(" → validated translations + native-speaker clinician review")),
     bullet(Wb("Not clinically validated"), W(" → prospective pilot against a blinded psychiatric interview")),
 ])
+screenshot(s, "why-flagged", "Clinician view · why Meera was flagged", 13.05, 1.28, 5.65)
+screenshot(s, "companion", "Mother app · Saathi companion", 13.05, 5.31, 5.65)
 
 # ---------------- Slide 4: novelty / market / revenue ----------------
 s = S[3]
@@ -232,9 +251,9 @@ s.shapes.add_picture(f"{ROOT}/deck/flow.png", Inches(0.43), Inches(3.1), Inches(
 s = S[5]
 for sid in (152, 155, 156, 157, 153, 154):
     sh = shape(s, sid)
-    lab = sh.text_frame.text.strip()
+    lab = shape(owner.slides[5], sid).text.partition(":")[0] + ": "
     sh.width = Inches(9.5)
-    fill(sh, [([(lab + " ", 28, True, WHITE), ("[FILL IN]", 28, False, RED)], {"after": 0})])
+    fill(sh, [([(lab, 28, True, WHITE), (owner_value(5, sid), 28, False, WHITE)], {"after": 0})])
 
 prs.save(OUT)
 print("saved", OUT)

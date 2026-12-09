@@ -1,8 +1,6 @@
 "use client";
 
-import { LayoutGroup, motion, useReducedMotion } from "framer-motion";
 import * as React from "react";
-import { spring } from "../motion/tokens";
 import { cn } from "./cn";
 
 export interface SegmentOption<T extends string> {
@@ -14,7 +12,7 @@ export interface SegmentOption<T extends string> {
 }
 
 /**
- * SegmentedControl — iOS-style single choice with a sliding thumb.
+ * SegmentedControl — iOS-style single choice (static thumb, 150ms colour change).
  * Keyboard: arrow keys move selection (radiogroup semantics).
  *
  * <SegmentedControl value={v} onValueChange={setV} options={[{value:"day",label:"Day"},{value:"week",label:"Week"}]} />
@@ -36,8 +34,6 @@ export function SegmentedControl<T extends string>({
   className?: string;
   "aria-label"?: string;
 }) {
-  const id = React.useId();
-  const reduce = useReducedMotion();
   const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
   const onKeyDown = (e: React.KeyboardEvent, i: number) => {
@@ -53,8 +49,7 @@ export function SegmentedControl<T extends string>({
   const text = size === "sm" ? "text-footnote" : size === "lg" ? "text-callout" : "text-subhead";
 
   return (
-    <LayoutGroup id={id}>
-      <div
+    <div
         role="radiogroup"
         aria-label={ariaLabel}
         className={cn(
@@ -80,7 +75,7 @@ export function SegmentedControl<T extends string>({
               onKeyDown={(e) => onKeyDown(e, i)}
               className={cn(
                 "relative z-0 inline-flex flex-1 items-center justify-center gap-1.5 rounded-pill px-4 font-medium",
-                "transition-colors duration-200 active:scale-[0.97] motion-reduce:active:scale-100",
+                "transition-colors duration-150",
                 "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
                 h,
                 text,
@@ -88,9 +83,8 @@ export function SegmentedControl<T extends string>({
               )}
             >
               {selected && (
-                <motion.span
-                  layoutId="thumb"
-                  transition={reduce ? { duration: 0 } : spring.snappy}
+                <span
+                  aria-hidden
                   className="absolute inset-0 -z-10 rounded-pill bg-surface-raised shadow-sm ring-1 ring-border/50 clinic:bg-white/10 clinic:ring-white/5"
                 />
               )}
@@ -99,7 +93,6 @@ export function SegmentedControl<T extends string>({
             </button>
           );
         })}
-      </div>
-    </LayoutGroup>
+    </div>
   );
 }

@@ -10,7 +10,7 @@ import { Dialog } from "../ui/dialog";
 import { toast } from "../ui/toaster";
 import { postAction, type MotherAlert } from "./api";
 import { ago, isActive, triggerSummary, type T } from "./format";
-import { CButton, KindGlyph } from "./primitives";
+import { CButton } from "./primitives";
 
 const KIND_RANK = { hard_crisis: 4, elevated: 3, drift: 2, watch: 1 } as const;
 
@@ -77,7 +77,7 @@ export function ActionBar({
       <div className="flex flex-wrap items-center gap-1.5">
         {active.length > 1 ? (
           <div className="mr-1 flex items-center gap-1" role="radiogroup" aria-label={tr("actionBar.actingOn")}>
-            <span className="mr-0.5 text-[11.5px] text-ink-subtle">{tr("actionBar.actingOn")}</span>
+            <span className="mr-0.5 text-[12px] text-ink-subtle">{tr("actionBar.actingOn")}</span>
             {active.map((a) => (
               <button
                 key={a.id}
@@ -91,18 +91,16 @@ export function ActionBar({
                   a.id === current?.id ? "bg-ink/[0.08] text-ink ring-border-strong/60" : "text-ink-muted ring-border hover:text-ink",
                 )}
               >
-                <KindGlyph kind={a.kind} size={9} />
                 {tr(`kindsShort.${a.kind}`)} · {ago(a.createdAt)}
               </button>
             ))}
           </div>
         ) : current ? (
-          <span className="mr-1 inline-flex items-center gap-1.5 text-[11.5px] text-ink-subtle">
-            <KindGlyph kind={current.kind} size={9} />
+          <span className="mr-1 inline-flex items-center gap-1.5 text-[12px] text-ink-subtle">
             {tr("actionBar.actingOnOne", { what: triggerSummary(current, t) })}
           </span>
         ) : (
-          <span className="mr-1 text-[11.5px] text-ink-subtle">{tr("actionBar.noActive")}</span>
+          <span className="mr-1 text-[12px] text-ink-subtle">{tr("actionBar.noActive")}</span>
         )}
       </div>
       <div className={cn("flex flex-wrap items-center gap-1.5", compact && "gap-1")}>

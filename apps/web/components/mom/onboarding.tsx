@@ -1,7 +1,7 @@
 "use client";
 
 import type { ConsentScopes } from "@mindmom/shared";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { Check, ChevronLeft, Ear, BookOpen, BookOpenText, Sparkles, X as XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
@@ -9,7 +9,6 @@ import * as React from "react";
 import { setLocale } from "@/i18n/actions";
 import { localeLabels, locales, type Locale } from "@/i18n/config";
 import { Sheet } from "@/components/ios/sheet";
-import { Orb } from "@/components/orb/orb";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { Field, Input } from "@/components/ui/input";
@@ -109,7 +108,7 @@ export function Onboarding() {
   return (
     <div className="flex min-h-dvh flex-col">
       {/* top bar */}
-      <div className="sticky top-0 z-30 bg-bg/80 pt-safe backdrop-blur-xl">
+      <div className="sticky top-0 z-30 bg-bg pt-safe">
         <div className="flex h-[52px] items-center justify-between px-2">
           <div className="min-w-11">
             {showChrome && (
@@ -117,7 +116,7 @@ export function Onboarding() {
                 type="button"
                 onClick={back}
                 aria-label={tc("back")}
-                className="grid size-11 place-items-center rounded-pill text-ink transition active:scale-95 hover:bg-ink/5"
+                className="grid size-11 place-items-center rounded-pill text-ink transition-colors duration-150 hover:bg-ink/5"
               >
                 <ChevronLeft className="size-6" />
               </button>
@@ -126,7 +125,7 @@ export function Onboarding() {
           {showChrome && (
             <div className="flex flex-1 justify-center gap-1.5" aria-label={t("step", { n: idx, total: progressSteps })} role="progressbar" aria-valuemin={1} aria-valuemax={progressSteps} aria-valuenow={idx}>
               {Array.from({ length: progressSteps }, (_, i) => (
-                <span key={i} className={cn("h-1 w-7 rounded-pill transition-colors duration-500", i < idx ? "bg-accent" : "bg-ink/10")} />
+                <span key={i} className={cn("h-1 w-7 rounded-pill transition-colors duration-150", i < idx ? "bg-ink" : "bg-ink/10")} />
               ))}
             </div>
           )}
@@ -157,13 +156,10 @@ export function Onboarding() {
                 </Button>
               }
             >
-              <div className="mx-auto mt-2 size-[min(72vw,300px)]">
-                <Orb mood="calm" label={t("orbLabel")} />
-              </div>
-              <h1 className="mt-6 font-display text-[2.6rem] leading-[1.04] tracking-[-0.02em] text-ink">
+              <h1 className="mt-10 font-display text-[2.25rem] leading-[1.12] text-ink">
                 {t.rich("welcomeTitle", { em: (c) => <em className="text-accent">{c}</em> })}
               </h1>
-              <p className="mt-4 text-body text-ink-muted">{t("welcomeBody")}</p>
+              <p className="mt-4 text-callout text-ink-muted">{t("welcomeBody")}</p>
             </StepLayout>
           )}
 
@@ -176,19 +172,19 @@ export function Onboarding() {
               }
             >
               <Eyebrow>{t("aboutEyebrow")}</Eyebrow>
-              <h1 className="font-display text-large-title text-ink">{t("aboutTitle")}</h1>
-              <ul className="mt-6 flex flex-col gap-3">
+              <h1 className="font-display text-[2rem] leading-[1.15] text-ink">{t("aboutTitle")}</h1>
+              <ul className="mt-6 flex flex-col gap-4">
                 {(["is1", "is2", "is3"] as const).map((k) => (
-                  <li key={k} className="flex gap-3 rounded-lg bg-sage-soft/70 p-4 text-sage-ink">
-                    <Check aria-hidden className="mt-0.5 size-5 shrink-0" />
+                  <li key={k} className="flex gap-3 text-ink">
+                    <Check aria-hidden className="mt-0.5 size-5 shrink-0 text-ink-muted" />
                     <span className="text-callout">{t(k)}</span>
                   </li>
                 ))}
               </ul>
-              <h2 className="mt-8 text-footnote font-semibold uppercase tracking-[0.08em] text-ink-muted">{t("notTitle")}</h2>
-              <ul className="mt-3 flex flex-col divide-y divide-border/70 rounded-lg bg-surface-raised ring-1 ring-border/60">
+              <h2 className="mt-10 text-callout font-medium text-ink-muted">{t("notTitle")}</h2>
+              <ul className="mt-3 flex flex-col gap-4">
                 {(["not1", "not2", "not3"] as const).map((k) => (
-                  <li key={k} className="flex gap-3 p-4">
+                  <li key={k} className="flex gap-3">
                     <XIcon aria-hidden className="mt-0.5 size-5 shrink-0 text-ink-subtle" />
                     <span className="text-callout text-ink">{t(k)}</span>
                   </li>
@@ -206,7 +202,7 @@ export function Onboarding() {
               }
             >
               <Eyebrow>{t("profileEyebrow")}</Eyebrow>
-              <h1 className="font-display text-large-title text-ink">{t("nameTitle")}</h1>
+              <h1 className="font-display text-[2rem] leading-[1.15] text-ink">{t("nameTitle")}</h1>
               <div className="mt-6 flex flex-col gap-6">
                 <Field label={t("nameLabel")} htmlFor="ob-name" hint={t("nameHint")}>
                   <Input id="ob-name" autoComplete="given-name" placeholder={t("namePlaceholder")} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} />
@@ -227,7 +223,7 @@ export function Onboarding() {
               }
             >
               <Eyebrow>{t("youEyebrow")}</Eyebrow>
-              <h1 className="font-display text-large-title text-ink">{t("youTitle")}</h1>
+              <h1 className="font-display text-[2rem] leading-[1.15] text-ink">{t("youTitle")}</h1>
               <p className="mt-2 text-subhead text-ink-muted">{t("youBody")}</p>
 
               <Label>{t("ageLabel")}</Label>
@@ -268,8 +264,8 @@ export function Onboarding() {
                     aria-checked={literacy === v}
                     onClick={() => setLiteracy(v)}
                     className={cn(
-                      "flex min-h-16 items-center gap-3 rounded-lg px-4 py-3 text-left ring-1 transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.985]",
-                      literacy === v ? "bg-accent-soft text-accent-soft-ink ring-accent/40" : "bg-surface-raised ring-border/70",
+                      "flex min-h-16 items-center gap-3 rounded-lg px-4 py-3 text-left ring-1 transition-[background-color,box-shadow] duration-150",
+                      literacy === v ? "bg-surface-raised text-ink ring-2 ring-accent" : "bg-surface-raised ring-border",
                     )}
                   >
                     <span className="grid size-10 place-items-center rounded-md bg-white/60 [&_svg]:size-5">{icon}</span>
@@ -290,7 +286,7 @@ export function Onboarding() {
             <StepLayout
               footer={
                 <div className="flex flex-col gap-2">
-                  {err && <p role="alert" className="rounded-md bg-honey-soft px-4 py-3 text-footnote text-honey-ink">{err}</p>}
+                  {err && <p role="alert" className="text-callout text-ink">{err}</p>}
                   <Button size="xl" block loading={busy} onClick={create} data-testid="ob-create">
                     {t("saveChoices")}
                   </Button>
@@ -298,7 +294,7 @@ export function Onboarding() {
               }
             >
               <Eyebrow>{t("consentEyebrow")}</Eyebrow>
-              <h1 className="font-display text-large-title text-ink">{t("consentTitle")}</h1>
+              <h1 className="font-display text-[2rem] leading-[1.15] text-ink">{t("consentTitle")}</h1>
               <p className="mt-2 text-subhead text-ink-muted">{t("consentBody")}</p>
               <div className="mt-6">
                 <ConsentList
@@ -315,7 +311,7 @@ export function Onboarding() {
                   }}
                 />
               </div>
-              <p className="mt-4 flex items-start gap-2 rounded-lg bg-lilac-soft/60 p-4 text-footnote text-lilac-ink">
+              <p className="mt-6 flex items-start gap-2 text-callout text-ink-muted">
                 <Sparkles aria-hidden className="mt-0.5 size-4 shrink-0" />
                 {t("revocable")}
               </p>
@@ -346,11 +342,8 @@ export function Onboarding() {
                 </div>
               }
             >
-              <div className="mx-auto mt-4 size-[min(64vw,260px)]">
-                <Orb mood="success" />
-              </div>
-              <h1 className="mt-6 text-center font-display text-[2.4rem] leading-[1.05] text-ink">{t("readyTitle", { name: name.trim() })}</h1>
-              <p className="mx-auto mt-3 max-w-xs text-center text-body text-ink-muted">{t("readyBody")}</p>
+              <h1 className="mt-16 text-center font-display text-[2rem] leading-[1.15] text-ink">{t("readyTitle", { name: name.trim() })}</h1>
+              <p className="mx-auto mt-3 max-w-xs text-center text-callout text-ink-muted">{t("readyBody")}</p>
             </StepLayout>
           )}
         </motion.main>
@@ -365,13 +358,13 @@ function StepLayout({ children, footer }: { children: React.ReactNode; footer: R
   return (
     <>
       <div className="flex-1 pt-4">{children}</div>
-      <div className="sticky bottom-0 -mx-5 mt-8 bg-gradient-to-t from-bg via-bg/95 to-bg/0 px-5 pb-2 pt-6">{footer}</div>
+      <div className="sticky bottom-0 -mx-5 mt-8 bg-bg px-5 pb-2 pt-4">{footer}</div>
     </>
   );
 }
 
 function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="mb-2 text-footnote font-semibold uppercase tracking-[0.1em] text-accent">{children}</p>;
+  return <p className="mb-2 text-callout text-ink-muted">{children}</p>;
 }
 function Label({ children }: { children: React.ReactNode }) {
   return <p className="mb-3 mt-7 text-subhead font-medium text-ink">{children}</p>;
@@ -385,7 +378,7 @@ function ChoiceChip({ selected, onClick, children }: { selected: boolean; onClic
       aria-checked={selected}
       onClick={onClick}
       className={cn(
-        "h-11 rounded-pill px-4 text-callout font-medium ring-1 ring-inset transition-[background-color,color,transform] duration-200 active:scale-[0.96]",
+        "h-11 rounded-pill px-4 text-callout font-medium ring-1 ring-inset transition-[background-color,color] duration-150",
         selected ? "bg-ink text-ink-inverse ring-ink" : "bg-surface-raised text-ink ring-border",
       )}
     >
@@ -406,11 +399,8 @@ function LanguageStep({ onNext, onDemo }: { onNext: () => void; onDemo: () => vo
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex-1 pt-6">
-        <div className="mx-auto size-40">
-          <Orb mood="calm" forceFallback />
-        </div>
-        <h1 className="mt-8 text-center font-display text-[2.1rem] leading-[1.1] text-ink">{t("languageTitle")}</h1>
-        <p className="mt-2 text-center text-subhead text-ink-muted" lang="hi">
+        <h1 className="mt-10 font-display text-[2rem] leading-[1.15] text-ink">{t("languageTitle")}</h1>
+        <p className="mt-3 text-callout text-ink-muted" lang="hi">
           आपको कौन-सी भाषा अपनी लगती है? · <span lang="kn">ನಿಮಗೆ ಯಾವ ಭಾಷೆ ಆಪ್ತವೆನಿಸುತ್ತದೆ?</span>
         </p>
         <ul className="mt-8 flex flex-col gap-2.5" role="radiogroup" aria-label={t("languageTitle")}>
@@ -431,11 +421,11 @@ function LanguageStep({ onNext, onDemo }: { onNext: () => void; onDemo: () => vo
                     });
                   }}
                   className={cn(
-                    "flex min-h-[68px] w-full items-center gap-4 rounded-lg px-5 text-left ring-1 transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.985]",
-                    sel ? "bg-surface-raised shadow-md ring-accent/50" : "bg-surface ring-border/70",
+                    "flex min-h-[64px] w-full items-center gap-4 rounded-lg px-5 text-left ring-1 transition-[box-shadow] duration-150",
+                    sel ? "bg-surface-raised ring-2 ring-accent" : "bg-surface-raised ring-border",
                   )}
                 >
-                  <span lang={l} className="flex-1 text-title-3 font-medium text-ink">
+                  <span lang={l} className="flex-1 text-headline font-medium text-ink">
                     {localeLabels[l].native}
                   </span>
                   {l !== "en" && <span className="text-footnote text-ink-muted">{localeLabels[l].english}</span>}
@@ -449,7 +439,7 @@ function LanguageStep({ onNext, onDemo }: { onNext: () => void; onDemo: () => vo
         </ul>
         {chosen !== "en" && <p className="mt-4 text-center text-footnote text-ink-muted">{t("translationNote")}</p>}
       </div>
-      <div className="sticky bottom-0 mt-8 flex flex-col gap-1 bg-gradient-to-t from-bg via-bg to-bg/0 pb-2 pt-6">
+      <div className="sticky bottom-0 mt-8 flex flex-col gap-1 bg-bg pb-2 pt-4">
         <Button size="xl" block onClick={onNext} loading={pending} data-testid="lang-continue">
           {t("languageContinue")}
         </Button>
@@ -516,7 +506,7 @@ function DemoSheet({ open, onOpenChange }: { open: boolean; onOpenChange: (v: bo
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange} title={t("demoTitle")} description={t("demoBody")}>
-      {failed && <p className="mb-3 rounded-md bg-honey-soft px-4 py-3 text-footnote text-honey-ink">{t("demoError")}</p>}
+      {failed && <p className="mb-3 text-callout text-ink">{t("demoError")}</p>}
       {!list && !failed && <div className="h-40 animate-pulse rounded-lg bg-surface-sunken" />}
       <ul className="flex flex-col gap-2">
         {list?.map((p) => (

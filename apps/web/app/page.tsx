@@ -1,37 +1,12 @@
-import { ClinicSection } from "@/components/landing/clinic-section";
-import { CtaSection, LandingFooter } from "@/components/landing/cta-footer";
-import { Hero } from "@/components/landing/hero";
-import { LandingMotion } from "@/components/landing/landing-motion";
-import { LandingNav } from "@/components/landing/nav";
-import { AshaSection, BetweenSection, PrivacySection, ProblemSection, SafetySection } from "@/components/landing/sections";
-import { NoiseOverlay } from "@/components/motion/noise-overlay";
-import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { CinematicLanding } from "@/components/landing/cinematic-landing";
 
-export default async function LandingPage() {
-  const t = await getTranslations("common.a11y");
-  return (
-    <SmoothScroll>
-      <a
-        href="#main"
-        className="sr-only z-[300] rounded-pill bg-ink px-5 py-3 text-ink-inverse focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
-      >
-        {t("skip")}
-      </a>
-      <LandingNav />
-      <main id="main" className="overflow-x-clip">
-        <Hero />
-        <ProblemSection />
-        <BetweenSection />
-        <PrivacySection />
-        <SafetySection />
-        <ClinicSection />
-        <AshaSection />
-        <CtaSection />
-      </main>
-      <LandingFooter />
-      <NoiseOverlay />
-      <LandingMotion />
-    </SmoothScroll>
-  );
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("cine.meta");
+  return { title: t("title"), description: t("description") };
+}
+
+export default function LandingPage() {
+  return <CinematicLanding />;
 }

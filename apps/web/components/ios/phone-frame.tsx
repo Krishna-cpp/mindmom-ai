@@ -42,7 +42,7 @@ export function PhoneFrame({
           style={{ transform: `scale(${scale})`, width: 417, height: 876 }}
         >
           {/* outer titanium band */}
-          <div className="absolute inset-0 rounded-[68px] bg-[linear-gradient(145deg,#3a3540,#16141a_40%,#2b2830_70%,#0e0d10)] p-[3px] shadow-[0_50px_100px_-30px_rgba(42,27,46,0.55),0_30px_60px_-30px_rgba(0,0,0,0.5)]">
+          <div className="absolute inset-0 rounded-[68px] bg-[#2b2830] p-[3px] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)]">
             <div className="h-full w-full rounded-[65px] bg-black p-[9px]">
               <ThemeScope
                 theme={theme}
@@ -83,7 +83,6 @@ export function PhoneFrame({
                 <div
                   ref={viewportRef}
                   className="scrollbar-none relative h-full w-full overflow-y-auto overscroll-contain pt-[54px]"
-                  data-lenis-prevent
                 >
                   {children}
                 </div>

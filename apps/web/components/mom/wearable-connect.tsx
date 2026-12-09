@@ -50,7 +50,7 @@ export function WearableConnect({ consented, onEnableConsent }: { consented: boo
   return (
     <section className="mx-4 rounded-xl bg-surface-raised p-5 ring-1 ring-border/60" data-testid="wearable">
       <div className="flex items-start gap-3">
-        <span className="grid size-10 shrink-0 place-items-center rounded-md bg-lilac-soft text-lilac-ink">
+        <span className="grid size-10 shrink-0 place-items-center rounded-md text-ink-muted">
           <Watch className="size-5" />
         </span>
         <div className="flex-1">
@@ -88,7 +88,7 @@ export function WearableConnect({ consented, onEnableConsent }: { consented: boo
           }}
         />
       </div>
-      {err && <p className="mt-3 rounded-md bg-honey-soft px-3 py-2 text-footnote text-honey-ink">{err}</p>}
+      {err && <p className="mt-3 text-callout text-ink">{err}</p>}
 
       {pending && (
         <div className="mt-5">

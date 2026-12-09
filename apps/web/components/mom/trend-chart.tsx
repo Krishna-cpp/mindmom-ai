@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
 import * as React from "react";
 
 export interface TrendPoint {
@@ -33,7 +32,7 @@ function smooth(pts: [number, number][]) {
 }
 
 /**
- * TrendChart — a soft single-series area chart of her own 1–5 self-reports.
+ * TrendChart — a plain single-series line chart of her own 1–5 self-reports.
  * Fixed range (1–5), no numbers on axes, no red. Tap/hover shows the day and the word she chose.
  * A visually hidden list carries the same information for screen readers.
  */
@@ -46,6 +45,8 @@ export function TrendChart({
   endLabel,
   formatDay,
   emptyDayLabel,
+  keyboardHint,
+  area = false,
 }: {
   points: TrendPoint[];
   color: string;
@@ -55,10 +56,11 @@ export function TrendChart({
   endLabel: string;
   formatDay: (d: Date) => string;
   emptyDayLabel: string;
+  keyboardHint: string;
+  area?: boolean;
 }) {
-  const reduce = useReducedMotion();
-  const id = React.useId().replace(/:/g, "");
   const [hover, setHover] = React.useState<number | null>(null);
+  const hintId = React.useId();
   const n = points.length;
   const x = (i: number) => (n <= 1 ? W / 2 : (i / (n - 1)) * W);
   const y = (v: number) => PAD_T + (1 - (v - 1) / 4) * (H - PAD_T - PAD_B);
@@ -81,46 +83,43 @@ export function TrendChart({
   };
 
   const hp = hover != null ? points[hover] : null;
-  const tipLeft = hover != null ? Math.min(78, Math.max(22, (x(hover) / W) * 100)) : 0;
+  const lastPoint = points.findLastIndex((p) => p.value != null);
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${W} ${H}`} className="block h-28 w-full overflow-visible" preserveAspectRatio="none" role="img" aria-label={title}>
-        <defs>
-          <linearGradient id={`g-${id}`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={color} stopOpacity="0.38" />
-            <stop offset="100%" stopColor={color} stopOpacity="0" />
-          </linearGradient>
-        </defs>
+      <span id={hintId} className="sr-only">{keyboardHint}</span>
+      <svg
+        viewBox={`0 0 ${W} ${H}`}
+        className="block h-28 w-full overflow-visible rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+        preserveAspectRatio="none"
+        role="img"
+        aria-label={title}
+        aria-describedby={hintId}
+        tabIndex={0}
+        onFocus={() => setHover(lastPoint >= 0 ? lastPoint : 0)}
+        onBlur={() => setHover(null)}
+        onKeyDown={(event) => {
+          const delta = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+          if (!delta) return;
+          event.preventDefault();
+          setHover((index) => Math.max(0, Math.min(n - 1, (index ?? 0) + delta)));
+        }}
+      >
         {/* one recessive midline ("okay") — no numbers */}
         <line x1="0" x2={W} y1={y(3)} y2={y(3)} stroke="var(--mm-border)" strokeDasharray="2 5" vectorEffect="non-scaling-stroke" />
         {runs.map((run, ri) => {
+          const first = run[0]!;
+          const last = run.at(-1)!;
           const line = smooth(run);
-          const area = run.length > 1 ? `${line} L${run.at(-1)![0]},${H} L${run[0]![0]},${H} Z` : "";
           return (
-            <g key={ri}>
-              {area && (
-                <motion.path
-                  d={area}
-                  fill={`url(#g-${id})`}
-                  initial={reduce ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.9, delay: 0.2 }}
-                />
+            <React.Fragment key={ri}>
+              {area && run.length > 1 && <path d={`${line} L${last[0]},${H} H${first[0]} Z`} fill={color} opacity={0.16} />}
+              {run.length === 1 ? (
+                <circle cx={first[0]} cy={first[1]} r={3} fill={color} />
+              ) : (
+                <path d={line} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
               )}
-              <motion.path
-                d={line}
-                fill="none"
-                stroke={color}
-                strokeWidth={2.25}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                vectorEffect="non-scaling-stroke"
-                initial={reduce ? false : { pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-              />
-            </g>
+            </React.Fragment>
           );
         })}
         {hp && hp.value != null && (
@@ -135,14 +134,13 @@ export function TrendChart({
           className="touch-pan-y"
           onPointerMove={onMove}
           onPointerDown={onMove}
-          onPointerLeave={() => setHover(null)}
+          onPointerLeave={(event) => { if (event.pointerType === "mouse") setHover(null); }}
         />
       </svg>
       {/* end dot rendered in HTML so it stays round under preserveAspectRatio=none */}
       {(() => {
-        const lastIdx = [...points].map((p, i) => (p.value != null ? i : -1)).filter((i) => i >= 0).at(-1);
-        const show = hover != null ? (hp?.value != null ? hover : undefined) : lastIdx;
-        if (show == null) return null;
+        const show = hover != null ? (hp?.value != null ? hover : -1) : lastPoint;
+        if (show < 0) return null;
         const p = points[show]!;
         return (
           <span
@@ -152,18 +150,13 @@ export function TrendChart({
           />
         );
       })()}
-      {hp && (
-        <div
-          className="pointer-events-none absolute -top-9 -translate-x-1/2 whitespace-nowrap rounded-pill bg-ink px-3 py-1 text-caption font-medium text-ink-inverse shadow-md"
-          style={{ left: `${tipLeft}%` }}
-        >
-          {formatDay(hp.date)} · {hp.value != null ? words[Math.round(hp.value) - 1] : emptyDayLabel}
-        </div>
-      )}
       <div className="mt-2 flex justify-between text-caption text-ink-muted" aria-hidden>
         <span>{startLabel}</span>
         <span>{endLabel}</span>
       </div>
+      <p role="status" className="mt-2 min-h-5 text-center text-caption font-medium text-ink">
+        {hp && <>{formatDay(hp.date)} · {hp.value != null ? words[Math.round(hp.value) - 1] : emptyDayLabel}</>}
+      </p>
       <ul className="sr-only">
         {points.map((p, i) => (
           <li key={i}>

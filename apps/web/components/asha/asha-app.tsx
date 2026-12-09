@@ -1,4 +1,5 @@
 "use client";
+import { AshaTasks } from "./tasks";
 
 import { BatteryFull, BatteryLow, BatteryMedium, ChevronLeft, ClipboardList, CloudOff, Delete, HeartHandshake, Lock, Moon, Phone, Plus, RefreshCw, Siren, Smile, Volume2, Wifi } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -93,8 +94,8 @@ export function AshaApp() {
   }, [online, pending, screen.k, loadMothers]);
 
   const header = (
-    <div className="sticky top-0 z-20 flex items-center justify-between gap-2 bg-bg/90 px-4 pb-2 pt-[max(12px,env(safe-area-inset-top))] backdrop-blur">
-      <span className={cn("flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-footnote font-semibold", online ? "bg-sage-soft text-sage-ink" : "bg-honey-soft text-honey-ink")} data-testid="asha-online">
+    <div className="sticky top-0 z-20 flex items-center justify-between gap-2 bg-bg px-4 pb-2 pt-[max(12px,env(safe-area-inset-top))]">
+      <span className={cn("flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-footnote font-semibold", online ? "text-ink-muted ring-1 ring-border" : "bg-honey-soft text-honey-ink")} data-testid="asha-online">
         {online ? <Wifi className="size-4" /> : <CloudOff className="size-4" />}
         {online ? t("status.online") : t("status.offline")}
       </span>
@@ -125,6 +126,7 @@ export function AshaApp() {
             onEnrol={() => setScreen({ k: "enrol" })}
           />
         )}
+        {screen.k === "home" && <AshaTasks online={online} />}
         {screen.k === "enrol" && <Enrol online={online} onBack={() => setScreen({ k: "home" })} onDone={async () => (await loadMothers(), setScreen({ k: "home" }))} />}
         {screen.k === "pin" && <PinUnlock m={screen.m} online={online} onBack={() => setScreen({ k: "home" })} onOk={() => setScreen({ k: "mother", m: screen.m })} />}
         {screen.k === "mother" && <MotherHome m={screen.m} go={setScreen} />}
@@ -189,7 +191,7 @@ function Home({ mothers, fromCache, locale, onOpen, onEnrol }: { mothers: AshaMo
       {fromCache && <p className="mb-2 text-footnote text-ink-muted">{t("cached")}</p>}
       <div className="mt-4 grid grid-cols-2 gap-3">
         {mothers.map((m) => (
-          <button key={m.id} type="button" onClick={() => onOpen(m)} data-testid="asha-mother" className="flex flex-col items-center gap-2 rounded-xl bg-surface p-4 text-center shadow-sm ring-1 ring-border transition-transform active:scale-[0.97]">
+          <button key={m.id} type="button" onClick={() => onOpen(m)} data-testid="asha-mother" className="flex flex-col items-center gap-2 rounded-xl bg-surface-raised p-4 text-center ring-1 ring-border transition-opacity duration-150 active:opacity-70">
             <span className={cn("grid size-20 place-items-center rounded-full font-display text-[40px]", toneFor(m.id))}>{m.name.slice(0, 1).toUpperCase()}</span>
             <span className="text-title-3 font-semibold text-ink">{m.name}</span>
             <span className="text-footnote text-ink-muted">{t("weeks", { n: m.weeksPostpartum })}</span>
@@ -268,7 +270,7 @@ function Enrol({ online, onBack, onDone }: { online: boolean; onBack: () => void
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2">
                 {[true, false].map((v) => (
-                  <button key={String(v)} type="button" aria-pressed={consent[s] === v} onClick={() => setConsent((c) => ({ ...c, [s]: v }))} className={cn("h-14 rounded-lg text-headline font-semibold ring-1", consent[s] === v ? (v ? "bg-sage text-white ring-sage" : "bg-ink text-ink-inverse ring-ink") : "bg-surface-raised text-ink ring-border")}>
+                  <button key={String(v)} type="button" aria-pressed={consent[s] === v} onClick={() => setConsent((c) => ({ ...c, [s]: v }))} className={cn("h-14 rounded-lg text-headline font-semibold ring-1", consent[s] === v ? "bg-ink text-ink-inverse ring-ink" : "bg-surface-raised text-ink ring-border")}>
                     {v ? tCommon("actions.yes") : tCommon("actions.no")}
                   </button>
                 ))}
@@ -377,7 +379,7 @@ function PinPad({ value, onChange, onComplete }: { value: string; onChange: (v: 
               data-testid={`pin-${d}`}
               aria-label={d === "del" ? t("delete") : d}
               onClick={() => (d === "del" ? onChange(value.slice(0, -1)) : press(d))}
-              className="grid h-20 place-items-center rounded-full bg-surface-raised font-display text-[38px] text-ink shadow-sm ring-1 ring-border active:scale-95"
+              className="grid h-20 place-items-center rounded-full bg-surface-raised font-display text-[38px] text-ink ring-1 ring-border transition-opacity duration-150 active:opacity-70"
             >
               {d === "del" ? <Delete className="size-7" /> : d}
             </button>
@@ -432,13 +434,13 @@ function MotherHome({ m, go }: { m: AshaMother; go: (s: Screen) => void }) {
       <div className="mt-2 flex items-center gap-4">
         <span className={cn("grid size-16 place-items-center rounded-full font-display text-[32px]", toneFor(m.id))}>{m.name.slice(0, 1)}</span>
         <div>
-          <p className="text-footnote font-semibold uppercase tracking-[0.08em] text-ink-muted">{t("today")}</p>
+          <p className="text-callout text-ink-muted">{t("today")}</p>
           <h2 className="font-display text-[36px] leading-tight text-ink">{m.name}</h2>
         </div>
       </div>
       <div className="mt-6 grid gap-3">
-        <BigTile icon={<Smile />} title={t("checkin")} desc={t("checkinDesc")} onClick={() => go({ k: "checkin", m })} tone="bg-accent-soft text-accent-soft-ink" testId="asha-start-checkin" />
-        <BigTile icon={<ClipboardList />} title={t("epds")} desc={t("epdsDesc")} onClick={() => go({ k: "epds", m })} tone="bg-lilac-soft text-lilac-ink" />
+        <BigTile icon={<Smile />} title={t("checkin")} desc={t("checkinDesc")} onClick={() => go({ k: "checkin", m })} tone="bg-accent text-accent-ink" testId="asha-start-checkin" />
+        <BigTile icon={<ClipboardList />} title={t("epds")} desc={t("epdsDesc")} onClick={() => go({ k: "epds", m })} tone="bg-surface-raised text-ink ring-1 ring-border" />
         <BigTile icon={<HeartHandshake />} title={t("urgent")} desc={t("urgentDesc")} onClick={() => go({ k: "help", m, state: "confirm" })} tone="bg-accent text-accent-ink" testId="asha-urgent" />
       </div>
       <Button variant="outline" size="lg" block className="mt-6" leadingIcon={<Lock />} onClick={() => go({ k: "home" })}>
@@ -450,8 +452,8 @@ function MotherHome({ m, go }: { m: AshaMother; go: (s: Screen) => void }) {
 
 function BigTile({ icon, title, desc, onClick, tone, testId }: { icon: React.ReactNode; title: string; desc: string; onClick: () => void; tone: string; testId?: string }) {
   return (
-    <button type="button" onClick={onClick} data-testid={testId} className={cn("flex items-center gap-4 rounded-xl p-5 text-left shadow-sm active:scale-[0.98]", tone)}>
-      <span className="grid size-16 shrink-0 place-items-center rounded-full bg-white/40 [&_svg]:size-8">{icon}</span>
+    <button type="button" onClick={onClick} data-testid={testId} className={cn("flex min-h-24 items-center gap-4 rounded-xl p-5 text-left transition-opacity duration-150 active:opacity-80", tone)}>
+      <span className="grid size-12 shrink-0 place-items-center [&_svg]:size-8">{icon}</span>
       <span>
         <span className="block text-title-3 font-semibold">{title}</span>
         <span className="block text-subhead opacity-85">{desc}</span>
@@ -543,7 +545,7 @@ function Epds({ m, go }: { m: AshaMother; go: (s: Screen) => void }) {
   return (
     <div>
       <Back onClick={() => (i ? setI(i - 1) : go({ k: "mother", m }))} label={t("back")} />
-      <p className="text-footnote font-semibold uppercase tracking-[0.08em] text-ink-muted">{t("of", { n: i + 1, total: form.items.length })}</p>
+      <p className="text-callout text-ink-muted">{t("of", { n: i + 1, total: form.items.length })}</p>
       {!form.validated && <p className="mt-1 text-caption text-honey-ink">{t("unvalidated")}</p>}
       <div className="mt-3 flex gap-2" role="group" aria-label="Question language">
         {([["en", "English"], ["hi", "हिन्दी"], ["kn", "ಕನ್ನಡ"]] as const).map(([k, label]) => (
@@ -590,7 +592,7 @@ function CrisisGuide({ m, queued, onBack }: { m: AshaMother; queued: boolean; on
       <h2 className="font-display text-[44px] leading-tight text-ink">{t("title")}</h2>
       <p className="mt-2 text-body text-ink-muted">{t("body")}</p>
       <CallLinks h={h} />
-      <p className="mt-4 rounded-lg bg-lilac-soft p-4 text-subhead text-lilac-ink">{queued ? t("careTeamQueued") : t("careTeam")}</p>
+      <p className="mt-4 text-callout text-ink">{queued ? t("careTeamQueued") : t("careTeam")}</p>
       <Button variant="outline" size="lg" block className="mt-4" onClick={onBack}>
         {t("back")} · {m.name}
       </Button>
@@ -602,7 +604,7 @@ function CallLinks({ h }: { h: ReturnType<typeof useHelplines> }) {
   const t = useTranslations("asha.crisis");
   return (
     <div className="mt-5 grid gap-3 text-left">
-      <a href={`tel:${h.tele.tel}`} className="flex items-center gap-4 rounded-xl bg-accent p-5 text-accent-ink shadow-md">
+      <a href={`tel:${h.tele.tel}`} className="flex items-center gap-4 rounded-xl bg-accent p-5 text-accent-ink">
         <Phone className="size-8 shrink-0" />
         <span className="text-title-3 font-semibold">{t("call", { n: h.tele.display })}</span>
       </a>
@@ -668,8 +670,7 @@ function Back({ onClick, label }: { onClick: () => void; label?: string }) {
 function Centered({ title, body, children, testId }: { title: string; body: string; children: React.ReactNode; testId?: string }) {
   return (
     <div className="pt-16 text-center" data-testid={testId}>
-      <div className="mx-auto mb-6 size-28 rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--mm-orb-1),var(--mm-orb-2)_60%,var(--mm-orb-3))] opacity-90" />
-      <h2 className="font-display text-[44px] text-ink">{title}</h2>
+      <h2 className="font-display text-[2.25rem] leading-[1.15] text-ink">{title}</h2>
       <p className="mx-auto mt-2 max-w-[320px] text-body text-ink-muted">{body}</p>
       <div className="mt-8">{children}</div>
     </div>

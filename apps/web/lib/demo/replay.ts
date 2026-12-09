@@ -154,10 +154,15 @@ function epdsItems(e: PersonaDay["epds"]): number[] | null {
   return Array.isArray(e) ? e : e.items;
 }
 
-/** Remove all demo data (personas + cohort) — real enrolled mothers are untouched. */
+/**
+ * Demo reset: erase EVERY mother (personas, cohort, test leftovers and anything enrolled by hand during a demo),
+ * cascading to all child rows, so the clinician queue shows only the freshly seeded cohort + personas.
+ * This deployment holds synthetic data only (docs/PRIVACY_ETHICS.md); the audit log keeps a tombstone.
+ */
 export async function resetDemo() {
-  const res = await prisma.mother.deleteMany({ where: { persona: { not: null } } });
-  await audit({ actorId: "demo", role: "system", action: "demo.reset", entity: "Mother", entityId: "*", meta: { removed: res.count } });
+  const personas = await prisma.mother.count({ where: { persona: { not: null } } });
+  const res = await prisma.mother.deleteMany({});
+  await audit({ actorId: "demo", role: "system", action: "demo.reset", entity: "Mother", entityId: "*", meta: { removed: res.count, nonDemo: res.count - personas } });
   return res.count;
 }
 

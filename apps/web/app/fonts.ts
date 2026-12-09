@@ -1,43 +1,54 @@
-import { Geist_Mono, Instrument_Serif, Inter_Tight, Noto_Sans_Devanagari, Noto_Sans_Kannada } from "next/font/google";
+import localFont from "next/font/local";
 
-/** Display serif — headlines, large numbers, the "voice" of MindMom. */
-export const fontSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
+// Google Fonts WOFF2 subsets are checked in with their SIL Open Font Licenses.
+// A production build can bundle these faces without fetching fonts from the network.
+
+/** Display: tall, condensed editorial serif (caps statements) + true italic for the one emotional word. */
+export const fontSerif = localFont({
+  src: [
+    { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
+  ],
   variable: "--font-serif",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
 /** UI sans — everything else. */
-export const fontUi = Inter_Tight({
-  subsets: ["latin", "latin-ext"],
+export const fontUi = localFont({
+  src: "./fonts/inter.woff2",
+  weight: "100 900",
   variable: "--font-ui",
   display: "swap",
 });
 
-/** Indic fallbacks (per-glyph fallback after Inter Tight in the font stack). */
-export const fontDeva = Noto_Sans_Devanagari({
-  subsets: ["devanagari"],
-  weight: ["400", "500", "600"],
+/** Indic fallbacks (per-glyph fallback after Inter in the font stack). */
+export const fontDeva = localFont({
+  src: "./fonts/noto-sans-devanagari.woff2",
+  weight: "400 600",
   variable: "--font-deva",
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
 });
 
-export const fontKnda = Noto_Sans_Kannada({
-  subsets: ["kannada"],
-  weight: ["400", "500", "600"],
+export const fontKnda = localFont({
+  src: "./fonts/noto-sans-kannada.woff2",
+  weight: "400 600",
   variable: "--font-knda",
   display: "swap",
   preload: false,
+  adjustFontFallback: false,
 });
 
-/** Mono — clinic data, Kbd, IDs. */
-export const fontCode = Geist_Mono({
-  subsets: ["latin"],
+/** Mono: small uppercase labels and metadata (not preloaded). */
+export const fontCode = localFont({
+  src: "./fonts/geist-mono.woff2",
+  weight: "400 500",
   variable: "--font-code",
   display: "swap",
+  preload: false,
+  adjustFontFallback: false,
 });
 
 export const fontVariables = [fontSerif, fontUi, fontDeva, fontKnda, fontCode].map((f) => f.variable).join(" ");

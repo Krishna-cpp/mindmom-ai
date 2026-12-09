@@ -7,7 +7,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { prisma } from "../db";
-import { loadPersonas, replayTo, resetDemo } from "./replay";
+import { loadPersonas, replayTo, resetDemo, seedCohort } from "./replay";
 
 let dbUp = false;
 beforeAll(async () => {
@@ -20,9 +20,15 @@ beforeAll(async () => {
   if (dbUp) await resetDemo();
 }, 60_000);
 afterAll(async () => {
-  if (dbUp) await resetDemo();
+  // Leave the database as the demo expects it (same as scripts/seed-if-empty.ts): running the unit tests against the
+  // dev database used to wipe the personas, which then made /clinic/m/<Meera> 404 and /mom fall back to onboarding.
+  if (dbUp) {
+    await resetDemo();
+    await seedCohort();
+    for (const p of loadPersonas()) await replayTo(p.id, 1);
+  }
   await prisma.$disconnect();
-});
+}, 120_000);
 
 const personas = loadPersonas();
 const summary = (id: string) => personas.find((p) => p.id === id)?.summary as { firstElevatedDay?: number; firstEpdsAtOrAbove13Day?: number; crisisDay?: number } | undefined;

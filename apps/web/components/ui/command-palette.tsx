@@ -2,7 +2,7 @@
 
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { Command } from "cmdk";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
 import { CornerDownLeft, Search } from "lucide-react";
 import * as React from "react";
 import { PortalTheme } from "../theme";
@@ -81,7 +81,7 @@ export function CommandPalette({
                       />
                       <Kbd>Esc</Kbd>
                     </div>
-                    <Command.List className="max-h-[min(60vh,420px)] overflow-y-auto overscroll-contain p-2" data-lenis-prevent>
+                    <Command.List className="max-h-[min(60vh,420px)] overflow-y-auto overscroll-contain p-2">
                       <Command.Empty className="px-3 py-10 text-center text-subhead text-ink-muted">
                         {emptyText}
                       </Command.Empty>

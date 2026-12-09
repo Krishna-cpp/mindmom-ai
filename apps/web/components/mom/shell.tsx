@@ -1,47 +1,63 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
-import { BookHeart, CloudOff, HeartHandshake, MessageCircleHeart, RefreshCw, Shield, Sun, Waves } from "lucide-react";
+import { motion, useReducedMotion } from "@/components/motion/lite";
+import { ChevronLeft, CloudOff, HeartHandshake, RefreshCw } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { TabBar } from "@/components/ios/tab-bar";
 import { cn } from "@/components/ui/cn";
+import { Dock } from "@/components/cinematic/dock";
+import { SkyBackdrop } from "@/components/cinematic/backdrops";
 import { useMom } from "./mom-context";
-
-/** Routes that are full-screen flows (no tab bar). */
-const FLOW = ["/mom/checkin", "/mom/epds", "/mom/goodbye"];
+import { applyAccessibility, readSettings } from "./settings-store";
 
 export function MomShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const { status } = useMom();
-  const t = useTranslations("mom.shell");
-  const isFlow = FLOW.some((p) => pathname.startsWith(p));
+  const { status, motherId } = useMom();
   const isEntry = pathname === "/mom";
+
+  React.useEffect(() => {
+    applyAccessibility(readSettings());
+    return () => applyAccessibility({ largerText: false, reduceMotion: false });
+  }, []);
+
+  // Motion system on (globals.css "Motion system"), unless the OS asks for reduced motion. Gated per container via
+  // data-mm-motion, so staff surfaces never animate even after client navigation.
+  React.useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("mm-motion");
+  }, []);
 
   // Any /mom/* sub-route needs a mother; send newcomers to onboarding.
   React.useEffect(() => {
     if (status === "none" && !isEntry && !pathname.startsWith("/mom/goodbye")) router.replace("/mom");
   }, [status, isEntry, pathname, router]);
 
-  const showTabs = status === "ready" && !isFlow;
-
+  // Home and the companion get a real desktop layout; the focused flows (check-in, EPDS, …) stay a readable column.
+  const wide = pathname === "/mom" || pathname.startsWith("/mom/companion");
   return (
-    <div className="relative mx-auto min-h-dvh w-full max-w-[560px]">
-      {children}
-      {showTabs && (
-        <TabBar
-          items={[
-            { href: "/mom", label: t("tabs.today"), icon: <Sun strokeWidth={1.75} /> },
-            { href: "/mom/weeks", label: t("tabs.weeks"), icon: <Waves strokeWidth={1.75} /> },
-            { href: "/mom/chat", label: t("tabs.saathi"), icon: <MessageCircleHeart strokeWidth={1.75} /> },
-            { href: "/mom/privacy", label: t("tabs.you"), icon: <Shield strokeWidth={1.75} /> },
-          ]}
-        />
-      )}
-    </div>
+    <>
+      <SkyBackdrop />
+      <div data-mm-motion className={cn("relative mx-auto min-h-dvh w-full", wide ? "max-w-[1240px]" : "max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
+        {children}
+      </div>
+      {status === "ready" && <Dock role="mother" motherId={motherId} />}
+    </>
+  );
+}
+
+/** BackHome: a plain back link to /mom for sub-screens (replaces the old tab bar). */
+export function BackHome({ className }: { className?: string }) {
+  const t = useTranslations("mom.shell");
+  return (
+    <Link
+      href="/mom"
+      className={cn("-ml-2 inline-flex min-h-11 items-center gap-1 rounded-pill px-2 text-callout text-ink-muted hover:text-ink", className)}
+    >
+      <ChevronLeft aria-hidden className="size-5" />
+      {t("home")}
+    </Link>
   );
 }
 
@@ -58,13 +74,13 @@ export function HelpPill({ compact, className }: { compact?: boolean; className?
       href={href}
       data-testid="help-pill"
       className={cn(
-        "relative inline-flex h-9 items-center gap-1.5 rounded-pill bg-lilac-soft pl-2.5 pr-3.5 text-footnote font-semibold text-lilac-ink",
-        "ring-1 ring-inset ring-lilac/25 transition-transform duration-200 ease-spring active:scale-[0.96] motion-reduce:active:scale-100",
+        "relative inline-flex h-9 items-center gap-1.5 rounded-pill pl-2.5 pr-3.5 text-footnote font-medium text-ink",
+        "ring-1 ring-inset ring-border-strong transition-opacity duration-150 active:opacity-70",
         "before:absolute before:-inset-y-1.5 before:inset-x-0",
         className,
       )}
     >
-      <HeartHandshake aria-hidden className="size-4" strokeWidth={2} />
+      <HeartHandshake aria-hidden className="size-4 text-accent" strokeWidth={2} />
       <span>{compact ? t("talkShort") : t("talkNow")}</span>
     </a>
   );
@@ -81,32 +97,10 @@ export function SyncIndicator() {
       role="status"
       initial={reduce ? false : { opacity: 0, y: -4 }}
       animate={{ opacity: 1, y: 0 }}
-      className="inline-flex h-8 items-center gap-1.5 rounded-pill bg-honey-soft px-3 text-caption font-medium text-honey-ink"
+      className="inline-flex h-8 items-center gap-1.5 rounded-pill bg-surface-sunken px-3 text-caption font-medium text-ink-muted"
     >
       {online ? <RefreshCw aria-hidden className="size-3.5 motion-safe:animate-spin [animation-duration:2.4s]" /> : <CloudOff aria-hidden className="size-3.5" />}
       <span>{online ? t("syncPending", { count: pending }) : pending ? t("offlinePending", { count: pending }) : t("offline")}</span>
     </motion.div>
-  );
-}
-
-/** App name respecting discreet mode. */
-export function useAppName() {
-  const { discreet } = useMom();
-  const t = useTranslations("mom.shell");
-  return discreet ? t("discreetName") : "MindMom";
-}
-
-export function AppMark({ className }: { className?: string }) {
-  const name = useAppName();
-  const { discreet } = useMom();
-  return (
-    <Link href="/mom" className={cn("inline-flex min-h-11 items-center gap-2 px-3 text-subhead font-semibold text-ink", className)}>
-      {discreet ? (
-        <BookHeart aria-hidden className="size-[18px] text-accent" />
-      ) : (
-        <span aria-hidden className="size-[18px] rounded-full bg-[radial-gradient(circle_at_35%_30%,var(--mm-orb-1),var(--mm-orb-2)_55%,var(--mm-orb-3))]" />
-      )}
-      {name}
-    </Link>
   );
 }

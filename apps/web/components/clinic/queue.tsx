@@ -1,7 +1,7 @@
 "use client";
 
 import type { ActionType, AlertKind } from "@mindmom/shared";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { RiskTier } from "@mindmom/shared";
 import { Check, CheckCheck, ChevronDown, ChevronsUp, ExternalLink, Search, X } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -9,13 +9,14 @@ import * as React from "react";
 import { cn } from "../ui/cn";
 import { EmptyState } from "../ui/empty-state";
 import { Kbd } from "../ui/kbd";
+import { TierChip } from "../ui/chip";
 import { LoadingAnnouncer, Skeleton } from "../ui/skeleton";
 import { toast } from "../ui/toaster";
 import { postAction, type AlertStatus, type QueueAlert } from "./api";
-import { KIND_ORDER, LOCALE_SHORT, ago, isActive, triggerSummary, type T } from "./format";
+import { KIND_ORDER, ago, isActive, shortDur, triggerSummary, type T } from "./format";
 import { useNow } from "./live";
 import { MotherDetail } from "./mother-detail";
-import { CButton, ErrorBlock, KindGlyph, SlaChip, StatusPill, isTypingTarget } from "./primitives";
+import { CButton, ErrorBlock, isTypingTarget } from "./primitives";
 import { NotForRole, PageHeader, useConsole } from "./shell";
 import { isForbidden } from "./api";
 
@@ -33,9 +34,8 @@ export function TriageQueue() {
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const { alerts, perms, fresh, setPageCommands } = useConsole();
+  const { alerts, perms, setPageCommands } = useConsole();
   const now = useNow(15_000);
-  const reduce = useReducedMotion();
 
   /* ---------------- filters (URL-synced for kind + open panel) ---------------- */
   const [kinds, setKinds] = React.useState<Set<AlertKind>>(() => {
@@ -47,8 +47,6 @@ export function TriageQueue() {
     if (k) setKinds(new Set(k.split(",").filter((x) => KIND_ORDER.includes(x as AlertKind)) as AlertKind[]));
   }, [params]);
   const [status, setStatus] = React.useState<StatusFilter>("active");
-  const [lang, setLang] = React.useState<string>("");
-  const [region, setRegion] = React.useState<string>("");
   const [q, setQ] = React.useState("");
   const searchRef = React.useRef<HTMLInputElement>(null);
   const listRef = React.useRef<HTMLDivElement>(null);
@@ -87,32 +85,24 @@ export function TriageQueue() {
     });
   }, [alerts.data]);
 
-  const languages = React.useMemo(() => [...new Set(all.map((a) => a.mother.locale))].sort(), [all]);
-  const regions = React.useMemo(() => [...new Set(all.map((a) => a.mother.region))].sort(), [all]);
-
   const statusFiltered = React.useMemo(
     () => all.filter((a) => (status === "all" ? true : status === "open" ? a.status === "open" : isActive(a.status))),
     [all, status],
   );
-  const counts = React.useMemo(() => {
-    const c: Record<AlertKind, number> = { hard_crisis: 0, elevated: 0, drift: 0, watch: 0 };
-    for (const a of statusFiltered) c[a.kind] += 1;
-    return c;
-  }, [statusFiltered]);
 
   const rows = React.useMemo(() => {
     const needle = q.trim().toLowerCase();
-    return statusFiltered.filter(
+    const out = statusFiltered.filter(
       (a) =>
         (kinds.size === 0 || kinds.has(a.kind)) &&
-        (!lang || a.mother.locale === lang) &&
-        (!region || a.mother.region === region) &&
         (!needle ||
           a.mother.name.toLowerCase().includes(needle) ||
           a.mother.pseudoId.toLowerCase().includes(needle) ||
           triggerSummary(a, t).toLowerCase().includes(needle)),
     );
-  }, [statusFiltered, kinds, lang, region, q, t]);
+    // crisis-pathway flags always sit on top (stable: server order within each group)
+    return [...out.filter((a) => a.kind === "hard_crisis"), ...out.filter((a) => a.kind !== "hard_crisis")];
+  }, [statusFiltered, kinds, q, t]);
 
   /* ---------------- selection ---------------- */
   const [selId, setSelId] = React.useState<string | null>(null);
@@ -245,18 +235,10 @@ export function TriageQueue() {
     return () => window.removeEventListener("keydown", onKey);
   }, [rows, selIndex, selected, panelMother, setPanel, act, perms.act, router]);
 
-  const toggleKind = (k: AlertKind) =>
-    setKinds((s) => {
-      const n = new Set(s);
-      if (n.has(k)) n.delete(k);
-      else n.add(k);
-      return n;
-    });
-  const anyFilter = kinds.size > 0 || !!lang || !!region || !!q || status !== "active";
+  const kindValue = kinds.size === 1 ? [...kinds][0]! : "";
+  const anyFilter = kinds.size > 0 || !!q || status !== "active";
   const clearFilters = () => {
     setKinds(new Set());
-    setLang("");
-    setRegion("");
     setQ("");
     setStatus("active");
     if (params.get("kind")) {
@@ -282,23 +264,19 @@ export function TriageQueue() {
       >
         <PageHeader
           title={tr("queueView.title")}
-          subtitle={
-            alerts.data
-              ? tr("queueView.subtitle", { count: activeTotal, crisis: openCrisis })
-              : tr("states.loading")
-          }
+          subtitle={alerts.data ? tr("queueView.subtitle", { count: activeTotal, crisis: openCrisis }) : tr("states.loading")}
           actions={
             alerts.refreshing ? (
-              <span className="text-[11.5px] text-ink-subtle" aria-live="polite">
+              <span className="text-[12px] text-ink-subtle" aria-live="polite">
                 {tr("states.syncing")}
               </span>
             ) : null
           }
         />
 
-        {/* ---- filter bar ---- */}
-        <div className="flex flex-wrap items-center gap-1.5 border-b border-border px-5 py-2">
-          <div className="relative mr-1">
+        {/* ---- one compact filter row: search · kind · status ---- */}
+        <div className="flex items-center gap-2 border-b border-border px-5 py-2">
+          <div className="relative">
             <Search aria-hidden className="pointer-events-none absolute left-2 top-1/2 size-3.5 -translate-y-1/2 text-ink-subtle" />
             <input
               ref={searchRef}
@@ -306,7 +284,7 @@ export function TriageQueue() {
               onChange={(e) => setQ(e.target.value)}
               placeholder={tr("queueView.filterPlaceholder")}
               aria-label={tr("queueView.filterPlaceholder")}
-              className="h-7 w-[200px] rounded-[7px] bg-surface pl-7 pr-7 text-[12.5px] text-ink ring-1 ring-inset ring-border placeholder:text-ink-subtle focus-visible:outline-none focus-visible:ring-focus"
+              className="h-7 w-[220px] rounded-[7px] bg-transparent pl-7 pr-7 text-[12px] text-ink ring-1 ring-inset ring-border placeholder:text-ink-subtle focus-visible:outline-none focus-visible:ring-focus"
             />
             {q ? (
               <button
@@ -321,23 +299,12 @@ export function TriageQueue() {
               <Kbd className="pointer-events-none absolute right-1.5 top-1/2 h-4 min-w-4 -translate-y-1/2 px-1 text-[10px]">/</Kbd>
             )}
           </div>
-          {KIND_ORDER.map((k) => (
-            <button
-              key={k}
-              type="button"
-              aria-pressed={kinds.has(k)}
-              onClick={() => toggleKind(k)}
-              className={cn(
-                "inline-flex h-7 items-center gap-1.5 rounded-[7px] px-2 text-[12.5px] ring-1 ring-inset transition-colors",
-                kinds.has(k) ? "bg-ink/[0.08] text-ink ring-border-strong/70" : "text-ink-muted ring-border hover:bg-ink/[0.04] hover:text-ink",
-              )}
-            >
-              <KindGlyph kind={k} size={10} />
-              {tr(`kindsShort.${k}`)}
-              <span className="font-mono text-[11px] text-ink-subtle tabular">{counts[k]}</span>
-            </button>
-          ))}
-          <span className="mx-1 h-4 w-px bg-border" aria-hidden />
+          <MiniSelect
+            label={tr("queueView.kind")}
+            value={kindValue}
+            onChange={(v) => setKinds(new Set(v ? [v as AlertKind] : []))}
+            options={[{ value: "", label: tr("queueView.anyKind") }, ...KIND_ORDER.map((k) => ({ value: k, label: tr(`kindsShort.${k}`) }))]}
+          />
           <MiniSelect
             label={tr("queueView.status")}
             value={status}
@@ -348,42 +315,17 @@ export function TriageQueue() {
               { value: "all", label: tr("queueView.statusAll") },
             ]}
           />
-          <MiniSelect
-            label={tr("queueView.language")}
-            value={lang}
-            onChange={setLang}
-            options={[{ value: "", label: tr("queueView.anyLanguage") }, ...languages.map((l) => ({ value: l, label: LOCALE_SHORT[l] ?? l }))]}
-          />
-          <MiniSelect
-            label={tr("queueView.region")}
-            value={region}
-            onChange={setRegion}
-            options={[{ value: "", label: tr("queueView.anyRegion") }, ...regions.map((r) => ({ value: r, label: tr(`region.${r}`) }))]}
-          />
           {anyFilter && (
-            <CButton variant="ghost" size="sm" onClick={clearFilters} icon={<X />}>
+            <CButton variant="ghost" size="sm" onClick={clearFilters}>
               {tr("queueView.clear")}
             </CButton>
           )}
+          <span className="ml-auto text-[12px] text-ink-subtle tabular">
+            {rows.length ? tr("queueView.position", { i: selIndex + 1, n: rows.length }) : ""}
+          </span>
         </div>
 
-        {/* ---- column header ---- */}
-        <div
-          className="hidden h-8 shrink-0 items-center gap-3 border-b border-border bg-bg px-5 text-[11px] font-medium uppercase tracking-[0.06em] text-ink-subtle @2xl:flex"
-          aria-hidden
-        >
-          <span className="w-6" />
-          <span className="w-[180px] shrink-0">{tr("queueView.colMother")}</span>
-          <span className="min-w-0 flex-1">{tr("queueView.colTrigger")}</span>
-          <span className="hidden w-12 shrink-0 @5xl:block">{tr("queueView.colWeeks")}</span>
-          <span className="hidden w-9 shrink-0 @5xl:block">{tr("queueView.colLang")}</span>
-          <span className="w-10 shrink-0 text-right">{tr("queueView.colAge")}</span>
-          <span className="w-[150px] shrink-0">{tr("queueView.colSla")}</span>
-          <span className="hidden w-[104px] shrink-0 @4xl:block">{tr("queueView.colStatus")}</span>
-          <span className="hidden w-[140px] shrink-0 @6xl:block">{tr("queueView.colLast")}</span>
-        </div>
-
-        {/* ---- rows ---- */}
+        {/* ---- table ---- */}
         <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto" role="listbox" aria-label={tr("queueView.title")} data-testid="queue">
           {alerts.loading && !alerts.data ? (
             <QueueSkeleton />
@@ -402,53 +344,40 @@ export function TriageQueue() {
               />
             ) : (
               <EmptyState
-                className="py-20 [&_h3]:font-sans [&_h3]:text-[17px] [&_h3]:font-semibold"
-                visual={<CheckCheck className="text-tier-low" />}
+                className="py-20 [&_h3]:font-sans [&_h3]:text-[15px] [&_h3]:font-semibold"
+                visual={<CheckCheck className="text-ink-subtle" />}
                 title={tr("queueView.emptyTitle")}
                 description={tr("queueView.emptyBody")}
               />
             )
           ) : (
-            <ul className="pb-16">
-              <AnimatePresence initial={false}>
+            <>
+              <div className={cn(COLS, "sticky top-0 z-[1] h-8 border-b border-border bg-bg text-[12px] text-ink-subtle")} aria-hidden>
+                <span>{tr("queueView.colMother")}</span>
+                <span>{tr("queueView.colReason")}</span>
+                <span>{tr("queueView.colTier")}</span>
+                <span>{tr("queueView.colWaiting")}</span>
+                <span className="hidden @2xl:block">{tr("queueView.colStatus")}</span>
+              </div>
+              <ul className="pb-16">
                 {rows.map((a) => (
-                  <motion.li
-                    key={a.id}
-                    layout={reduce ? false : "position"}
-                    initial={reduce ? false : { opacity: 0, y: -4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={reduce ? { opacity: 0 } : { opacity: 0, height: 0, transition: { duration: 0.18 } }}
-                    transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                  >
+                  <li key={a.id} className="mm-enter">
                     <QueueRow
                       a={a}
                       t={t}
                       now={now}
                       selected={a.id === selected?.id}
                       inPanel={a.mother.id === panelMother}
-                      fresh={fresh.has(a.id)}
                       onSelect={() => {
                         setSelId(a.id);
                         setPanel(a.mother.id);
                       }}
                     />
-                  </motion.li>
+                  </li>
                 ))}
-              </AnimatePresence>
-            </ul>
+              </ul>
+            </>
           )}
-        </div>
-
-        {/* ---- footer key hints ---- */}
-        <div className="hidden h-8 shrink-0 items-center gap-4 border-t border-border px-5 text-[11.5px] text-ink-subtle @xl:flex">
-          <Hint keys={["J", "K"]} label={tr("keys.move")} />
-          <Hint keys={["↵"]} label={tr("keys.open")} />
-          <Hint keys={["A"]} label={tr("keys.ack")} />
-          <Hint keys={["R"]} label={tr("keys.review")} />
-          <Hint keys={["E"]} label={tr("keys.escalate")} />
-          <span className="ml-auto tabular">
-            {rows.length ? tr("queueView.position", { i: selIndex + 1, n: rows.length }) : ""}
-          </span>
         </div>
       </div>
 
@@ -468,13 +397,17 @@ export function TriageQueue() {
   );
 }
 
+const COLS =
+  "grid grid-cols-[minmax(140px,1.1fr)_minmax(0,1.6fr)_112px_96px] @2xl:grid-cols-[minmax(160px,1.1fr)_minmax(0,1.8fr)_128px_120px_120px] items-center gap-4 px-5";
+
+const KIND_TIER: Record<AlertKind, RiskTier> = { hard_crisis: "urgent", elevated: "elevated", drift: "watch", watch: "watch" };
+
 function QueueRow({
   a,
   t,
   now,
   selected,
   inPanel,
-  fresh,
   onSelect,
 }: {
   a: QueueAlert;
@@ -482,12 +415,14 @@ function QueueRow({
   now: number;
   selected: boolean;
   inPanel: boolean;
-  fresh: boolean;
   onSelect: () => void;
 }) {
   const tr = useTranslations("clinic");
   const crisis = a.kind === "hard_crisis";
   const reviewed = a.status === "reviewed";
+  const tier: RiskTier = crisis ? "urgent" : (a.trigger?.tier ?? a.latestScore?.tier ?? KIND_TIER[a.kind]);
+  const due = new Date(a.slaDueAt).getTime();
+  const overdue = a.status === "open" && now > due;
   return (
     <div
       role="option"
@@ -495,64 +430,40 @@ function QueueRow({
       data-row={a.id}
       data-kind={a.kind}
       data-status={a.status}
-      data-fresh={fresh || undefined}
       tabIndex={-1}
       onClick={onSelect}
       className={cn(
-        "group relative flex h-10 cursor-pointer items-center gap-3 border-b border-border/60 px-5 text-[13px] transition-colors",
-        selected ? "bg-ink/[0.055]" : "hover:bg-ink/[0.03]",
-        inPanel && "bg-ink/[0.07]",
-        crisis && a.status === "open" && "bg-[linear-gradient(90deg,color-mix(in_oklab,var(--mm-tier-urgent)_9%,transparent),transparent_42%)]",
+        COLS,
+        "relative h-11 cursor-pointer border-b border-border/60 text-[13px] transition-colors duration-150",
+        selected || inPanel ? "bg-ink/[0.06]" : "hover:bg-ink/[0.03]",
         reviewed && "opacity-60",
-        fresh && "mm-attention",
       )}
     >
-      {/* selection rail */}
-      <span
-        aria-hidden
-        className={cn("absolute inset-y-0 left-0 w-[2px] transition-colors", selected ? (crisis ? "bg-tier-urgent" : "bg-accent") : "bg-transparent")}
-      />
-      <KindGlyph kind={a.kind} size={12} className="!size-6" />
-      <div className="flex w-[180px] shrink-0 items-baseline gap-2 overflow-hidden">
-        <span className={cn("truncate font-medium", crisis ? "text-ink" : "text-ink")}>{a.mother.name}</span>
-        <span className="truncate font-mono text-[11px] text-ink-subtle">{a.mother.pseudoId.replace(/^mm_/, "")}</span>
-      </div>
-      <div className="flex min-w-0 flex-1 items-center gap-2">
-        <span className={cn("truncate", crisis ? "font-medium text-tier-urgent" : "text-ink-muted")}>{triggerSummary(a, t)}</span>
-        {(a.trigger?.repeats?.length ?? 0) > 0 && (
-          <span className="shrink-0 rounded-[4px] px-1 font-mono text-[10.5px] text-ink-subtle ring-1 ring-inset ring-border">
-            ×{(a.trigger!.repeats!.length ?? 0) + 1}
-          </span>
+      <span aria-hidden className={cn("absolute inset-y-0 left-0 w-[2px]", selected ? "bg-accent" : "bg-transparent")} />
+      <div className="flex min-w-0 items-baseline gap-2">
+        <span className="truncate font-medium text-ink">{a.mother.name}</span>
+        {!a.mother.pseudoId.startsWith("mm_cohort") && (
+          <span className="truncate font-mono text-[12px] text-ink-subtle">{a.mother.pseudoId.replace(/^mm_/, "")}</span>
         )}
       </div>
-      <span className="hidden w-12 shrink-0 font-mono text-[12px] text-ink-muted tabular @5xl:block">{tr("common.weeksShort", { n: a.mother.weeksPostpartum })}</span>
-      <span className="hidden w-9 shrink-0 font-mono text-[11.5px] text-ink-muted @5xl:block">{LOCALE_SHORT[a.mother.locale] ?? a.mother.locale}</span>
-      <span className="w-10 shrink-0 text-right font-mono text-[12px] text-ink-subtle tabular" title={new Date(a.createdAt).toLocaleString()}>
+      <span className="truncate text-ink-muted">{triggerSummary(a, t)}</span>
+      <span className={cn(crisis && "[&>span]:bg-tier-urgent [&>span]:font-semibold [&>span]:!text-[#1c0f0a]")} data-crisis={crisis || undefined}>
+        <TierChip
+          tier={tier}
+          size="sm"
+          label={crisis ? tr("kindsShort.hard_crisis") : a.kind === "drift" ? tr("kindsShort.drift") : tr(`tiers.${tier}`)}
+        />
+      </span>
+      <span
+        className={cn("truncate whitespace-nowrap text-[12px] tabular", overdue ? "font-medium text-tier-urgent" : "text-ink-muted")}
+        title={new Date(a.createdAt).toLocaleString()}
+        data-overdue={overdue || undefined}
+      >
         {ago(a.createdAt, now)}
+        {overdue && ` · ${tr("queueView.overdue", { dur: shortDur(now - due) })}`}
       </span>
-      <span className="w-[150px] shrink-0">
-        <SlaChip kind={a.kind} status={a.status} createdAt={a.createdAt} slaDueAt={a.slaDueAt} now={now} />
-      </span>
-      <span className="hidden w-[104px] shrink-0 @4xl:block">
-        <StatusPill status={a.status} />
-      </span>
-      <span className="hidden w-[140px] shrink-0 truncate text-[12px] text-ink-subtle @6xl:block">
-        {a.lastAction ? `${tr(`actionsPast.${a.lastAction.type}`)} · ${ago(a.lastAction.at, now)}` : "—"}
-      </span>
+      <span className="hidden truncate text-[12px] text-ink-muted @2xl:block">{tr(`status.${a.status}`)}</span>
     </div>
-  );
-}
-
-function Hint({ keys, label }: { keys: string[]; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1">
-      {keys.map((k) => (
-        <Kbd key={k} className="h-4 min-w-4 px-1 text-[10px]">
-          {k}
-        </Kbd>
-      ))}
-      <span>{label}</span>
-    </span>
   );
 }
 
@@ -568,7 +479,7 @@ function MiniSelect({
   options: Array<{ value: string; label: string }>;
 }) {
   return (
-    <label className="relative inline-flex h-7 items-center rounded-[7px] text-[12.5px] text-ink-muted ring-1 ring-inset ring-border hover:bg-ink/[0.04] hover:text-ink">
+    <label className="relative inline-flex h-7 items-center rounded-[7px] text-[12px] text-ink-muted ring-1 ring-inset ring-border hover:bg-ink/[0.04] hover:text-ink">
       <span className="sr-only">{label}</span>
       <select
         value={value}
@@ -592,7 +503,6 @@ function QueueSkeleton() {
       <LoadingAnnouncer label="Loading queue" />
       {Array.from({ length: 12 }, (_, i) => (
         <div key={i} className="flex h-10 items-center gap-3 border-b border-border/60 px-5">
-          <Skeleton className="size-6 rounded-[6px]" />
           <Skeleton className="h-3 w-[120px]" />
           <Skeleton className="h-3 flex-1" style={{ maxWidth: `${40 + ((i * 17) % 35)}%` }} />
           <Skeleton className="h-4 w-[110px] rounded-[5px]" />

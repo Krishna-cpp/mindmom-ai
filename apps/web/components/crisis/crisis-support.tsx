@@ -3,25 +3,12 @@
 import { HeartHandshake, Phone, Siren } from "lucide-react";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import helplines from "../../../../config/helplines.json";
+import { HELPLINES } from "./helplines";
 import { Sheet } from "../ios/sheet";
 import { Button, type ButtonProps } from "../ui/button";
 import { cn } from "../ui/cn";
 
-const teleManas = helplines.helplines.find((h) => h.id === "tele-manas")!;
-const erss = helplines.helplines.find((h) => h.id === "erss-112")!;
-
-/** Helpline numbers (source of truth: /config/helplines.json). */
-export const HELPLINES = {
-  teleManas: { tel: teleManas.numbers[0].tel, display: teleManas.numbers[0].display },
-  /** toll-free long form, DGHS grouping (docs/SOURCES.md) */
-  teleManasTollFree: {
-    tel: teleManas.numbers[1]?.tel ?? teleManas.numbers[0].tel,
-    // DGHS grouping of the same 11 digits (docs/SOURCES.md): 18008914416 -> 1800-89-14416
-    display: (teleManas.numbers[1]?.tel ?? "").replace(/^(\d{4})(\d{2})(\d{5})$/, "$1-$2-$3"),
-  },
-  emergency: { tel: erss.numbers[0].tel, display: erss.numbers[0].display },
-} as const;
+export { HELPLINES };
 
 /**
  * CrisisSheet — the one-tap support sheet. Calm, never alarming: plum + terracotta, no red.
@@ -108,7 +95,7 @@ function HelplineCard({
     <a
       href={href}
       className={cn(
-        "group flex items-center gap-4 rounded-lg p-4 transition-transform duration-200 ease-spring active:scale-[0.98] motion-reduce:active:scale-100",
+        "group flex items-center gap-4 rounded-lg p-4 transition-opacity duration-150 active:opacity-80",
         primary ? "bg-accent text-accent-ink" : "bg-surface-sunken text-ink",
       )}
     >

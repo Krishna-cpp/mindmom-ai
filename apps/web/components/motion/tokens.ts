@@ -1,5 +1,5 @@
 /**
- * Motion tokens for JS (framer-motion / GSAP). Mirror of --mm-dur-* / --mm-ease-* in tokens.css.
+ * Motion tokens for JS. Mirror of --mm-dur-* / --mm-ease-* in tokens.css.
  * Rule of thumb: UI feedback = `spring.press`, entrances = `ease.out` + `dur.slow`,
  * sheets = `spring.sheet`, page curtains = `ease.inOut` + `dur.slower`.
  */
@@ -12,8 +12,6 @@ export const ease = {
   breath: [0.37, 0, 0.63, 1],
 } as const satisfies Record<string, readonly [number, number, number, number]>;
 
-/** GSAP equivalents */
-export const gsapEase = { out: "expo.out", inOut: "power3.inOut", breath: "sine.inOut" } as const;
 
 export const spring = {
   /** haptic-like tap feedback */

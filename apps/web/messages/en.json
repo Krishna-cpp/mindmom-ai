@@ -1,4 +1,37 @@
 {
+  "companion": {
+    "title": "Saathi",
+    "language": "Reply language",
+    "mode": "Companion mode",
+    "mic": "Mic",
+    "text": "Text",
+    "start": "Start voice check-in",
+    "opening": "Opening microphone…",
+    "mute": "Mute",
+    "unmute": "Unmute",
+    "stop": "Stop",
+    "send": "Send",
+    "message": "How are you feeling?",
+    "voicePrivacy": "Only voice features are shared. Audio stays on this device.",
+    "voiceConsent": "Enable voice features in Privacy & settings",
+    "micError": "Couldn’t open the microphone. Check permissions or switch to text.",
+    "voiceError": "Couldn’t save your voice check-in. Please try again.",
+    "voiceSaved": "Voice check-in saved.",
+    "voiceQueued": "Voice check-in queued for when you’re online.",
+    "chatError": "Couldn’t get a reply. Check your connection and try again.",
+    "history": "Conversation history",
+    "clear": "Clear history",
+    "simulated": "Spoken replies are simulated (no text-to-speech yet)",
+    "you": "You",
+    "states": {
+      "idle": "Idle",
+      "listening": "Listening",
+      "thinking": "Thinking",
+      "speaking": "Speaking",
+      "muted": "Muted",
+      "ended": "Ended"
+    }
+  },
   "common": {
     "appName": "MindMom",
     "tagline": "Gentle check-ins for new mothers",
@@ -56,7 +89,7 @@
       "orb": "A softly breathing circle",
       "dragHandle": "Drag down to close"
     },
-    "disclaimer": "MindMom is a screening and support prototype. It does not provide a diagnosis and does not replace clinical care. In an emergency call 112. Tele-MANAS 14416."
+    "disclaimer": "MindMom is a screening and support prototype. Please speak with your care team about clinical concerns. In an emergency call 112. Tele-MANAS 14416."
   },
   "landing": {
     "meta": {
@@ -64,146 +97,209 @@
       "description": "A voice-first, multilingual check-in that notices when a new mother's weeks start to drift — and brings her care team closer. Built for India."
     },
     "hero": {
-      "eyebrow": "For new mothers in India · English · हिन्दी · ಕನ್ನಡ",
       "title": "Every new mother deserves to be asked, <em>how are you, really?</em>",
-      "body": "MindMom is a gentle, voice-first check-in for the months after birth. It learns what your usual sounds like, notices when things quietly drift, and brings a real person from your care team closer — without your voice ever leaving your phone.",
-      "ctaPrimary": "Watch the live demo",
-      "ctaSecondary": "Try the mother app",
-      "scroll": "Scroll to explore",
-      "orbitLanguages": "हिन्दी · ಕನ್ನಡ · English",
-      "orbitPrivacy": "Voice stays on the phone",
-      "orbitHuman": "A human in the loop"
+      "body": "A gentle daily check-in in her own language, that brings her care team closer when the weeks start to drift.",
+      "ctaDemo": "Try the demo",
+      "ctaClinic": "For clinicians"
     },
     "problem": {
-      "kicker": "01 — The quiet gap",
-      "title": "After birth, everyone asks about the baby.",
-      "titleEm": "Fewer ask about her.",
-      "body": "Feeling low, anxious or numb after childbirth is common, and it is treatable. But in many homes it goes unspoken — mistaken for tiredness, waved away as part of motherhood, or simply never asked about. Screening, when it happens, is a single form at a single visit.",
+      "kicker": "The problem",
+      "title": "After birth, everyone asks about the baby. Fewer ask about her.",
+      "body": "Low mood after childbirth is common and treatable, but it often goes unspoken. Screening, when it happens, is one form at one visit.",
+      "source": "Source",
+      "stat": "About 1 in 5 mothers in India experience postpartum depression."
+    },
+    "how": {
+      "kicker": "How it works",
+      "title": "A minute a day, measured against her own usual.",
       "points": [
-        "Sleep-deprived, busy, often far from a clinic",
-        "Stigma makes it hard to say “I'm not okay” out loud",
-        "Forms in English miss how women actually talk about their days"
-      ],
-      "statsTitle": "What the research says",
-      "statsPending": "Sourced figures are being verified and will appear here with citations."
-    },
-    "between": {
-      "kicker": "02 — Between the visits",
-      "title": "One form, once, can't hear a slow drift.",
-      "titleEm": "A minute a day can.",
-      "body": "Each short check-in builds her personal baseline — how she usually sleeps, speaks and feels. MindMom doesn't compare her to anyone else. It only watches for her own pattern bending, gently, over days.",
-      "bandLabel": "Her usual",
-      "lineLabel": "Daily check-ins",
-      "visit": "Clinic visit",
-      "nudge": "A gentle nudge",
-      "loop": "Care team looped in",
-      "caption": "Illustration of a personal baseline band. Not real data."
-    },
-    "privacy": {
-      "kicker": "03 — The privacy promise",
-      "title": "Your voice never leaves your phone.",
-      "titleEm": "Only numbers do.",
-      "body": "Voice is processed on the device. What travels is a handful of anonymous measures — like pace, pauses and energy — plus the scores she chooses to share. No recordings, no transcripts, unless she says so.",
-      "phone": "On her phone",
-      "cloud": "Shared with care team",
-      "chips": [
-        "Speaking pace",
-        "Pause length",
-        "Pitch range",
-        "Energy",
-        "Check-in score"
-      ],
-      "consent": "Every data use is a separate switch she can turn off — with what, why, who and for how long, in plain words.",
-      "onDevice": "Processed on-device · never uploaded"
-    },
-    "safety": {
-      "kicker": "04 — Safety first",
-      "title": "A human is always in the loop.",
-      "titleEm": "Support is one tap away.",
-      "body": "MindMom never diagnoses and never decides alone. If something she says suggests she may be unsafe, the app shows crisis support immediately and her care team is alerted to reach out.",
-      "items": [
-        {
-          "title": "Crisis support in one tap",
-          "body": "Tele-MANAS 14416 and emergency 112 are on every screen, in her language."
-        },
-        {
-          "title": "People, not algorithms, decide",
-          "body": "Flags go to a clinician or ASHA worker who knows her — never straight to a label."
-        },
-        {
-          "title": "Tested against harm",
-          "body": "Conversations are checked by safety rules that are red-teamed before every release."
-        }
+        "She answers a short check-in by voice or text, in English, हिन्दी or ಕನ್ನಡ.",
+        "MindMom learns her personal baseline and notices a slow drift.",
+        "A clinician or ASHA worker who knows her decides what happens next."
       ]
     },
-    "clinic": {
-      "kicker": "05 — For care teams",
-      "title": "Clinicians stay in control.",
-      "titleEm": "Every flag explains itself.",
-      "body": "A calm, fast console shows who might need a call today and why — the drift, the answers, the trend — so the care team can act with context, not just a number.",
-      "features": [
-        "Explainable flags, not black boxes",
-        "Keyboard-first triage",
-        "Full audit trail of every view"
-      ],
-      "previewTitle": "Today",
-      "previewRows": [
-        {
-          "name": "Mother · 6 weeks",
-          "why": "Sleep and energy below her usual for 5 days",
-          "tier": "elevated"
-        },
-        {
-          "name": "Mother · 3 weeks",
-          "why": "Check-in score rising; asked for a call",
-          "tier": "watch"
-        },
-        {
-          "name": "Mother · 9 weeks",
-          "why": "Steady — matches her baseline",
-          "tier": "low"
-        }
-      ],
-      "illustrative": "Illustrative preview with synthetic examples."
-    },
-    "asha": {
-      "kicker": "06 — The last mile",
-      "title": "Built with ASHA workers in mind,",
-      "titleEm": "for the villages apps forget.",
-      "body": "In ASHA mode, a community health worker can run a check-in on a shared phone during a home visit — spoken prompts in the local language, offline-first, syncing when the signal returns.",
-      "features": [
-        {
-          "title": "Offline-first",
-          "body": "Works without a signal and syncs later."
-        },
-        {
-          "title": "Shared device",
-          "body": "Quick, private handover between mothers."
-        },
-        {
-          "title": "Voice prompts",
-          "body": "Questions read aloud in Hindi, Kannada or English."
-        }
+    "trust": {
+      "kicker": "Privacy & safety",
+      "title": "Her voice stays on her phone. A person is always in the loop.",
+      "points": [
+        "Voice is processed on the device; only a few anonymous measures are shared.",
+        "Every data use is a separate switch she can turn off.",
+        "Crisis support is one tap away on every screen."
       ]
-    },
-    "cta": {
-      "kicker": "See it working",
-      "title": "Three doors. <em>One gentle system.</em>",
-      "demo": "Watch the live demo",
-      "demoBody": "Mother's phone and care console, side by side, in real time.",
-      "mom": "I'm a new mother",
-      "momBody": "A minute-a-day check-in, in your language.",
-      "clinic": "I'm on a care team",
-      "clinicBody": "Triage console with explainable flags.",
-      "asha": "I'm an ASHA worker",
-      "ashaBody": "Offline home-visit mode for shared phones."
     },
     "footer": {
-      "built": "Built for Code Red ’26 · Unisys PS-10",
-      "helplines": "Need to talk to someone now?"
+      "disclaimer": "MindMom is a screening and support prototype. It never replaces a doctor or care team.",
+      "helplines": "Need to talk to someone now?",
+      "teleManas": "Tele-MANAS",
+      "emergency": "Emergency",
+      "mom": "Mother app",
+      "asha": "ASHA mode",
+      "built": "Code Red ’26 · Unisys PS-10"
     }
   },
   "mom": {
+    "more": {
+      "epds": "Weekly screening",
+      "garden": "Wellness garden",
+      "wellness": "Wellness hub",
+      "journal": "Journal",
+      "support": "Talk to someone",
+      "privacy": "Privacy & settings"
+    },
+    "garden": {
+      "title": "Wellness garden",
+      "body": "Every check-in adds a bloom. Your breathing sessions add blooms too.",
+      "scene": "A quiet lavender garden with flowers and layered hills.",
+      "more": "And more blooms",
+      "wellness": "Visit the wellness hub"
+    },
+    "wellness": {
+      "title": "Wellness hub",
+      "breathing": "Breathing exercise",
+      "pattern": "Breathing pattern",
+      "start": "Start",
+      "pause": "Pause",
+      "reset": "Reset",
+      "complete": "Session complete",
+      "seconds": "{seconds} seconds",
+      "simulated": "Simulated audio — no sound in prototype",
+      "audioPlay": "Play",
+      "audioPause": "Pause",
+      "patterns": {
+        "box": "Box · 4–4–4–4",
+        "calm": "Calm · 4–7–8",
+        "simple": "Simple · 4–6"
+      },
+      "phases": {
+        "in": "Breathe in",
+        "hold": "Hold",
+        "out": "Breathe out"
+      },
+      "topics": {
+        "mindfulness": {
+          "title": "Mindfulness",
+          "tips": [
+            "Notice the weight of your feet on the floor.",
+            "Name one sound you can hear.",
+            "Let your next breath come at its own pace."
+          ]
+        },
+        "relaxation": {
+          "title": "Relaxation",
+          "tips": [
+            "Let your shoulders settle.",
+            "Unclench your jaw if that feels comfortable.",
+            "Rest your hands somewhere supported."
+          ]
+        },
+        "selfCare": {
+          "title": "Self-care",
+          "tips": [
+            "Keep some water within reach.",
+            "Ask someone to take one small task.",
+            "Give yourself a moment to sit without doing anything."
+          ]
+        },
+        "sleep": {
+          "title": "Sleep support",
+          "tips": [
+            "Dim the lights when you have a chance to rest.",
+            "Keep a familiar, quiet bedtime routine when you can.",
+            "Ask someone you trust to share a task before bedtime."
+          ]
+        },
+        "journaling": {
+          "title": "Journaling prompts",
+          "tips": [
+            "What felt manageable today?",
+            "What kind of help would feel welcome?",
+            "What would you say to a friend having your day?"
+          ]
+        }
+      }
+    },
+    "journal": {
+      "title": "Journal",
+      "privacy": "Private to you. Stored only on this device. Never shared with your care team.",
+      "new": "New entry",
+      "entry": "Your entry",
+      "tag": "Mood tag (optional)",
+      "noTag": "No tag",
+      "save": "Save entry",
+      "cancel": "Cancel",
+      "entries": "Entries",
+      "search": "Search entries",
+      "filter": "Filter by mood",
+      "allTags": "All moods",
+      "noMatches": "Nothing matches this search.",
+      "empty": "No entries yet.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirm": "Delete this entry from this device?",
+      "storageError": "This device couldn’t save the change."
+    },
+    "support": {
+      "title": "Talk to someone",
+      "urgent": "Urgent help",
+      "emergency": "Emergency services",
+      "tollFree": "Tele-MANAS toll-free",
+      "urgentAction": "Get urgent help",
+      "professional": "Professional support",
+      "professionalBody": "Tele-MANAS offers mental health support by phone.",
+      "demo": "Demo: no message sent",
+      "demoLabel": "Demo",
+      "message": "Optional message",
+      "send": "Send",
+      "requests": {
+        "family": "Trusted family member",
+        "callback": "Request a clinician callback",
+        "asha": "Contact my ASHA worker"
+      },
+      "sent": {
+        "family": "Sent. Your trusted person will see it.",
+        "callback": "Sent. Your care team will call you back.",
+        "asha": "Sent. Your ASHA worker will see it."
+      },
+      "noFamily": "Add a trusted person in Privacy & settings first.",
+      "noAsha": "No ASHA worker is linked to you yet.",
+      "failed": "Couldn't send. Please try again."
+    },
+    "mood": {
+      "title": "Mood check-in",
+      "choose": "What feels closest today?",
+      "note": "Optional note",
+      "save": "Save mood",
+      "saved": "Mood saved.",
+      "queued": "Mood saved on this device. It will sync when you’re online.",
+      "error": "Your mood couldn’t be saved. Please try again.",
+      "history": "Mood history",
+      "range": "History range",
+      "week": "Week",
+      "month": "Month",
+      "empty": "No mood entries in this period yet.",
+      "states": {
+        "heavy": "Heavy",
+        "low": "Low",
+        "steady": "Steady",
+        "light": "Lighter",
+        "bright": "Bright"
+      }
+    },
+    "trends": {
+      "title": "Insights",
+      "moodNav": "Mood",
+      "monthTitle": "Days you checked in this month",
+      "monthCount": "{count, plural, one {# day} other {# days}}",
+      "screeningHistory": "Past check-ins",
+      "noScreenings": "No weekly reflections yet.",
+      "appointments": "Upcoming appointments",
+      "noAppointments": "No appointments yet",
+      "appointmentSource": "Scheduled by your care team.",
+      "noEntry": "No check-in",
+      "chartKeys": "Use the left and right arrow keys to read each day.",
+      "appointmentCall": "Phone call",
+      "appointmentVisit": "Visit"
+    },
     "onboarding": {
       "welcomeTitle": "Hi. I'm here for the <em>in-between</em> days.",
       "welcomeBody": "A minute a day to check in with yourself — by speaking or writing. No judgement, no right answers.",
@@ -227,7 +323,7 @@
       "is2": "A way for your care team to notice early if things are getting heavy, so they can reach out.",
       "is3": "Private by design: your voice is turned into a few numbers on this phone, and the recording is erased.",
       "notTitle": "What it is not",
-      "not1": "Not a diagnosis. It can't tell you what you have.",
+      "not1": "Only your care team can assess what is affecting your health.",
       "not2": "Not a replacement for your doctor, nurse or ASHA — your care team stays in charge.",
       "not3": "Not an emergency service. If you're in danger, call 112.",
       "profileEyebrow": "About you",
@@ -321,7 +417,10 @@
         }
       },
       "supportBody": "Free, confidential help any time — tap “Talk to someone” at the top.",
-      "disclaimer": "MindMom supports you and your care team. It does not give a diagnosis."
+      "disclaimer": "MindMom supports you and your care team. It is not a doctor.",
+      "getHelp": "Get help now",
+      "getHelpBody": "Talk to someone, any time",
+      "epdsReady": "Your weekly reflection is ready"
     },
     "shell": {
       "tabs": {
@@ -335,7 +434,10 @@
       "discreetName": "Daily Journal",
       "syncPending": "{count, plural, one {Sending # saved check-in…} other {Sending # saved check-ins…}}",
       "offlinePending": "{count, plural, one {Offline · # check-in saved on this phone} other {Offline · # check-ins saved on this phone}}",
-      "offline": "Offline · everything still works"
+      "offline": "Offline · everything still works",
+      "more": "More",
+      "home": "Home",
+      "back": "Back"
     }
   },
   "consent": {
@@ -415,6 +517,8 @@
     }
   },
   "checkin": {
+    "stepProgress": "Step {step} of 3",
+    "savedTitle": "Thank you — saved",
     "title": "Today's check-in",
     "intro": "Tell me a little about today. Speak or type — whichever feels easier.",
     "prompts": {
@@ -504,6 +608,7 @@
     "seeWeeks": "See your weeks"
   },
   "epds": {
+    "purpose": "This short, 10-question check asks about the past 7 days. It helps your care team support you. It is not a test result about you.",
     "title": "A few questions about the past 7 days",
     "intro": "These are questions many care teams use. There are no right or wrong answers.",
     "progress": "Question {current} of {total}",
@@ -626,6 +731,28 @@
     "careTeamDesc": "They can see your check-ins and will reach out if needed"
   },
   "privacy": {
+    "preferences": {
+      "notifications": "Notifications",
+      "simulated": "Simulated notifications",
+      "reminders": "Check-in reminders",
+      "careUpdates": "Care team updates",
+      "accessibility": "Accessibility",
+      "largerText": "Larger text",
+      "reduceMotion": "Reduce motion",
+      "profile": "Profile",
+      "name": "Name",
+      "birthDate": "Baby’s birth date",
+      "missing": "Unavailable",
+      "trusted": "Trusted contact",
+      "familyLater": "A trusted person sees only the requests you send them, never your check-ins, journal or care notes.",
+      "revoke": "Remove access",
+      "revokedDemo": "Access removed. It stops immediately.",
+      "consent": "Consent management",
+      "dataSharing": "Data-sharing permissions",
+      "add": "Add a trusted person (demo family account)",
+      "none": "No one has access.",
+      "active": "Has access"
+    },
     "title": "Privacy",
     "voiceStays": "Your voice never leaves this phone.",
     "export": "Download my data",
@@ -638,7 +765,7 @@
     "nothingYet": "Nothing has been sent yet. After your next check-in you'll see exactly what was shared.",
     "lastSent": "Last check-in · {when}",
     "waiting": "waiting to send",
-    "journalText": "Journal text",
+    "journalText": "Check-in text",
     "textNotSent": "None",
     "textScreenedOnly": "Safety-checked, not stored",
     "textStored": "Stored, encrypted",
@@ -925,7 +1052,13 @@
       "noMatchBody": "Try clearing a filter or widening the status.",
       "emptyTitle": "All caught up",
       "emptyBody": "No screening flags need review right now. New flags appear here instantly.",
-      "position": "{i} of {n}"
+      "position": "{i} of {n}",
+      "kind": "Flag type",
+      "anyKind": "All flags",
+      "colReason": "Flag reason",
+      "colTier": "Tier",
+      "colWaiting": "Waiting",
+      "overdue": "overdue {dur}"
     },
     "crisis": {
       "title": "Crisis pathway: safety trigger",
@@ -946,14 +1079,14 @@
       "baselineDays": "{n}-day baseline",
       "none": "No model score yet",
       "noneBody": "Scores appear after a few check-ins, or when the ML service is reachable. Safety triggers work without it.",
-      "disclaimer": "Synthetic-trained prototype, not clinically validated. A screening flag that needs human review, never a diagnosis."
+      "disclaimer": "Synthetic data · not clinically validated. A screening flag for human review."
     },
     "whyPanel": {
       "sub": "plain-language model reasons",
       "none": "No model explanations for the latest score.",
       "raises": "raises",
       "lowers": "lowers",
-      "foot": "Bar length = relative contribution to this score (SHAP). Reasons describe signals, not a clinical judgement."
+      "foot": "Ordered by contribution to this score (SHAP). Reasons describe signals, not a clinical judgement."
     },
     "evidence": {
       "title": "Evidence she chose to share",
@@ -1030,7 +1163,8 @@
         "energy": "Energy",
         "pitch": "Pitch SD",
         "pause": "Pauses",
-        "epds": "EPDS"
+        "epds": "EPDS",
+        "text": "Text"
       }
     },
     "consent": {
@@ -1055,7 +1189,11 @@
       "consent": "Consent",
       "consentOn": "Consented",
       "consentOff": "Not consented",
-      "footer": "Every view and action on this page is written to the hash-chained audit log."
+      "footer": "Every view and action on this page is written to the hash-chained audit log.",
+      "actions": "Actions",
+      "details": "Details",
+      "detailsSub": "consent, EPDS items, shared evidence, audit trail, FHIR",
+      "fhirOpen": "Export FHIR R4 bundle"
     },
     "actionBar": {
       "actingOn": "Acting on",
@@ -1226,6 +1364,46 @@
           "name": "Admin",
           "desc": "Audit log, cohort and fairness monitor"
         }
+      }
+    },
+    "trend": {
+      "title": "Trend",
+      "switcher": "Signal",
+      "signals": {
+        "risk": "Risk",
+        "mood": "Mood",
+        "sleep": "Sleep",
+        "voice": "Voice",
+        "text": "Text"
+      },
+      "units": {
+        "risk": "screening probability",
+        "mood": "mood, 1–5",
+        "sleep": "sleep, 1–5",
+        "pitch": "pitch variability (SD)",
+        "pause": "pause ratio",
+        "text": "language signal"
+      },
+      "baseline": "her baseline {lo}–{hi}",
+      "bandRisk": "Her baseline: first scores, mean ± 1.5 SD",
+      "bandModel": "Her baseline from the drift model (±1 SD)",
+      "bandClient": "Her baseline: first 10 check-ins, mean ± 1.5 SD",
+      "driftOnset": "Drift onset",
+      "changePoint": "Change point",
+      "voice": {
+        "pitch": "Pitch variability",
+        "pause": "Pauses"
+      },
+      "voiceAria": "Voice feature",
+      "viewTable": "View as table",
+      "viewChart": "View chart",
+      "aria": "{signal} over time with her personal baseline band",
+      "empty": {
+        "risk": "No model scores yet.",
+        "mood": "No mood check-ins yet.",
+        "sleep": "No sleep ratings yet.",
+        "voice": "No voice check-ins yet (voice features need her consent).",
+        "text": "No language series yet (needs journal text and the ML drift service)."
       }
     }
   },
@@ -1546,11 +1724,131 @@
       "resetDone": "Demo reset · {n} cohort mothers seeded",
       "resetFailed": "Reset failed. Is the database running?"
     },
-    "resultsBtn": "Results"
+    "resultsBtn": "Results",
+    "alertToast": {
+      "hard_crisis": "Urgent alert → on-call · 15-min deadline",
+      "elevated": "Flag: Elevated → counselor referral",
+      "drift": "Sustained drift flagged",
+      "who": "{name} · replayed through the real escalation path"
+    }
   },
   "notFound": {
     "title": "This page drifted away.",
     "body": "Let's take a breath and head somewhere familiar.",
     "home": "Back to home"
+  },
+  "cine": {
+    "meta": {
+      "title": "MindMom — every mother deserves to be heard",
+      "description": "A thoughtful space for maternal mental well-being, early screening and real human support. Built for India."
+    },
+    "nav": {
+      "why": "Why",
+      "how": "How it works",
+      "privacy": "Privacy",
+      "start": "Get started"
+    },
+    "hero": {
+      "label": "Maternal mental well-being · India",
+      "titleLead": "Every mother deserves to be",
+      "titleEm": "heard",
+      "body": "A thoughtful space for maternal mental well-being, early screening and real human support.",
+      "start": "Get started",
+      "demo": "See the demo",
+      "note": "Screening and support prototype"
+    },
+    "why": {
+      "label": "01 · Why this matters",
+      "titleLead": "The weeks after birth can be",
+      "titleEm": "quiet",
+      "body": "Many mothers struggle silently between visits. Help exists — and it works best when it arrives early.",
+      "source": "Source"
+    },
+    "meet": {
+      "label": "02 · Meet MindMom",
+      "titleLead": "A companion that",
+      "titleEm": "listens",
+      "body": "A minute a day, in English, Hindi or Kannada. It learns what her usual sounds like, notices when the weeks begin to drift, and brings a real person closer."
+    },
+    "companion": {
+      "label": "03 · Companion preview",
+      "title": "Talk or type. It listens without judgement.",
+      "preview": "Preview · scripted conversation",
+      "lines": [
+        "Couldn't sleep again. Everyone says it's normal.",
+        "Broken nights wear anyone down. How have the days felt after nights like that?",
+        "Heavy. I don't feel like myself.",
+        "Thank you for telling me. Would you like your care team to know you're having a hard week?"
+      ]
+    },
+    "how": {
+      "label": "04 · How it works",
+      "titleLead": "Compared only to",
+      "titleEm": "herself",
+      "steps": [
+        {
+          "t": "Check in",
+          "b": "A short voice or text check-in, and a gentle weekly questionnaire."
+        },
+        {
+          "t": "Her own baseline",
+          "b": "Sleep, mood, voice and words are compared with her usual — not with population cut-offs."
+        },
+        {
+          "t": "A person, in time",
+          "b": "When things drift, her care team sees why, in plain words, and reaches out."
+        }
+      ],
+      "note": "The risk model is trained on synthetic data and is not clinically validated."
+    },
+    "roles": {
+      "label": "05 · Everyone around her",
+      "titleLead": "One circle of",
+      "titleEm": "care",
+      "cards": [
+        {
+          "t": "Mother",
+          "b": "Daily check-ins, a listening companion and help in one tap."
+        },
+        {
+          "t": "Doctor / Counselor",
+          "b": "A calm triage queue that explains every flag."
+        },
+        {
+          "t": "ASHA worker",
+          "b": "Assisted check-ins on a shared phone, even offline."
+        },
+        {
+          "t": "Trusted family",
+          "b": "Support requests she chooses to share — nothing more."
+        },
+        {
+          "t": "Admin",
+          "b": "Users, roles and a tamper-evident audit trail."
+        }
+      ]
+    },
+    "privacy": {
+      "label": "06 · Privacy and safety",
+      "titleLead": "Her voice stays",
+      "titleEm": "hers",
+      "points": [
+        "Voice is analysed on her phone. Only numbers ever leave it.",
+        "Crisis support never depends on the AI: one tap to Tele-MANAS 14416 or 112.",
+        "Every data use is a separate switch she can turn off at any time."
+      ]
+    },
+    "start": {
+      "label": "07 · Get started",
+      "titleLead": "Begin with",
+      "titleEm": "a minute",
+      "start": "Get started",
+      "demo": "See the demo"
+    },
+    "footer": {
+      "disclaimer": "MindMom is a screening and support prototype. Please speak with your care team about clinical concerns.",
+      "help": "Need to talk to someone now?",
+      "built": "Code Red ’26 · Unisys PS-10"
+    }
   }
 }

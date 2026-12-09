@@ -4,6 +4,7 @@
  *   BASE_URL=http://localhost:3000 npx playwright test e2e/asha.spec.ts
  */
 import { expect, test } from "@playwright/test";
+import { trackMother } from "./cleanup";
 
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
 test.setTimeout(240_000);
@@ -16,10 +17,11 @@ test("offline assisted check-in queues and syncs", async ({ page, context }) => 
   const name = `Test${Date.now() % 100000}`;
   const consent = { questionnaire: true, textJournal: true, voiceFeatures: true, transcripts: false, wearable: false, shareSnippets: true, research: false, trustedContact: false };
   const enrol = await api.post(`${BASE}/api/mothers`, {
-    data: { displayName: name, locale: "hi", ageBand: "25-29", region: "rural", literacyProxy: "low", deliveryDate: new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), pin: "2468", consent },
+    data: { displayName: name, locale: "hi", ageBand: "25-29", region: "rural", literacyProxy: "low", deliveryDate: new Date(Date.now() - 14 * 864e5).toISOString().slice(0, 10), pin: "2468", consent, enrolledBy: "asha" },
   });
   expect(enrol.status()).toBe(201);
   const { motherId } = await enrol.json();
+  trackMother(motherId);
 
   await page.goto(`${BASE}/asha`, { timeout: 180_000 });
   await page.getByTestId("asha-mother").filter({ hasText: name }).click();

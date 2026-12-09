@@ -1,18 +1,19 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Check, Clock, Languages, MessageCircleHeart, Phone } from "lucide-react";
+import { AnimatePresence, motion, useReducedMotion } from "@/components/motion/lite";
+import { Check, Languages, MessageCircleHeart, Phone } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import * as React from "react";
+import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
 import { EPDS_FORMS } from "@/content/epds";
 import { sendOrQueue } from "@/lib/offline/queue";
 import { HELPLINES } from "@/components/crisis/crisis-support";
-import { Orb } from "@/components/orb/orb";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { FlowHeader } from "./flow-header";
+import { ScreeningHistory } from "./screening-history";
 import { useMom } from "./mom-context";
 import { KEYS, write } from "./store";
 
@@ -29,7 +30,7 @@ export function EpdsFlow() {
   const form = EPDS_FORMS[locale] ?? EPDS_FORMS.en;
   const router = useRouter();
   const reduce = useReducedMotion();
-  const { motherId, refresh } = useMom();
+  const { mother, motherId, refresh } = useMom();
 
   const [stage, setStage] = React.useState<Stage>("intro");
   const [answers, setAnswers] = React.useState<(number | null)[]>(() => Array(10).fill(null));
@@ -42,6 +43,8 @@ export function EpdsFlow() {
   }, []);
 
   const go = (s: Stage, d = 1) => {
+    if (advanceRef.current !== null) window.clearTimeout(advanceRef.current);
+    advanceRef.current = null;
     setDir(d);
     setStage(s);
   };
@@ -82,15 +85,15 @@ export function EpdsFlow() {
         exit: (d: number) => ({ opacity: 0, x: d * -36 }),
       };
 
-  const dots =
+  const progress =
     idx >= 0 && stage !== "done" ? (
-      <div className="flex gap-1.5" role="progressbar" aria-valuemin={1} aria-valuemax={10} aria-valuenow={Math.min(idx + 1, 10)} aria-label={t("progress", { current: Math.min(idx + 1, 10), total: 10 })}>
+      <div className="flex w-28 gap-0.5" role="progressbar" aria-valuemin={1} aria-valuemax={10} aria-valuenow={Math.min(idx + 1, 10)} aria-label={t("progress", { current: Math.min(idx + 1, 10), total: 10 })}>
         {Array.from({ length: 10 }, (_, i) => (
           <span
             key={i}
             className={cn(
-              "h-1.5 rounded-pill transition-all duration-500 ease-out",
-              i === idx ? "w-5 bg-accent" : answers[i] !== null ? "w-1.5 bg-accent/60" : "w-1.5 bg-ink/15",
+              "h-1.5 flex-1 rounded-pill",
+              i === idx || answers[i] !== null ? "bg-accent" : "bg-ink/15",
             )}
           />
         ))}
@@ -107,17 +110,18 @@ export function EpdsFlow() {
   );
 
   const badge = !form.validated && (
-    <span className="inline-flex items-center gap-1.5 rounded-pill bg-honey-soft px-3 py-1.5 text-caption font-semibold text-honey-ink" data-testid="epds-unvalidated">
+    <span className="inline-flex items-center gap-1.5 rounded-pill px-3 py-1.5 text-caption font-medium text-ink-muted ring-1 ring-border" data-testid="epds-unvalidated">
       <Languages aria-hidden className="size-3.5" />
       {t("unvalidated")}
     </span>
   );
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="px-4 py-5 sm:px-0">
+      <GlassPanel className="relative !p-4 sm:!p-6">
       <FlowHeader
         onBack={typeof stage === "number" ? () => go(stage === 0 ? "intro" : stage - 1, -1) : stage === "review" ? () => go(9, -1) : undefined}
-        center={dots}
+        center={progress}
       />
       <AnimatePresence mode="wait" custom={dir} initial={false}>
         <motion.main
@@ -128,21 +132,13 @@ export function EpdsFlow() {
           animate="center"
           exit="exit"
           transition={{ duration: reduce ? 0.1 : 0.34, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+          className="flex flex-col"
         >
           {stage === "intro" && (
             <>
-              <div className="mx-auto mt-2 size-40">
-                <Orb mood="calm" />
-              </div>
-              <p className="mt-4 text-footnote font-semibold uppercase tracking-[0.1em] text-accent">{t("eyebrow")}</p>
-              <h1 className="mt-1 font-display text-large-title text-ink">{t("title")}</h1>
-              <p className="mt-3 text-body text-ink-muted">{t("intro")}</p>
-              <ul className="mt-5 flex flex-col gap-2 text-subhead text-ink">
-                <li className="flex items-center gap-2.5"><Clock aria-hidden className="size-4 text-accent" /> {t("minutes")}</li>
-                <li className="flex items-center gap-2.5"><Check aria-hidden className="size-4 text-accent" /> {t("pastWeek")}</li>
-                <li className="flex items-center gap-2.5"><Check aria-hidden className="size-4 text-accent" /> {t("noScore")}</li>
-              </ul>
+              <MonoLabel as="p" className="mt-5 text-ink-muted">{t("eyebrow")}</MonoLabel>
+              <DisplayTitle size="lg" className="mt-2" lead={t("title")} />
+              <p className="mt-4 text-callout text-ink-muted">{t("purpose")}</p>
               {badge && <div className="mt-5">{badge}</div>}
               <div className="mt-auto pt-8">
                 <Button size="xl" block onClick={() => go(0)} data-testid="epds-start">
@@ -155,8 +151,9 @@ export function EpdsFlow() {
 
           {typeof stage === "number" && (
             <>
-              <p className="mt-6 text-subhead font-medium text-ink-muted">{form.stem}</p>
-              <h1 className="mt-2 font-display text-[1.95rem] leading-[1.14] text-ink" data-testid="epds-question">
+              <MonoLabel as="p" className="mt-5 text-ink-muted">{t("progress", { current: stage + 1, total: 10 })}</MonoLabel>
+              <p className="mt-3 text-callout text-ink-muted">{form.stem}</p>
+              <h1 className="mt-2 font-display text-[2rem] leading-[1.15] text-ink" data-testid="epds-question">
                 {form.items[stage]!.text}
               </h1>
               {badge && <div className="mt-3">{badge}</div>}
@@ -171,8 +168,8 @@ export function EpdsFlow() {
                       aria-checked={sel}
                       onClick={() => choose(stage, o.score)}
                       className={cn(
-                        "flex min-h-[60px] w-full items-center gap-3 rounded-lg px-5 py-3.5 text-left ring-1 transition-[background-color,box-shadow,transform] duration-200 active:scale-[0.985]",
-                        sel ? "bg-ink text-ink-inverse ring-ink" : "bg-surface-raised text-ink ring-border/70 hover:ring-border-strong",
+                        "flex min-h-[60px] w-full items-center gap-3 rounded-lg px-5 py-3.5 text-left ring-1 transition-[background-color,box-shadow] duration-150",
+                        sel ? "bg-ink text-ink-inverse ring-ink" : "bg-surface-raised text-ink ring-border hover:ring-border-strong",
                       )}
                     >
                       <span className="flex-1 text-callout font-medium">{o.label}</span>
@@ -183,18 +180,14 @@ export function EpdsFlow() {
                   );
                 })}
               </div>
-              <p className="mt-auto pt-8 text-center text-footnote text-ink-muted">{t("progress", { current: stage + 1, total: 10 })}</p>
               {footnote}
             </>
           )}
 
           {(stage === "review" || stage === "saving") && (
             <>
-              <div className="mx-auto mt-4 size-36">
-                <Orb mood={stage === "saving" ? "loading" : "calm"} />
-              </div>
-              <h1 className="mt-4 text-center font-display text-large-title text-ink">{t("reviewTitle")}</h1>
-              <p className="mx-auto mt-2 max-w-sm text-center text-body text-ink-muted">{t("reviewBody")}</p>
+              <DisplayTitle size="md" className="mt-6 text-center normal-case !leading-tight" lead={t("reviewTitle")} />
+              <p className="mx-auto mt-3 max-w-sm text-center text-callout text-ink-muted">{t("reviewBody")}</p>
               <div className="mt-auto flex flex-col gap-2 pt-8">
                 <Button size="xl" block loading={stage === "saving"} onClick={() => void submit()} data-testid="epds-submit">
                   {t("submit")}
@@ -208,29 +201,26 @@ export function EpdsFlow() {
 
           {stage === "done" && (
             <>
-              <div className="mx-auto mt-4 size-[min(64vw,260px)]">
-                <Orb mood="success" />
-              </div>
-              <h1 className="mt-4 text-center font-display text-[2.3rem] leading-[1.06] text-ink" data-testid="epds-done">
+              <h1 className="mt-16 text-center font-display text-[2rem] leading-[1.15] text-ink" data-testid="epds-done">
                 {t("doneTitle")}
               </h1>
-              <p className="mx-auto mt-3 max-w-sm text-center text-body text-ink-muted">{t("doneBody")}</p>
-              {queued && <p className="mx-auto mt-4 rounded-pill bg-honey-soft px-4 py-2 text-footnote text-honey-ink">{t("queued")}</p>}
-              <h2 className="mt-8 text-footnote font-semibold uppercase tracking-[0.08em] text-ink-muted">{t("resourcesTitle")}</h2>
-              <ul className="mt-3 flex flex-col divide-y divide-border/70 overflow-hidden rounded-xl bg-surface-raised ring-1 ring-border/60">
+              <p className="mx-auto mt-3 max-w-sm text-center text-callout text-ink-muted">{t("doneBody")}</p>
+              {queued && <p className="mx-auto mt-4 text-center text-callout text-ink-muted">{t("queued")}</p>}
+              <h2 className="mt-12 text-callout text-ink-muted">{t("resourcesTitle")}</h2>
+              <ul className="mt-2 flex flex-col divide-y divide-border border-y border-border">
                 <li>
-                  <a href={`tel:${HELPLINES.teleManas.tel}`} className="flex min-h-14 items-center gap-3 px-4 py-3 active:bg-ink/5">
-                    <span className="grid size-8 place-items-center rounded-[9px] bg-lilac-soft text-lilac-ink"><Phone className="size-[18px]" /></span>
+                  <a href={`tel:${HELPLINES.teleManas.tel}`} className="flex min-h-14 items-center gap-3 py-3 active:opacity-70">
+                    <Phone aria-hidden className="size-5 text-ink-muted" />
                     <span className="flex-1">
                       <span className="block text-callout text-ink">{t("teleManas")}</span>
-                      <span className="block text-footnote text-ink-muted">{t("teleManasDesc")}</span>
+                      <span className="block text-callout text-ink-muted">{t("teleManasDesc")}</span>
                     </span>
-                    <span className="text-subhead font-semibold text-accent tabular">{HELPLINES.teleManas.display}</span>
+                    <span className="text-callout font-medium text-ink tabular">{HELPLINES.teleManas.display}</span>
                   </a>
                 </li>
                 <li>
-                  <Link href="/mom/chat" className="flex min-h-14 items-center gap-3 px-4 py-3 active:bg-ink/5">
-                    <span className="grid size-8 place-items-center rounded-[9px] bg-sage-soft text-sage-ink"><MessageCircleHeart className="size-[18px]" /></span>
+                  <Link href="/mom/chat" className="flex min-h-14 items-center gap-3 py-3 active:opacity-70">
+                    <MessageCircleHeart aria-hidden className="size-5 text-ink-muted" />
                     <span className="flex-1 text-callout text-ink">{t("saathi")}</span>
                   </Link>
                 </li>
@@ -244,6 +234,8 @@ export function EpdsFlow() {
           )}
         </motion.main>
       </AnimatePresence>
+      </GlassPanel>
+      {(stage === "intro" || stage === "done") && <ScreeningHistory lastEpdsAt={mother?.lastEpdsAt} />}
     </div>
   );
 }

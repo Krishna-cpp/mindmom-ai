@@ -57,7 +57,7 @@
   /* type families (next/font variables set on <html>) */
   --font-sans: var(--font-ui), var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, "Noto Sans", sans-serif;
   --font-display: var(--font-serif), var(--font-deva), var(--font-knda), "Iowan Old Style", Georgia, serif;
-  --font-mono: var(--font-code), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-mono: var(--font-code, ui-monospace), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* type scale — iOS-flavoured names; display sizes are fluid */
   --text-display-2xl: clamp(3.25rem, 1.6rem + 8.4vw, 10.5rem);
@@ -110,63 +110,6 @@
   --ease-in-out: var(--mm-ease-in-out);
   --ease-spring: var(--mm-ease-spring);
 
-  --animate-breathe: mm-breathe var(--mm-dur-breath) var(--mm-ease-breath) infinite;
-  --animate-shimmer: mm-shimmer 1.8s linear infinite;
-  --animate-blob: mm-blob 14s var(--mm-ease-breath) infinite;
-}
-
-@keyframes mm-breathe {
-  0%, 100% { transform: scale(0.94); }
-  40% { transform: scale(1.02); }
-}
-@keyframes mm-shimmer {
-  from { background-position: 150% 0; }
-  to { background-position: -50% 0; }
-}
-@keyframes mm-blob {
-  0%, 100% { border-radius: 47% 53% 52% 48% / 50% 46% 54% 50%; rotate: 0deg; }
-  33% { border-radius: 54% 46% 44% 56% / 46% 55% 45% 54%; }
-  66% { border-radius: 45% 55% 56% 44% / 55% 45% 55% 45%; rotate: 120deg; }
-}
-@keyframes mm-spin { to { rotate: 360deg; } }
-@keyframes mm-rise {
-  from { transform: translateY(108%) rotate(3deg); }
-  to { transform: none; }
-}
-@keyframes mm-fade-up {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes mm-orbit { to { transform: rotate(360deg); } }
-@keyframes mm-counter-orbit { to { transform: rotate(-360deg); } }
-@keyframes mm-wave {
-  0%, 100% { transform: scaleY(0.25); }
-  50% { transform: scaleY(1); }
-}
-@keyframes mm-pulse-dot {
-  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--mm-accent) 45%, transparent); }
-  60% { box-shadow: 0 0 0 7px transparent; }
-}
-
-/* Landing word-rise (CSS only — no flash before hydration) */
-.mm-rise-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0 0.06em 0.12em 0;
-  margin: 0 -0.06em -0.12em 0;
-}
-.mm-rise {
-  display: inline-block;
-  animation: mm-rise 1.15s var(--mm-ease-out) both;
-  animation-delay: calc(var(--d, 0s) + var(--i, 0) * 55ms + 120ms);
-}
-.mm-fade-up {
-  animation: mm-fade-up 1s var(--mm-ease-out) both;
-  animation-delay: var(--d, 0s);
-}
-@media (prefers-reduced-motion: reduce) {
-  .mm-rise, .mm-fade-up { animation: none !important; transform: none !important; opacity: 1 !important; }
 }
 
 /* ---------------------------------------------------------------------------
@@ -236,9 +179,7 @@
   }
   .tap { min-height: var(--mm-tap); min-width: var(--mm-tap); }
   .skeleton-shimmer {
-    background: linear-gradient(90deg, transparent 0%, color-mix(in oklab, var(--mm-ink) 6%, transparent) 50%, transparent 100%) var(--mm-surface-sunken);
-    background-size: 200% 100%;
-    animation: var(--animate-shimmer);
+    background: var(--mm-surface-sunken);
   }
   .italic-display {
     font-family: var(--font-display);
@@ -246,13 +187,6 @@
     font-weight: 400;
   }
 }
-
-/* Lenis (landing only) */
-html.lenis, html.lenis body { height: auto; }
-.lenis.lenis-smooth { scroll-behavior: auto !important; }
-.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
-.lenis.lenis-stopped { overflow: hidden; }
-
 
 /* Sonner theming */
 [data-sonner-toaster] {
@@ -270,3 +204,107 @@ html.lenis, html.lenis body { height: auto; }
     scroll-behavior: auto !important;
   }
 }
+
+html.mm-larger-text { font-size: 112.5%; }
+html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-motion *::after {
+  animation-duration: 1ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 1ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---- Redesign: restrained motion + soft circle ---------------------------------- */
+.mm-enter { animation: mm-enter 180ms ease-out both; }
+/* transform only: an opacity-0 start hides the LCP element from Chrome (NO_LCP) */
+@keyframes mm-enter { from { transform: translateY(6px); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .mm-enter { animation: none; } }
+.mm-soft-circle { background: radial-gradient(circle at 35% 30%, #f3c9b4 0%, #d98a6c 55%, #c47358 100%); }
+
+/* ---- Cinematic identity (docs/REDESIGN_PLAN.md §2) -------------------------------------------------------- */
+.mm-glass {
+  background: var(--mm-glass);
+  border: 1px solid var(--mm-glass-border);
+  box-shadow: var(--mm-shadow-md);
+  /* No backdrop-filter: every backdrop is now a static photo or a solid colour, so a live blur adds little and costs
+     a lot (large blurred layers stalled the first frame by ~1.2 s on the GPU in Lighthouse's software-rendered runs). */
+}
+.mm-glass-glow { box-shadow: 0 0 0 1px #aa96d559, 0 0 32px -6px #aa96d58c, var(--mm-shadow-md); }
+/* ---- Motion system (landing + mother app only; staff, ASHA, family, admin and crisis surfaces stay still) -----
+   One shared easing curve for every entrance. Anything that starts hidden is gated by html.mm-motion, which an
+   inline script sets only when prefers-reduced-motion is off (and only on landing / mother pages), so no-JS and
+   reduced-motion visitors always see content immediately. Help / crisis UI never carries these classes. */
+:root { --mm-ease: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* fade-up on scroll (IntersectionObserver adds .mm-in: components/cinematic/reveal-observer.tsx) */
+.mm-reveal { transition: opacity 900ms var(--mm-ease), transform 900ms var(--mm-ease); transition-delay: calc(var(--d, 0) * 1ms); }
+.mm-motion [data-mm-motion] .mm-reveal:not(.mm-in) { opacity: 0; transform: translateY(32px); }
+
+/* word-by-word headline reveal through a mask (60 ms stagger per word) */
+.mm-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.mm-w > span { display: inline-block; }
+.mm-motion [data-mm-motion] .mm-words:not(.mm-in) .mm-w > span { transform: translateY(110%) rotate(4deg); }
+.mm-motion [data-mm-motion] .mm-words.mm-in .mm-w > span { animation: mm-word 900ms var(--mm-ease) both; animation-delay: calc(var(--i) * 60ms); }
+/* the hero headline reveals on load (no observer needed; it is above the fold) */
+.mm-motion [data-mm-motion] .mm-words-load .mm-w > span { animation: mm-word 900ms var(--mm-ease) both; animation-delay: calc(120ms + var(--i) * 60ms); }
+@keyframes mm-word { from { transform: translateY(110%) rotate(4deg); } to { transform: none; } }
+
+/* calm entrance for mother-app cards on mount (transform + near-zero opacity, never opacity 0: keeps LCP) */
+.mm-motion [data-mm-motion] .mm-rise { animation: mm-rise 700ms var(--mm-ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes mm-rise { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* underline that draws in from the left on hover */
+.mm-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 1px; transition: background-size 500ms var(--mm-ease); text-decoration: none; }
+.mm-underline:hover, .mm-underline:focus-visible { background-size: 100% 1px; }
+.mm-underline-static { background-size: 100% 1px; }
+
+/* film grain for dark stage panels (content inside needs `relative z-[2]`) */
+.mm-grain { position: relative; isolation: isolate; }
+.mm-grain::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* landing scroll progress (CSS scroll timeline; hidden where unsupported) */
+.mm-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #8f6bff, #c9b2ff, #ffb35c); display: none; }
+@supports (animation-timeline: scroll()) { .mm-progress { display: block; animation: mm-progress linear both; animation-timeline: scroll(root); } }
+@keyframes mm-progress { to { transform: scaleX(1); } }
+
+/* header that hides on scroll down and returns on scroll up */
+.mm-header { transition: transform 350ms var(--mm-ease), background-color 350ms var(--mm-ease); }
+.mm-header[data-hidden="true"] { transform: translateY(-110%); }
+
+/* 3D tilt + glare and magnetic buttons (pointer-driven, set from components/cinematic/fx.tsx) */
+.mm-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry2, 0deg)); transition: transform 400ms var(--mm-ease); transform-style: preserve-3d; }
+.mm-tilt[data-active="true"] { transition-duration: 120ms; }
+.mm-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: soft-light; transition: opacity 400ms var(--mm-ease);
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.55), rgba(255,255,255,0) 55%); }
+.mm-tilt[data-active="true"] .mm-glare { opacity: 1; }
+.mm-magnetic { display: inline-block; transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); transition: transform 450ms var(--mm-ease); }
+.mm-magnetic[data-active="true"] { transition-duration: 150ms; }
+
+/* skeleton shimmer (mother app) */
+.mm-motion [data-mm-motion] .skeleton-shimmer { background: linear-gradient(90deg, var(--mm-surface-sunken) 0%, color-mix(in srgb, var(--mm-surface-sunken) 40%, white) 45%, var(--mm-surface-sunken) 80%); background-size: 200% 100%; animation: mm-shimmer 1.4s ease-in-out infinite; }
+@keyframes mm-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+.mm-parallax { animation: mm-parallax linear both; animation-timeline: view(); }
+@keyframes mm-parallax { from { transform: translateY(6%); } to { transform: translateY(-6%); } }
+.mm-drift { animation: mm-drift 24s ease-in-out infinite alternate; }
+@keyframes mm-drift { from { transform: translate3d(-1.5%, 0, 0); } to { transform: translate3d(1.5%, -1%, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .mm-reveal, .mm-words .mm-w > span, .mm-words-load .mm-w > span, .mm-rise { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .mm-parallax, .mm-drift, .mm-progress, .skeleton-shimmer { animation: none !important; }
+  .mm-underline, .mm-header, .mm-tilt, .mm-magnetic { transition: none !important; }
+  .mm-tilt, .mm-magnetic { transform: none !important; }
+}
+/* Layer reserved for safety UI: help-now and crisis controls always sit above scenes and docks. */
+.mm-safety-layer { position: relative; z-index: 60; }
+/* Dock */
+.mm-dock-btn { display: flex; min-height: 44px; min-width: 44px; flex: 1 1 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: 16px; padding: 4px 10px; color: var(--mm-ink-muted); transition: background-color 150ms ease, color 150ms ease; }
+.mm-dock-btn:hover { color: var(--mm-ink); background: var(--mm-accent-soft); }
+.mm-dock-active { color: var(--mm-ink); background: var(--mm-accent-soft); }
+.mm-dock-label { font-size: 11px; font-weight: 500; line-height: 1; }
+@media (min-width: 640px) { .mm-dock-btn { flex-direction: row; gap: 8px; flex: 0 0 auto; padding: 8px 14px; } .mm-dock-label { font-size: 13px; } }
+.mm-menu-item { display: flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 12px; padding: 0 12px; font-size: 14px; }
+.mm-menu-item:hover { background: var(--mm-accent-soft); }
+.mm-input { min-height: 48px; border-radius: 14px; border: 1px solid var(--mm-border); background: var(--mm-surface-raised); padding: 0 14px; font-size: 16px; color: var(--mm-ink); transition: border-color 150ms ease; }
+.mm-input:focus-visible { outline: 2px solid var(--mm-focus); outline-offset: 1px; }
+.mm-input[aria-invalid="true"] { border-color: var(--mm-destructive-soft-ink); }
