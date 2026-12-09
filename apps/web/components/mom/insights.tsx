@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { listAppointments, type AppointmentItem } from "@/lib/services/support";
 import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
@@ -20,6 +21,8 @@ export function Insights({ mother }: { mother: MotherView }) {
   const tc = useTranslations("checkin");
   const format = useFormatter();
   const [metric, setMetric] = useState<Metric>("mood");
+  const [appts, setAppts] = useState<AppointmentItem[]>([]);
+  useEffect(() => void listAppointments().then(setAppts).catch(() => setAppts([])), []);
   const now = new Date();
   const words = {
     mood: [tc("mood.veryLow"), tc("mood.low"), tc("mood.okay"), tc("mood.good"), tc("mood.great")],
@@ -62,7 +65,18 @@ export function Insights({ mother }: { mother: MotherView }) {
         <ScreeningHistory lastEpdsAt={mother.lastEpdsAt} />
         <GlassCard as="section" className="mt-3 !p-4 sm:!p-6">
           <MonoLabel as="h2">{t("appointments")}</MonoLabel>
-          <p className="mt-2 font-medium">{t("noAppointments")}</p>
+          {appts.length === 0 ? (
+            <p className="mt-2 font-medium">{t("noAppointments")}</p>
+          ) : (
+            <ul className="mt-2 space-y-1">
+              {appts.map((a) => (
+                <li key={a.id} className="font-medium">
+                  <time dateTime={a.at}>{format.dateTime(new Date(a.at), { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</time>
+                  <span className="text-ink-muted"> · {a.kind === "call" ? t("appointmentCall") : t("appointmentVisit")}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           <p className="mt-1 text-sm text-ink-muted">{t("appointmentSource")}</p>
         </GlassCard>
       </div>

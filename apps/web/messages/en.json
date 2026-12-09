@@ -249,12 +249,20 @@
       "demo": "Demo: no message sent",
       "demoLabel": "Demo",
       "message": "Optional message",
-      "send": "Send demo request",
+      "send": "Send",
       "requests": {
         "family": "Trusted family member",
         "callback": "Request a clinician callback",
         "asha": "Contact my ASHA worker"
-      }
+      },
+      "sent": {
+        "family": "Sent. Your trusted person will see it.",
+        "callback": "Sent. Your care team will call you back.",
+        "asha": "Sent. Your ASHA worker will see it."
+      },
+      "noFamily": "Add a trusted person in Privacy & settings first.",
+      "noAsha": "No ASHA worker is linked to you yet.",
+      "failed": "Couldn't send. Please try again."
     },
     "mood": {
       "title": "Mood check-in",
@@ -286,9 +294,11 @@
       "noScreenings": "No weekly reflections yet.",
       "appointments": "Upcoming appointments",
       "noAppointments": "No appointments yet",
-      "appointmentSource": "Coming from your care team.",
+      "appointmentSource": "Scheduled by your care team.",
       "noEntry": "No check-in",
-      "chartKeys": "Use the left and right arrow keys to read each day."
+      "chartKeys": "Use the left and right arrow keys to read each day.",
+      "appointmentCall": "Phone call",
+      "appointmentVisit": "Visit"
     },
     "onboarding": {
       "welcomeTitle": "Hi. I'm here for the <em>in-between</em> days.",
@@ -734,11 +744,14 @@
       "birthDate": "Baby’s birth date",
       "missing": "Unavailable",
       "trusted": "Trusted contact",
-      "familyLater": "Family access arrives with the family app.",
-      "revoke": "Revoke (demo)",
-      "revokedDemo": "Demo: revocation recorded on this device.",
+      "familyLater": "A trusted person sees only the requests you send them, never your check-ins, journal or care notes.",
+      "revoke": "Remove access",
+      "revokedDemo": "Access removed. It stops immediately.",
       "consent": "Consent management",
-      "dataSharing": "Data-sharing permissions"
+      "dataSharing": "Data-sharing permissions",
+      "add": "Add a trusted person (demo family account)",
+      "none": "No one has access.",
+      "active": "Has access"
     },
     "title": "Privacy",
     "voiceStays": "Your voice never leaves this phone.",

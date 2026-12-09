@@ -302,6 +302,9 @@ export function DemoRoom() {
         <Button variant="ghost" size="sm" onClick={() => void doReset()} disabled={!!reset} data-testid="demo-reset">
           {t("reset")}
         </Button>
+        <a href="/signin#demo" className="inline-flex min-h-8 items-center rounded-md px-2.5 text-[13px] text-ink-muted hover:text-ink" data-testid="demo-roles">
+          Enter a role ↗
+        </a>
       </header>
 
       {/* ---------- phone (left) · console (right) ---------- */}

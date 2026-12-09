@@ -1,4 +1,5 @@
 "use client";
+import { CarePlan } from "./care-plan";
 
 import { Check, ChevronRight, FileJson, Maximize2, Minus, X } from "lucide-react";
 import Link from "next/link";
@@ -162,6 +163,10 @@ export function MotherDetail({
 
             <Section title={tr("detail.actions")}>
               <ActionBar alerts={d.alerts} focusAlertId={focusAlertId} canAct={perms.act} onDone={refetchAll} compact={panel} />
+            </Section>
+
+            <Section title="Care plan">
+              <CarePlan motherId={motherId} alertId={focusAlertId} canAct={perms.act} />
             </Section>
 
             {/* ---- everything else, one disclosure, collapsed by default ---- */}

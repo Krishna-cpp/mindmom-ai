@@ -4,6 +4,7 @@ import type { AlertKind } from "@mindmom/shared";
 import {
   Activity,
   BarChart3,
+  CalendarDays,
   Command as CommandIcon,
   Inbox,
   Keyboard,
@@ -179,6 +180,7 @@ function ShellInner({ session, children }: { session: Session & { role: StaffRol
   const nav = [
     perms.queue && { href: "/clinic", label: t("nav.queue"), icon: Inbox, keys: ["G", "Q"], count: activeCount, urgent: crisisCount },
     perms.mothers && { href: "/clinic/mothers", label: t("nav.mothers"), icon: Users, keys: ["G", "M"] },
+    perms.act && { href: "/clinic/appointments", label: "Appointments", icon: CalendarDays, keys: ["G", "P"] },
     perms.cohort && { href: "/clinic/cohort", label: t("nav.cohort"), icon: BarChart3, keys: ["G", "C"] },
     perms.audit && { href: "/clinic/audit", label: t("nav.audit"), icon: ShieldCheck, keys: ["G", "A"] },
   ].filter(Boolean) as Array<{ href: string; label: string; icon: typeof Inbox; keys: string[]; count?: number; urgent?: number }>;

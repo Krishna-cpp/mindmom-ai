@@ -39,16 +39,11 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
   - Privacy settings preserve real consent, the upload details panel, and real data deletion. Accessibility preferences are stored on-device.
   - First-load JS in kB: garden 179, wellness 179, journal 184, support 176, privacy 189. Vitest 174/174 and mother E2E 1/1.
 
+- [x] Step 4 + 5, care coordination and workflows (Claude):
+  - Backend: FamilyLink (mother-granted, revocable, immediate), SupportRequest (crisis-screened), FollowUpTask (clinician → her ASHA), Appointment. All in `lib/care.ts`, audit-logged, unit-tested (`lib/__tests__/care.test.ts`).
+  - Family role holds zero RBAC permissions and gets 403 on alerts, mothers, drift, follow-ups, appointments and audit (unit + E2E).
+  - UI: mother support requests and trusted contacts are now real; Insights shows real appointments; clinician Care plan (assign ASHA, schedule) and `/clinic/appointments` (week calendar + list); ASHA Tasks; `/family`; `/admin`; demo room "Enter a role" link.
+  - `e2e/workflows.spec.ts`: workflows 1–3 pass, plus mom/asha/clinic/demo specs (7/7). vitest 183/183, lint 0 errors.
+
 ## Pending (in order)
-4. Clinician, ASHA, family (+ backend), admin, demo room
-5. Workflows 1–3 with E2E specs
-6. Quality pass: screenshots ×2, lint, tsc, all tests, build, Lighthouse, deck rebuild
-
-## Decisions
-- ScrollCraft skill is not installed, so we use native CSS scroll-driven animations with an IntersectionObserver fallback.
-- The 4th reference (orb) is missing, so the orb is built from the written description.
-- The shared scene is raw WebGL2 points, not three.js (bundle budget).
-- Fonts: Instrument Serif, Inter, Geist Mono and Noto Sans (Deva + Knda): 4 families.
-
-## Exact next step
-4: backend additions (family link, support requests, ASHA follow-ups, appointments) + clinician console restyle
+6. Quality pass: Lighthouse before/after, screenshots ×2, docs/FEATURE_STATUS.md, docs/INTEGRATION.md, docs/API_CONTRACTS.md, deck screenshot recapture + `deck/build_deck.py`.

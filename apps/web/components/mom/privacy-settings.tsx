@@ -1,7 +1,8 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { linkFamily, listFamilyLinks, revokeFamily, type FamilyLinkItem } from "@/lib/services/support";
 import { GlassCard, MonoLabel } from "@/components/cinematic/glass";
 import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
 import { Button } from "@/components/ui/button";
@@ -53,12 +54,7 @@ export function PrivacySettings() {
           </div>
         </dl>
       </GlassCard>
-      <GlassCard as="section" className="!p-4 sm:!p-6">
-        <MonoLabel as="h2">{ts("trusted")}</MonoLabel>
-        <p className="mt-2 text-sm text-ink-muted">{ts("familyLater")}</p>
-        <Button variant="outline" className="mt-3" disabled={settings.revokedContact} onClick={() => update("revokedContact", true)}>{ts("revoke")}</Button>
-        {settings.revokedContact && <p role="status" className="mt-2 text-sm text-ink-muted">{ts("revokedDemo")}</p>}
-      </GlassCard>
+      <TrustedContacts />
     </>
   );
 }
@@ -69,5 +65,45 @@ function SettingSwitch({ label, checked, onChange }: { label: string; checked: b
       <span>{label}</span>
       <Switch checked={checked} onCheckedChange={onChange} />
     </label>
+  );
+}
+
+/** Trusted family access (REAL: /api/family/links). Granted and revoked only by her; revocation is immediate. */
+function TrustedContacts() {
+  const ts = useTranslations("privacy.preferences");
+  const [links, setLinks] = useState<FamilyLinkItem[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState("");
+  const load = () => listFamilyLinks().then(setLinks).catch(() => setLinks([]));
+  useEffect(() => void load(), []);
+  const active = links?.filter((l) => l.active) ?? [];
+  async function run(fn: () => Promise<unknown>, msg = "") {
+    setBusy(true);
+    try {
+      await fn();
+      setNote(msg);
+      await load();
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <GlassCard as="section" className="!p-4 sm:!p-6" data-testid="trusted-contacts">
+      <MonoLabel as="h2">{ts("trusted")}</MonoLabel>
+      <p className="mt-2 text-sm text-ink-muted">{ts("familyLater")}</p>
+      {links && active.length === 0 && <p className="mt-3 text-sm">{ts("none")}</p>}
+      <ul className="mt-2">
+        {active.map((l) => (
+          <li key={l.id} className="flex min-h-12 items-center justify-between gap-3 border-b border-border py-2 text-sm last:border-0">
+            <span>{l.name} <span className="text-ink-muted">· {ts("active")}</span></span>
+            <Button variant="outline" size="sm" disabled={busy} onClick={() => run(() => revokeFamily(l.id), ts("revokedDemo"))}>{ts("revoke")}</Button>
+          </li>
+        ))}
+      </ul>
+      {links && active.length === 0 && (
+        <Button variant="outline" className="mt-3" disabled={busy} onClick={() => run(() => linkFamily())}>{ts("add")}</Button>
+      )}
+      {note && <p role="status" className="mt-2 text-sm text-ink-muted">{note}</p>}
+    </GlassCard>
   );
 }

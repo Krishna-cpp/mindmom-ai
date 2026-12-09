@@ -1,4 +1,5 @@
 "use client";
+import { AshaTasks } from "./tasks";
 
 import { BatteryFull, BatteryLow, BatteryMedium, ChevronLeft, ClipboardList, CloudOff, Delete, HeartHandshake, Lock, Moon, Phone, Plus, RefreshCw, Siren, Smile, Volume2, Wifi } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -125,6 +126,7 @@ export function AshaApp() {
             onEnrol={() => setScreen({ k: "enrol" })}
           />
         )}
+        {screen.k === "home" && <AshaTasks online={online} />}
         {screen.k === "enrol" && <Enrol online={online} onBack={() => setScreen({ k: "home" })} onDone={async () => (await loadMothers(), setScreen({ k: "home" }))} />}
         {screen.k === "pin" && <PinUnlock m={screen.m} online={online} onBack={() => setScreen({ k: "home" })} onOk={() => setScreen({ k: "mother", m: screen.m })} />}
         {screen.k === "mother" && <MotherHome m={screen.m} go={setScreen} />}
