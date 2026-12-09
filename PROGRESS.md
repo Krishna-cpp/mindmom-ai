@@ -46,4 +46,4 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
   - `e2e/workflows.spec.ts`: workflows 1–3 pass, plus mom/asha/clinic/demo specs (7/7). vitest 183/183, lint 0 errors.
 
 ## Pending (in order)
-6. Quality pass: Lighthouse before/after, screenshots ×2, docs/FEATURE_STATUS.md, docs/INTEGRATION.md, docs/API_CONTRACTS.md, deck screenshot recapture + `deck/build_deck.py`.
+6. Overnight quality pass. The clinic reset now shows 2 crisis, 6 elevated and 10 watch alerts. The screenshot is `docs/visual-compare/v3/clinic-reset-queue.png`. Next are the orb, integration and feature documentation, deck recapture, and deployment verification.

@@ -442,7 +442,9 @@ function QueueRow({
       <span aria-hidden className={cn("absolute inset-y-0 left-0 w-[2px]", selected ? "bg-accent" : "bg-transparent")} />
       <div className="flex min-w-0 items-baseline gap-2">
         <span className="truncate font-medium text-ink">{a.mother.name}</span>
-        <span className="truncate font-mono text-[12px] text-ink-subtle">{a.mother.pseudoId.replace(/^mm_/, "")}</span>
+        {!a.mother.pseudoId.startsWith("mm_cohort") && (
+          <span className="truncate font-mono text-[12px] text-ink-subtle">{a.mother.pseudoId.replace(/^mm_/, "")}</span>
+        )}
       </div>
       <span className="truncate text-ink-muted">{triggerSummary(a, t)}</span>
       <span className={cn(crisis && "[&>span]:bg-tier-urgent [&>span]:font-semibold [&>span]:!text-[#1c0f0a]")} data-crisis={crisis || undefined}>
