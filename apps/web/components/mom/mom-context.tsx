@@ -7,6 +7,7 @@
  */
 import * as React from "react";
 import { flush, onQueueChange } from "@/lib/offline/queue";
+import { getSession } from "@/lib/services/auth";
 import { getMotherId, KEYS, read, setMotherId, write, type MotherView } from "./store";
 
 type Status = "loading" | "none" | "ready" | "error";
@@ -80,12 +81,17 @@ export function MomProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   React.useEffect(() => {
-    const id = getMotherId();
+    let active = true;
     setDiscreetState(read<boolean>(KEYS.discreet, false));
     setOnline(typeof navigator === "undefined" ? true : navigator.onLine);
-    if (!id) {
-      setStatus("none");
-    } else {
+    async function restore() {
+      const session = await getSession().catch(() => null);
+      if (!active) return;
+      const id = (session?.role === "mother" ? session.motherId : null) ?? getMotherId();
+      if (!id) {
+        setStatus("none");
+        return;
+      }
       setId(id);
       const cached = read<MotherView | null>(KEYS.cache, null);
       if (cached && cached.id === id) {
@@ -94,6 +100,7 @@ export function MomProvider({ children }: { children: React.ReactNode }) {
       }
       void load(id);
     }
+    void restore();
     const off = onQueueChange(setPending);
     const up = () => {
       setOnline(true);
@@ -104,6 +111,7 @@ export function MomProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("offline", down);
     void flush().catch(() => 0);
     return () => {
+      active = false;
       off();
       window.removeEventListener("online", up);
       window.removeEventListener("offline", down);

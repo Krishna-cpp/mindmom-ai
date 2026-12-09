@@ -252,7 +252,7 @@ export function Privacy() {
       <div className="mx-4 mt-10 rounded-xl bg-surface p-5 ring-1 ring-border/70">
         <h2 className="text-headline font-semibold text-ink">{t("deleteTitle")}</h2>
         <p className="mt-1 text-subhead text-ink-muted">{t("deleteIntro")}</p>
-        <Button variant="destructive-soft" size="lg" block className="mt-4" leadingIcon={<Trash2 />} onClick={() => setDelOpen(true)} data-testid="delete-open">
+        <Button variant="outline" size="lg" block className="mt-4" leadingIcon={<Trash2 />} onClick={() => setDelOpen(true)} data-testid="delete-open">
           {t("delete")}
         </Button>
       </div>
@@ -267,7 +267,7 @@ export function Privacy() {
         description={t("deleteSheetBody")}
         footer={
           <div className="flex flex-col gap-2 pb-2">
-            <Button variant="destructive-soft" size="lg" block loading={deleting} onClick={() => void erase()} data-testid="delete-confirm">
+            <Button variant="primary" size="lg" block loading={deleting} onClick={() => void erase()} data-testid="delete-confirm">
               {t("deleteConfirm")}
             </Button>
             <Button variant="ghost" size="lg" block onClick={() => setDelOpen(false)} disabled={deleting}>

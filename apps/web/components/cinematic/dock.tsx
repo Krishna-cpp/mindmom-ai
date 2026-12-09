@@ -8,8 +8,8 @@ import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Activity, Bell, BookOpen, CalendarDays, ClipboardList, Flower2, HandHeart, Heart, Home, LayoutGrid, LifeBuoy, LogOut,
-  MessageCircle, Settings, Shield, Sparkles, UserCog, Users, Wind,
+  Activity, Bell, CalendarDays, ClipboardList, HandHeart, Heart, Home, LayoutGrid, LifeBuoy, LogOut,
+  Settings, Shield, Sparkles, UserCog, Users,
 } from "lucide-react";
 import { cn } from "../ui/cn";
 
@@ -22,15 +22,10 @@ const ITEMS: Record<DockRole, { main: Item[]; more?: Item[] }> = {
       { href: "/mom", label: "Home", icon: Home },
       { href: "/mom/companion", label: "Companion", icon: Sparkles },
       { href: "/mom/checkin", label: "Check-in", icon: Heart },
-      { href: "/mom/insights", label: "Insights", icon: Activity },
+      { href: "/mom/weeks", label: "Your week", icon: Activity },
     ],
     more: [
-      { href: "/mom/mood", label: "Mood", icon: Heart },
       { href: "/mom/epds", label: "Weekly screening", icon: ClipboardList },
-      { href: "/mom/garden", label: "Wellness garden", icon: Flower2 },
-      { href: "/mom/wellness", label: "Wellness hub", icon: Wind },
-      { href: "/mom/journal", label: "Journal", icon: BookOpen },
-      { href: "/mom/support", label: "Talk to someone", icon: MessageCircle },
       { href: "/mom/privacy", label: "Privacy & settings", icon: Settings },
     ],
   },
@@ -61,7 +56,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
   const [menuOpen, setMenuOpen] = React.useState(false);
   const { main, more = [] } = ITEMS[role];
   const showHelp = role === "mother" || role === "asha";
-  const helpHref = role === "mother" && motherId ? `/crisis?from=button&m=${motherId}` : "/crisis";
+  const helpHref = role === "mother" ? `/crisis?from=button${motherId ? `&m=${encodeURIComponent(motherId)}` : ""}` : "/crisis";
   const active = (href: string) => (href === "/mom" || href === "/clinic" || href === "/admin" ? path === href : path?.startsWith(href));
 
   const logout = async () => {
@@ -74,7 +69,8 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
       <nav
         aria-label="Main"
         className={cn(
-          "mm-glass fixed inset-x-3 bottom-3 z-50 flex items-center gap-1 rounded-[22px] px-2 py-1.5 sm:inset-x-auto sm:left-1/2 sm:top-4 sm:bottom-auto sm:-translate-x-1/2 sm:px-3",
+          "mm-glass fixed inset-x-1 bottom-3 z-50 flex items-center gap-0 rounded-[22px] px-1 py-1.5 sm:inset-x-auto sm:left-1/2 sm:top-4 sm:bottom-auto sm:-translate-x-1/2 sm:gap-1 sm:px-3",
+          role === "mother" && "max-sm:[&_.mm-dock-btn]:px-0 max-sm:[&_.mm-dock-label]:text-[9px] max-[359px]:[&_.mm-dock-label]:sr-only",
           dark && "[--mm-glass:#1b1328d9]",
         )}
         style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}
@@ -83,16 +79,16 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
           <DockLink key={it.href} item={it} active={!!active(it.href)} />
         ))}
         {more.length > 0 && (
-          <button type="button" onClick={() => setMoreOpen(true)} className="mm-dock-btn" aria-haspopup="dialog" aria-expanded={moreOpen}>
+          <button type="button" onClick={() => setMoreOpen(true)} className="mm-dock-btn" aria-label="More" aria-haspopup="dialog" aria-expanded={moreOpen}>
             <LayoutGrid className="size-5" aria-hidden />
             <span className="mm-dock-label">More</span>
           </button>
         )}
         {showHelp && (
-          <Link href={helpHref} className="mm-safety-layer mm-dock-btn bg-[var(--mm-accent)] !text-[var(--mm-accent-ink)]" aria-label="Get help now">
+          <a href={helpHref} className="mm-safety-layer mm-dock-btn !bg-accent !text-accent-ink hover:!bg-accent-hover" aria-label="Get help now">
             <LifeBuoy className="size-5" aria-hidden />
             <span className="mm-dock-label">Get help</span>
-          </Link>
+          </a>
         )}
         <div className="relative ml-1">
           <button type="button" onClick={() => setMenuOpen((v) => !v)} className="mm-dock-btn" aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Profile and notifications">
@@ -107,8 +103,8 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
               {notifications > 0 && (
                 <p className="flex items-center gap-2 px-3 py-2 text-sm text-ink-muted"><Bell className="size-4" aria-hidden /> {notifications} new</p>
               )}
-              <Link role="menuitem" href="/signin#demo" className="mm-menu-item">Switch demo role</Link>
-              <button role="menuitem" type="button" onClick={logout} className="mm-menu-item w-full text-left">
+              <Link role="menuitem" href="/signin#demo" className="mm-menu-item min-h-11">Switch demo role</Link>
+              <button role="menuitem" type="button" onClick={logout} className="mm-menu-item min-h-11 w-full text-left">
                 <LogOut className="size-4" aria-hidden /> Log out
               </button>
             </div>
@@ -137,7 +133,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
 function DockLink({ item, active }: { item: Item; active: boolean }) {
   const Icon = item.icon;
   return (
-    <Link href={item.href} aria-current={active ? "page" : undefined} className={cn("mm-dock-btn", active && "mm-dock-active")}>
+    <Link href={item.href} aria-label={item.label} aria-current={active ? "page" : undefined} className={cn("mm-dock-btn", active && "mm-dock-active")}>
       <Icon className="size-5" aria-hidden />
       <span className="mm-dock-label">{item.label}</span>
     </Link>

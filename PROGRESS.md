@@ -22,8 +22,13 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
   - Found and fixed: a WebGL shader precision mismatch, a tailwind-merge leading drop, a stacking-context bug and the gallery transform.
   - First-load JS: `/` 164 kB, `/signin` 164 kB. vitest 168/168.
 
+- [x] Step 3a, Mother home and companion
+  - Mother dock with direct help, the three-item home over the dawn scene, and the Saathi companion.
+  - Live microphone levels and on-device voice features, chat with EN/HI/KN replies and crisis routing, and a redirect from `/mom/chat`.
+  - First-load JS: `/mom` 178 kB, `/mom/companion` 187 kB. Vitest 168/168 and mother E2E 1/1. Both 390×844 screenshots are in `apps/web/e2e/__screens__/`.
+
 ## Pending (in order)
-3. Mother app (companion first)
+3b. Remaining mother screens in the redesign plan
 4. Clinician, ASHA, family (+ backend), admin, demo room
 5. Workflows 1–3 with E2E specs
 6. Quality pass: screenshots ×2, lint, tsc, all tests, build, Lighthouse, deck rebuild
@@ -35,4 +40,4 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
 - Fonts: Instrument Serif, Inter, Geist Mono and Noto Sans (Deva + Knda): 4 families.
 
 ## Exact next step
-Step 3, mother app: put the `<Dock role=\"mother\">` in app/mom/layout.tsx, keep the 3-item home with Scene(mode=ambient) behind it, then build `/mom/companion` (Scene mode=orb + real mic level + /api/chat).
+Step 3b, mother app. Restyle the existing `/mom/checkin` flow, preserving voice and text capture, ratings, privacy details, and offline submission.

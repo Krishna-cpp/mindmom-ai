@@ -4,10 +4,12 @@ import { ChevronRight, HeartHandshake, Waves } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { LargeTitleHeader } from "@/components/ios/large-title";
+import { DisplayTitle, GlassCard, MonoLabel, Scrim } from "@/components/cinematic/glass";
+import { Scene } from "@/components/cinematic/scene/scene";
+import { LavenderWorld } from "@/components/cinematic/world";
 import { Button } from "@/components/ui/button";
 import { useMom } from "./mom-context";
-import { AppMark, MoreMenu, SyncIndicator } from "./shell";
+import { SyncIndicator } from "./shell";
 import { isSameLocalDay, KEYS, read, weeksSince } from "./store";
 
 const PROMPTS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"] as const;
@@ -50,38 +52,32 @@ export function Home() {
   const primaryEpds = doneToday && due;
 
   return (
-    <div className="pb-16">
-      <LargeTitleHeader
-        leading={<AppMark />}
-        trailing={<MoreMenu />}
-        title={t.rich(greetingKey, { name, br: () => <br />, em: (c) => <em className="text-accent">{c}</em> })}
-        subtitle={
-          <span>
+    <div className="px-4 py-5 sm:px-0">
+      <Scene mode="ambient" still={<LavenderWorld variant="dawn" />} className="!fixed inset-0 pointer-events-none" />
+      <div className="relative space-y-3">
+        <GlassCard as="header">
+          <MonoLabel className="text-ink-muted">
             {dateLabel}
             {week > 0 && <> · {t("week", { week })}</>}
-          </span>
-        }
-      />
-
-      <div className="px-5">
-        <div className="empty:hidden pb-2">
-          <SyncIndicator />
-        </div>
+          </MonoLabel>
+          <DisplayTitle size="lg" className="mt-3" lead={t.rich(greetingKey, { name, br: () => <br />, em: (c) => <em className="normal-case text-accent">{c}</em> })} />
+          <div className="mt-3 empty:hidden"><SyncIndicator /></div>
+        </GlassCard>
 
         {/* (a) Today's check-in */}
-        <section aria-labelledby="today-checkin" className="pb-10 pt-8">
-          <p className="text-callout text-ink-muted">{primaryEpds ? t("epdsTitle") : t("todayCheckin")}</p>
+        <GlassCard as="section" aria-labelledby="today-checkin">
+          <MonoLabel className="text-ink-muted">{primaryEpds ? t("epdsTitle") : t("todayCheckin")}</MonoLabel>
           <h2 id="today-checkin" className="mt-2 font-display text-[1.75rem] leading-[1.2] text-ink">
             {primaryEpds ? t("epdsBody") : doneToday ? t("doneTitle") : t(`prompts.${prompt}`)}
           </h2>
           {primaryEpds ? (
-            <Button asChild size="xl" block className="mt-8">
+            <Button asChild size="xl" block className="mt-4">
               <Link href="/mom/epds" data-testid="home-epds">
                 {t("epdsTitle")}
               </Link>
             </Button>
           ) : (
-            <Button asChild size="xl" block variant={doneToday ? "outline" : "primary"} className="mt-8">
+            <Button asChild size="xl" block variant={doneToday ? "outline" : "primary"} className="mt-4">
               <Link href="/mom/checkin" data-testid="home-checkin">
                 {doneToday ? t("checkinAgain") : t("checkinCta")}
               </Link>
@@ -96,16 +92,16 @@ export function Home() {
               </Link>
             </p>
           )}
-        </section>
+        </GlassCard>
 
-        <nav className="border-y border-border">
+        <nav className="space-y-3">
           {/* (b) Your week */}
           <Row href="/mom/weeks" icon={<Waves />} title={t("weeksTitle")} body={t("weeksBody")} />
           {/* (c) Get help now: always visible */}
           <Row href={helpHref} external testId="home-help" icon={<HeartHandshake className="text-accent" />} title={t("getHelp")} body={t("getHelpBody")} />
         </nav>
 
-        <p className="mt-10 text-center text-footnote text-ink-subtle">{t("disclaimer")}</p>
+        <Scrim className="!p-3 text-center text-footnote text-white">{t("disclaimer")}</Scrim>
       </div>
     </div>
   );
@@ -127,7 +123,7 @@ function Row({
   testId?: string;
 }) {
   const cls =
-    "flex min-h-[72px] items-center gap-4 py-3 transition-opacity duration-150 active:opacity-60 [&+&]:border-t [&+&]:border-border";
+    "mm-glass flex min-h-[72px] items-center gap-4 rounded-[var(--mm-radius-xl)] px-5 py-3 motion-safe:transition-opacity active:opacity-80";
   const inner = (
     <>
       <span aria-hidden className="text-ink-muted [&_svg]:size-6">

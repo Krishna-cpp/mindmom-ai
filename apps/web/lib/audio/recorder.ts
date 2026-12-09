@@ -12,6 +12,7 @@ import { extractProsody, type SpectralFrame } from "./features";
 export interface VoiceSession {
   stop(): Promise<ProsodyFeatures>;
   cancel(): void;
+  setMuted(muted: boolean): void;
 }
 
 export async function startVoiceCheckIn(onLevel: (level: number) => void): Promise<VoiceSession> {
@@ -25,7 +26,10 @@ export async function startVoiceCheckIn(onLevel: (level: number) => void): Promi
   // ScriptProcessor is deprecated but universally supported and fine for a 60–90 s capture.
   const proc = ctx.createScriptProcessor(4096, 1, 1);
   const chunks: Float32Array[] = [];
-  proc.onaudioprocess = (e) => chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  let muted = false;
+  proc.onaudioprocess = (e) => {
+    if (!muted) chunks.push(new Float32Array(e.inputBuffer.getChannelData(0)));
+  };
   src.connect(proc);
   proc.connect(ctx.destination);
 
@@ -35,7 +39,7 @@ export async function startVoiceCheckIn(onLevel: (level: number) => void): Promi
     analyser.getFloatTimeDomainData(buf);
     let s = 0;
     for (let i = 0; i < buf.length; i++) s += buf[i]! * buf[i]!;
-    onLevel(Math.min(1, Math.sqrt(s / buf.length) * 6));
+    if (!muted) onLevel(Math.min(1, Math.sqrt(s / buf.length) * 6));
     raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);
@@ -49,6 +53,11 @@ export async function startVoiceCheckIn(onLevel: (level: number) => void): Promi
   };
 
   return {
+    setMuted(value) {
+      muted = value;
+      stream.getAudioTracks().forEach((track) => { track.enabled = !value; });
+      if (value) onLevel(0);
+    },
     async stop() {
       teardown();
       const total = chunks.reduce((n, c) => n + c.length, 0);

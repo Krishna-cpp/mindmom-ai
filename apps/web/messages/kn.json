@@ -1,4 +1,37 @@
 {
+  "companion": {
+    "title": "ಸಾಥಿ",
+    "language": "ಉತ್ತರದ ಭಾಷೆ",
+    "mode": "ಸಾಥಿ ಮೋಡ್",
+    "mic": "ಮೈಕ್",
+    "text": "ಬರೆಯಿರಿ",
+    "start": "ಧ್ವನಿ ಚೆಕ್-ಇನ್ ಪ್ರಾರಂಭಿಸಿ",
+    "opening": "ಮೈಕ್ ತೆರೆಯುತ್ತಿದೆ…",
+    "mute": "ಮೈಕ್ ಆಫ್ ಮಾಡಿ",
+    "unmute": "ಮೈಕ್ ಆನ್ ಮಾಡಿ",
+    "stop": "ನಿಲ್ಲಿಸಿ",
+    "send": "ಕಳುಹಿಸಿ",
+    "message": "ನಿಮಗೆ ಹೇಗನಿಸುತ್ತಿದೆ?",
+    "voicePrivacy": "ಧ್ವನಿಯ ಲಕ್ಷಣಗಳನ್ನು ಮಾತ್ರ ಹಂಚಿಕೊಳ್ಳಲಾಗುತ್ತದೆ. ಆಡಿಯೊ ಈ ಸಾಧನದಲ್ಲೇ ಉಳಿಯುತ್ತದೆ.",
+    "voiceConsent": "ಗೌಪ್ಯತೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಧ್ವನಿಯ ಲಕ್ಷಣಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ",
+    "micError": "ಮೈಕ್ ತೆರೆಯಲಿಲ್ಲ. ಅನುಮತಿ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಬರೆಯಿರಿ.",
+    "voiceError": "ಧ್ವನಿ ಚೆಕ್-ಇನ್ ಉಳಿಸಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "voiceSaved": "ಧ್ವನಿ ಚೆಕ್-ಇನ್ ಉಳಿಸಲಾಗಿದೆ.",
+    "voiceQueued": "ಆನ್‌ಲೈನ್ ಆದಾಗ ಚೆಕ್-ಇನ್ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+    "chatError": "ಉತ್ತರ ಸಿಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+    "history": "ಸಂಭಾಷಣೆಯ ಇತಿಹಾಸ",
+    "clear": "ಇತಿಹಾಸ ಅಳಿಸಿ",
+    "simulated": "ಮಾತಿನ ಉತ್ತರಗಳು ಅನುಕರಣೆ ಮಾತ್ರ (ಪಠ್ಯದಿಂದ ಧ್ವನಿ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ)",
+    "you": "ನೀವು",
+    "states": {
+      "idle": "ಸಿದ್ಧ",
+      "listening": "ಆಲಿಸುತ್ತಿದೆ",
+      "thinking": "ಯೋಚಿಸುತ್ತಿದೆ",
+      "speaking": "ಮಾತನಾಡುತ್ತಿದೆ",
+      "muted": "ಮೈಕ್ ಆಫ್",
+      "ended": "ಮುಗಿದಿದೆ"
+    }
+  },
   "_note": "Unvalidated prototype translations (Kannada). Must be reviewed by a native speaker and a perinatal mental-health professional before any real use. Missing keys fall back to English.",
   "common": {
     "appName": "MindMom",

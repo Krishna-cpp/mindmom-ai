@@ -1,4 +1,37 @@
 {
+  "companion": {
+    "title": "साथी",
+    "language": "जवाब की भाषा",
+    "mode": "साथी का मोड",
+    "mic": "माइक",
+    "text": "लिखें",
+    "start": "वॉइस चेक-इन शुरू करें",
+    "opening": "माइक खुल रहा है…",
+    "mute": "माइक बंद करें",
+    "unmute": "माइक चालू करें",
+    "stop": "रोकें",
+    "send": "भेजें",
+    "message": "आप कैसा महसूस कर रही हैं?",
+    "voicePrivacy": "केवल आवाज़ की विशेषताएँ साझा होती हैं। ऑडियो इसी डिवाइस पर रहता है।",
+    "voiceConsent": "गोपनीयता सेटिंग में आवाज़ की विशेषताएँ चालू करें",
+    "micError": "माइक नहीं खुला। अनुमति जाँचें या लिखें।",
+    "voiceError": "वॉइस चेक-इन सहेजा नहीं गया। फिर कोशिश करें।",
+    "voiceSaved": "वॉइस चेक-इन सहेज लिया गया।",
+    "voiceQueued": "ऑनलाइन होने पर चेक-इन भेजा जाएगा।",
+    "chatError": "जवाब नहीं मिला। कनेक्शन जाँचकर फिर कोशिश करें।",
+    "history": "बातचीत का इतिहास",
+    "clear": "इतिहास मिटाएँ",
+    "simulated": "बोले गए जवाब केवल सिमुलेशन हैं (अभी टेक्स्ट-टू-स्पीच नहीं है)",
+    "you": "आप",
+    "states": {
+      "idle": "तैयार",
+      "listening": "सुन रहा है",
+      "thinking": "सोच रहा है",
+      "speaking": "बोल रहा है",
+      "muted": "माइक बंद",
+      "ended": "समाप्त"
+    }
+  },
   "_note": "Unvalidated prototype translations (Hindi). Must be reviewed by a native speaker and a perinatal mental-health professional before any real use. Missing keys fall back to English.",
   "common": {
     "appName": "MindMom",
