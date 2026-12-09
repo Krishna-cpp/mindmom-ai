@@ -190,7 +190,7 @@ export function Companion({ motherId }: { motherId: string }) {
   }
 
   return (
-    <div className="px-4 py-5 sm:px-0 lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-8 lg:px-6">
+    <main className="px-4 py-5 sm:px-0 lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-8 lg:px-6">
       {/* full-bleed dark stage behind the whole page (covers the sky backdrop) */}
       <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_38%_45%,#1a0f33_0%,#0b0616_55%,#050309_100%)]" />
       <section aria-label={t("title")} className="relative text-white lg:sticky lg:top-24">
@@ -285,6 +285,6 @@ export function Companion({ motherId }: { motherId: string }) {
         </ol>
       </GlassCard>
       </div>
-    </div>
+    </main>
   );
 }

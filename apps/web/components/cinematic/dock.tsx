@@ -63,6 +63,10 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
   const router = useRouter();
   const [moreOpen, setMoreOpen] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
+  const moreDialog = React.useRef<HTMLDialogElement>(null);
+  const moreId = React.useId();
+  const profileButton = React.useRef<HTMLButtonElement>(null);
+  const profileId = React.useId();
   const { main, more = [] } = ITEMS[role];
   const showHelp = role === "mother" || role === "asha";
   const localized = (item: Item) => {
@@ -85,7 +89,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
         aria-label="Main"
         className={cn(
           "mm-glass fixed inset-x-1 bottom-3 z-50 flex items-center gap-0 rounded-[22px] px-1 py-1.5 sm:inset-x-auto sm:left-1/2 sm:top-4 sm:bottom-auto sm:-translate-x-1/2 sm:gap-1 sm:px-3",
-          role === "mother" && "max-sm:grid max-sm:grid-cols-6 max-sm:[&_.mm-dock-btn]:w-full max-sm:[&_.mm-dock-btn]:px-0 max-sm:[&_.mm-dock-label]:whitespace-nowrap max-sm:[&_.mm-dock-label]:text-[9px] max-[359px]:[&_.mm-dock-label]:text-[8px]",
+          role === "mother" && "mm-mother-dock max-sm:grid max-sm:grid-cols-6 max-sm:[&_.mm-dock-btn]:w-full max-sm:[&_.mm-dock-btn]:px-0 max-sm:[&_.mm-dock-label]:whitespace-nowrap max-sm:[&_.mm-dock-label]:text-[9px] max-[359px]:[&_.mm-dock-label]:text-[8px] sm:w-max sm:max-w-[calc(100%-0.5rem)]",
           dark && "[--mm-glass:#1b1328d9]",
         )}
         style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}
@@ -95,7 +99,10 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
         ))}
         {role === "mother" && <DockLink item={localized(INSIGHTS)} active={!!active(INSIGHTS.href)} className="!hidden sm:!flex" />}
         {more.length > 0 && (
-          <button type="button" onClick={() => setMoreOpen(true)} className="mm-dock-btn" aria-label="More" aria-haspopup="dialog" aria-expanded={moreOpen}>
+          <button type="button" className="mm-dock-btn" aria-haspopup="dialog" aria-expanded={moreOpen} aria-controls={moreId} onClick={() => {
+            moreDialog.current?.showModal();
+            setMoreOpen(true);
+          }}>
             <LayoutGrid className="size-5" aria-hidden />
             <span className="mm-dock-label">More</span>
           </button>
@@ -106,8 +113,13 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
             <span className="mm-dock-label">Get help</span>
           </a>
         )}
-        <div className="relative sm:ml-1">
-          <button type="button" onClick={() => setMenuOpen((v) => !v)} className="mm-dock-btn" aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Profile and notifications">
+        <div className="relative sm:ml-1" onKeyDown={(event) => {
+          if (event.key !== "Escape" || !menuOpen) return;
+          event.stopPropagation();
+          setMenuOpen(false);
+          profileButton.current?.focus();
+        }}>
+          <button ref={profileButton} type="button" onClick={() => setMenuOpen((v) => !v)} className="mm-dock-btn" aria-controls={menuOpen ? profileId : undefined} aria-expanded={menuOpen} aria-label="Profile and notifications">
             <span className="relative">
               <UserCog className="size-5" aria-hidden />
               {notifications > 0 && <span className="absolute -right-1.5 -top-1.5 grid min-w-4 place-items-center rounded-full bg-[var(--mm-accent)] px-1 text-[10px] font-semibold text-[var(--mm-accent-ink)]">{notifications}</span>}
@@ -115,12 +127,12 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
             <span className="mm-dock-label">You</span>
           </button>
           {menuOpen && (
-            <div role="menu" className="mm-glass absolute bottom-14 right-0 z-50 w-56 rounded-2xl p-2 sm:bottom-auto sm:top-14">
+            <div id={profileId} className="mm-glass absolute bottom-14 right-0 z-50 w-56 rounded-2xl p-2 sm:bottom-auto sm:top-14">
               {notifications > 0 && (
                 <p className="flex items-center gap-2 px-3 py-2 text-sm text-ink-muted"><Bell className="size-4" aria-hidden /> {notifications} new</p>
               )}
-              <Link role="menuitem" href="/signin#demo" className="mm-menu-item min-h-11">Switch demo role</Link>
-              <button role="menuitem" type="button" onClick={logout} className="mm-menu-item min-h-11 w-full text-left">
+              <Link href="/signin#demo" className="mm-menu-item min-h-11">Switch demo role</Link>
+              <button type="button" onClick={logout} className="mm-menu-item min-h-11 w-full text-left">
                 <LogOut className="size-4" aria-hidden /> Log out
               </button>
             </div>
@@ -128,19 +140,28 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
         </div>
       </nav>
 
-      {moreOpen && (
-        <div className="fixed inset-0 z-50 flex items-end bg-[var(--mm-overlay)] sm:items-center sm:justify-center" onClick={() => setMoreOpen(false)}>
-          <div role="dialog" aria-label="More" className="mm-glass mm-enter max-h-[85dvh] w-full overflow-y-auto rounded-t-[28px] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:w-[420px] sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
-            <div className="grid grid-cols-2 gap-2">
-              {more.map((it) => (
-                <Link key={it.href} href={it.href} aria-current={active(it.href) ? "page" : undefined} onClick={() => setMoreOpen(false)} className={cn("flex min-h-14 items-center gap-3 rounded-2xl px-4 text-[15px] font-medium hover:bg-[var(--mm-accent-soft)]", it.mobileOnly && "sm:hidden")}>
-                  <it.icon className="size-5 shrink-0 text-[var(--mm-accent)]" /> {localized(it).label}
-                </Link>
-              ))}
-            </div>
-            <button type="button" onClick={() => setMoreOpen(false)} className="mt-3 min-h-11 w-full rounded-2xl text-sm text-ink-muted">Close</button>
+      {more.length > 0 && (
+        <dialog
+          ref={moreDialog}
+          id={moreId}
+          aria-label="More"
+          onClose={() => setMoreOpen(false)}
+          onClick={(event) => {
+            if (event.target !== event.currentTarget) return;
+            const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect();
+            if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) event.currentTarget.close();
+          }}
+          className="mm-glass fixed inset-x-0 bottom-0 top-auto m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-[28px] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-ink backdrop:bg-[var(--mm-overlay)] sm:inset-x-auto sm:bottom-auto sm:left-1/2 sm:top-1/2 sm:w-[420px] sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[28px]"
+        >
+          <div className="grid grid-cols-2 gap-2">
+            {more.map((it) => (
+              <Link key={it.href} href={it.href} aria-current={active(it.href) ? "page" : undefined} onClick={() => moreDialog.current?.close()} className={cn("flex min-h-14 items-center gap-3 rounded-2xl px-4 text-[15px] font-medium hover:bg-[var(--mm-accent-soft)]", it.mobileOnly && "sm:hidden")}>
+                <it.icon className="size-5 shrink-0 text-[var(--mm-accent)]" aria-hidden /> {localized(it).label}
+              </Link>
+            ))}
           </div>
-        </div>
+          <button type="button" onClick={() => moreDialog.current?.close()} className="mt-3 min-h-11 w-full rounded-2xl text-sm text-ink-muted">Close</button>
+        </dialog>
       )}
     </>
   );

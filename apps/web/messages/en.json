@@ -65,6 +65,7 @@
     "language": {
       "label": "Language",
       "choose": "Choose your language",
+      "unvalidated": "Working translation · not yet validated",
       "en": "English",
       "hi": "हिन्दी",
       "kn": "ಕನ್ನಡ"
@@ -1746,7 +1747,8 @@
       "why": "Why",
       "how": "How it works",
       "privacy": "Privacy",
-      "start": "Get started"
+      "start": "Get started",
+      "skip": "Skip to main content"
     },
     "hero": {
       "label": "Maternal mental well-being · India",

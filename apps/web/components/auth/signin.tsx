@@ -77,16 +77,17 @@ export function SignIn() {
     <div className="mx-auto grid w-full max-w-[1080px] gap-6 lg:grid-cols-[1fr_1fr]">
       <GlassPanel className="mm-enter">
         <Link href="/" className="font-display text-2xl">MindMom</Link>
-        {mode !== "forgot" ? (
-          <div role="tablist" aria-label="Account" className="mt-6 grid grid-cols-2 rounded-full bg-[var(--mm-surface-sunken)] p-1">
+        <h1 className={mode === "forgot" ? "mt-6 font-display text-3xl" : "sr-only"}>
+          {mode === "forgot" ? "Reset your password" : "MindMom account access"}
+        </h1>
+        {mode !== "forgot" && (
+          <div role="group" aria-label="Account action" className="mt-6 grid grid-cols-2 rounded-full bg-[var(--mm-surface-sunken)] p-1">
             {tabs.map(([m, label]) => (
-              <button key={m} role="tab" aria-selected={mode === m} type="button" onClick={() => (setMode(m), setMsg(null))} className={`min-h-11 rounded-full text-sm font-medium transition-colors duration-150 ${mode === m ? "bg-[var(--mm-surface-raised)] shadow-sm" : "text-[var(--mm-ink-muted)]"}`}>
+              <button key={m} aria-pressed={mode === m} type="button" onClick={() => (setMode(m), setMsg(null))} className={`min-h-11 rounded-full text-sm font-medium transition-colors duration-150 ${mode === m ? "bg-[var(--mm-surface-raised)] shadow-sm" : "text-[var(--mm-ink-muted)]"}`}>
                 {label}
               </button>
             ))}
           </div>
-        ) : (
-          <h1 className="mt-6 font-display text-3xl">Reset your password</h1>
         )}
 
         <form onSubmit={submit} noValidate className="mt-6 flex flex-col gap-4">
@@ -95,15 +96,15 @@ export function SignIn() {
             <input type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!email && !emailOk} className="mm-input" placeholder="you@example.com" />
           </label>
           {mode !== "forgot" && (
-            <label className="flex flex-col gap-1.5 text-sm font-medium">
-              Password
+            <div className="flex flex-col gap-1.5 text-sm font-medium">
+              <label htmlFor="account-password">Password</label>
               <span className="relative">
-                <input type={show ? "text" : "password"} autoComplete={mode === "register" ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!password && !pwOk} className="mm-input w-full pr-12" />
+                <input id="account-password" type={show ? "text" : "password"} autoComplete={mode === "register" ? "new-password" : "current-password"} value={password} onChange={(e) => setPassword(e.target.value)} aria-invalid={!!password && !pwOk} className="mm-input w-full pr-12" />
                 <button type="button" onClick={() => setShow((v) => !v)} aria-label={show ? "Hide password" : "Show password"} className="absolute inset-y-0 right-1 grid w-11 place-items-center text-[var(--mm-ink-muted)]">
                   {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                 </button>
               </span>
-            </label>
+            </div>
           )}
           {msg && (
             <p role={msg.tone === "error" ? "alert" : "status"} className={`rounded-xl px-4 py-3 text-sm ${msg.tone === "error" ? "bg-[var(--mm-destructive-soft)] text-[var(--mm-destructive-soft-ink)]" : msg.tone === "ok" ? "bg-[var(--mm-sage-soft)] text-[var(--mm-sage-ink)]" : "bg-[var(--mm-accent-soft)] text-[var(--mm-accent-soft-ink)]"}`}>

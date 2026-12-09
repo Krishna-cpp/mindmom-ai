@@ -39,6 +39,39 @@ describe.runIf(personas.length === 3)("demo personas through the real pipeline",
     for (const p of personas) expect(p.days.length).toBe(56);
   });
 
+  it("seeds the reset queue with hard EPDS alerts, model flags and low-risk mothers outside the queue", async ({ skip }) => {
+    if (!dbUp) return skip();
+    expect(await seedCohort()).toBe(60);
+    const cohort = await prisma.mother.findMany({
+      where: { persona: { startsWith: "cohort:" } },
+      select: {
+        alerts: { select: { id: true, kind: true, status: true, trigger: true, createdAt: true, slaDueAt: true } },
+        epds: { where: { item10: { gt: 0 } }, select: { item10: true } },
+        scores: { orderBy: { at: "desc" }, take: 1, select: { tier: true } },
+      },
+    });
+    expect(cohort).toHaveLength(60);
+    const flags = cohort.flatMap((m) => m.alerts);
+    expect(flags).toHaveLength(18);
+    expect(flags.every((alert) => alert.status === "open")).toBe(true);
+    expect(flags.filter((alert) => alert.kind === "elevated")).toHaveLength(6);
+    expect(flags.filter((alert) => alert.kind === "watch")).toHaveLength(10);
+
+    const unflagged = cohort.filter((mother) => mother.alerts.length === 0);
+    expect(unflagged).toHaveLength(42);
+    expect(unflagged.every((mother) => mother.scores[0]?.tier === "low" && mother.epds.length === 0)).toBe(true);
+
+    const urgent = cohort.filter((mother) => mother.epds.length > 0);
+    expect(urgent).toHaveLength(2);
+    for (const mother of urgent) {
+      expect(mother.alerts).toHaveLength(1);
+      const [alert] = mother.alerts;
+      expect(alert).toMatchObject({ kind: "hard_crisis", trigger: { source: "epds", firedBy: ["epds_item10"] } });
+      expect(Math.round((alert!.slaDueAt.getTime() - alert!.createdAt.getTime()) / 60_000)).toBe(15);
+      expect(await prisma.auditLog.count({ where: { entityId: alert!.id, action: "alert.hard_crisis.created" } })).toBe(1);
+    }
+  }, 120_000);
+
   it("Meera is flagged by the model before her EPDS reaches 13, without a crisis false alarm", async () => {
     if (!dbUp) return;
     const s = summary("meera")!;

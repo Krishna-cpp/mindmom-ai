@@ -22,7 +22,8 @@ export async function credentialSignIn(email: string, password: string): Promise
   if (!/^\S+@\S+\.\S+$/.test(email) || password.length < 8) return { ok: false, reason: "invalid" };
   return { ok: false, reason: "demo-only" };
 }
-export async function requestPasswordReset(_email: string) {
+export async function requestPasswordReset(email: string) {
+  void email; // The mock sends no email.
   await delay();
   return { ok: true as const, simulated: true as const };
 }
