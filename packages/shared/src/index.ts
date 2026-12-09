@@ -6,7 +6,7 @@
 import { z } from "zod";
 
 // ---------- Roles & locales ----------
-export const Role = z.enum(["mother", "asha", "counselor", "clinician", "admin"]);
+export const Role = z.enum(["mother", "asha", "counselor", "clinician", "admin", "family"]);
 export type Role = z.infer<typeof Role>;
 export const Locale = z.enum(["en", "hi", "kn"]);
 export type Locale = z.infer<typeof Locale>;

@@ -13,7 +13,8 @@ export default function SceneCanvas({ mode, bloom, orbState, getAmplitude }: { m
       scene.current = new ParticleScene(ref.current, { mode, bloom, orbState, getAmplitude });
       scene.current.start();
       setReady(true);
-    } catch {
+    } catch (e) {
+      console.warn("[scene] WebGL unavailable, using still:", e instanceof Error ? e.message : e);
       scene.current = null; // stay on the still
     }
     return () => scene.current?.dispose();

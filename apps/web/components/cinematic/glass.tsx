@@ -41,7 +41,7 @@ export function DisplayTitle({
   const sz = size === "xl" ? "text-[clamp(2.75rem,8vw,6.5rem)]" : size === "lg" ? "text-[clamp(2.25rem,5.5vw,4.25rem)]" : "text-[clamp(1.75rem,3.6vw,2.75rem)]";
   const italic = em ? <em className="font-display normal-case italic tracking-normal">{em}</em> : null;
   return (
-    <Comp className={cn("font-display uppercase leading-[0.95] tracking-[-0.01em]", sz, className)}>
+    <Comp className={cn("font-display uppercase tracking-[-0.01em]", sz, "leading-[0.95]", className)}>
       {emFirst && italic}
       {emFirst && " "}
       {lead}

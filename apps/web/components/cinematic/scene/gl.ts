@@ -58,13 +58,14 @@ void main(){
   }
   float d = 3.2 - p.z;
   vDepth = clamp((p.z + 1.2) / 2.4, 0., 1.);
-  gl_Position = vec4(p.x * 2.1 / (d * uAspect), p.y * 2.1 / d, 0., 1.);
+  float sc = uMode < 0.5 ? 3.3 : 2.1;
+  gl_Position = vec4(p.x * sc / (d * uAspect), p.y * sc / d, 0., 1.);
   float s = uMode > 1.5 ? 1.0 : (uMode > 0.5 ? 0.7 : 1.0);
   gl_PointSize = uSize * s * uDpr * (0.55 + aSeed.w * 0.9) / d * 3.2;
 }`;
 
 const FRAG = `#version 300 es
-precision mediump float;
+precision highp float; // must match the vertex shader: uMode is shared
 in vec4 vSeed; in float vDepth; in float vRibbon;
 uniform float uMode, uAlpha, uWarm;
 uniform vec3 uC1, uC2, uC3, uC4;
@@ -74,11 +75,16 @@ void main(){
   float a = smoothstep(0.5, 0.05, length(c));
   vec3 col = mix(uC1, uC2, vSeed.z);
   col = mix(col, uC3, smoothstep(0.55, 1.0, vSeed.x) * 0.6);
+  if (uMode < 0.5) {
+    // sculpture: vivid violet → magenta → blush, like a glowing bloom
+    col = mix(vec3(0.50, 0.26, 0.86), vec3(0.80, 0.36, 0.86), vSeed.z);
+    col = mix(col, vec3(0.97, 0.70, 0.88), smoothstep(0.6, 1.0, vSeed.x) * 0.7);
+  }
   if (uMode > 1.5) {
     float hi = step(6.5, vRibbon) * step(vRibbon, 7.5) + step(0.93, vSeed.w);
     col = mix(col, uC4, clamp(hi, 0., 1.) * uWarm);
   }
-  col = mix(col, vec3(1.), pow(vSeed.w, 6.) * 0.6);
+  col = mix(col, vec3(1.), pow(vSeed.w, 6.) * 0.6 + (uMode < 0.5 ? 0.22 : 0.));
   float alpha = a * uAlpha * (0.45 + 0.55 * vDepth);
   o = vec4(col * alpha, alpha);
 }`;
@@ -264,7 +270,7 @@ export class ParticleScene {
     gl.uniform1f(u.uBloom!, opts.bloom);
     gl.uniform1f(u.uAmp!, this.ampSmooth);
     gl.uniform1f(u.uAspect!, aspect);
-    gl.uniform1f(u.uSize!, mode === 1 ? 3.5 : 4.2);
+    gl.uniform1f(u.uSize!, mode === 1 ? 3.5 : mode === 0 ? 5.6 : 4.2);
     gl.uniform1f(u.uDpr!, this.dpr);
     gl.uniform1f(u.uSpeed!, speed);
     gl.uniform1f(u.uSpread!, st === "thinking" ? 1.6 : 1);

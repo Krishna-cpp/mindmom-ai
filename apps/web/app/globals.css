@@ -249,3 +249,15 @@
 @media (min-width: 640px) { .mm-dock-btn { flex-direction: row; gap: 8px; flex: 0 0 auto; padding: 8px 14px; } .mm-dock-label { font-size: 13px; } }
 .mm-menu-item { display: flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 12px; padding: 0 12px; font-size: 14px; }
 .mm-menu-item:hover { background: var(--mm-accent-soft); }
+/* Landing sky: dusk → night (gallery) → dawn, driven by root scroll. No support / reduced motion → stays dusk. */
+.mm-sky-night, .mm-sky-dawn { opacity: 0; }
+@supports (animation-timeline: scroll()) {
+  .mm-sky-night { animation: mm-sky-night linear both; animation-timeline: scroll(root); }
+  .mm-sky-dawn { animation: mm-sky-dawn linear both; animation-timeline: scroll(root); }
+}
+@keyframes mm-sky-night { 0%, 50% { opacity: 0; } 60%, 72% { opacity: 1; } 82%, 100% { opacity: 0; } }
+@keyframes mm-sky-dawn { 0%, 76% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mm-sky-night, .mm-sky-dawn { animation: none !important; opacity: 0 !important; } }
+.mm-input { min-height: 48px; border-radius: 14px; border: 1px solid var(--mm-border); background: var(--mm-surface-raised); padding: 0 14px; font-size: 16px; color: var(--mm-ink); transition: border-color 150ms ease; }
+.mm-input:focus-visible { outline: 2px solid var(--mm-focus); outline-offset: 1px; }
+.mm-input[aria-invalid="true"] { border-color: var(--mm-destructive-soft-ink); }

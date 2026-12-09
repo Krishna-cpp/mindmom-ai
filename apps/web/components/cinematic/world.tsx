@@ -23,8 +23,9 @@ export function LavenderWorld({ className, variant = "dusk" }: { className?: str
       )}
       {/* horizon silhouette */}
       <svg className="absolute inset-x-0 bottom-[22%] h-[18%] w-full" viewBox="0 0 1440 160" preserveAspectRatio="none">
+        <path d="M0 92 C 160 58, 270 80, 390 64 S 630 38, 770 62 S 1010 42, 1150 64 S 1350 50, 1440 58 L1440 160 L0 160 Z" fill={variant === "night" ? "#1b1328" : "var(--mm-horizon)"} opacity={0.35} />
         <path
-          d="M0 120 L60 96 L110 104 L170 70 L230 92 L300 64 L360 88 L430 58 L520 84 L600 66 L680 90 L760 54 L840 80 L930 60 L1010 86 L1090 62 L1170 88 L1250 66 L1330 92 L1440 74 L1440 160 L0 160 Z"
+          d="M0 112 C 120 74, 210 98, 320 84 S 500 62, 620 86 S 820 54, 940 80 S 1130 64, 1250 88 S 1390 72, 1440 78 L1440 160 L0 160 Z"
           fill={variant === "night" ? "#0c0713" : "var(--mm-horizon)"}
           opacity={variant === "dawn" ? 0.55 : 0.85}
         />
@@ -40,7 +41,7 @@ export function LavenderWorld({ className, variant = "dusk" }: { className?: str
         }}
       >
         <svg className="absolute inset-x-0 top-0 h-[60%] w-full scale-y-[-1] opacity-30" viewBox="0 0 1440 160" preserveAspectRatio="none">
-          <path d="M0 120 L60 96 L110 104 L170 70 L230 92 L300 64 L360 88 L430 58 L520 84 L600 66 L680 90 L760 54 L840 80 L930 60 L1010 86 L1090 62 L1170 88 L1250 66 L1330 92 L1440 74 L1440 160 L0 160 Z" fill="var(--mm-horizon)" />
+          <path d="M0 112 C 120 74, 210 98, 320 84 S 500 62, 620 86 S 820 54, 940 80 S 1130 64, 1250 88 S 1390 72, 1440 78 L1440 160 L0 160 Z" fill="var(--mm-horizon)" />
         </svg>
       </div>
     </div>

@@ -34,6 +34,8 @@ export const RBAC: Record<Role, Permission[]> = {
   counselor: ["mother:read_any", "alert:read", "alert:act", "snippet:read"],
   clinician: ["mother:read_any", "alert:read", "alert:act", "snippet:read", "fhir:export", "cohort:read"],
   admin: ["cohort:read", "audit:read", "fhir:export"],
+  /** Trusted family member: no clinical permissions at all. Only family-scoped endpoints (support requests) admit this role. */
+  family: [],
 };
 
 export function can(s: Session | null, p: Permission): boolean {

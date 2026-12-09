@@ -14,8 +14,15 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
   - Removed three / @react-three / gsap / lenis / framer-motion.
   - New guard test: webgl-budget (13/13).
 
+- [x] Step 2, Landing + sign-in:
+  - Cinematic scroll story in 8 sections over one continuous world: CSS scroll-timeline sky (dusk → night → dawn), a fixed particle bloom that opens with scroll, and a CSS 3D gallery arc.
+  - Copy in en/hi/kn.
+  - `/signin`: glass card (mock credentials with validation and states), forgot-password (mock), Demo access for 5 roles (real).
+  - Added the `family` role (shared contract, Prisma, RBAC with no permissions).
+  - Found and fixed: a WebGL shader precision mismatch, a tailwind-merge leading drop, a stacking-context bug and the gallery transform.
+  - First-load JS: `/` 164 kB, `/signin` 164 kB. vitest 168/168.
+
 ## Pending (in order)
-2. Landing page, then sign-in / role select
 3. Mother app (companion first)
 4. Clinician, ASHA, family (+ backend), admin, demo room
 5. Workflows 1–3 with E2E specs
@@ -28,4 +35,4 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
 - Fonts: Instrument Serif, Inter, Geist Mono and Noto Sans (Deva + Knda): 4 families.
 
 ## Exact next step
-Landing page (`app/page.tsx`) as the cinematic scroll story, using Scene(mode=sculpture) + LavenderWorld + DisplayTitle + GalleryArc; then `/signin`.
+Step 3, mother app: put the `<Dock role=\"mother\">` in app/mom/layout.tsx, keep the 3-item home with Scene(mode=ambient) behind it, then build `/mom/companion` (Scene mode=orb + real mic level + /api/chat).

@@ -1516,5 +1516,119 @@
     "title": "This page drifted away.",
     "body": "Let's take a breath and head somewhere familiar.",
     "home": "Back to home"
+  },
+  "cine": {
+    "meta": {
+      "title": "MindMom — every mother deserves to be heard",
+      "description": "A thoughtful space for maternal mental well-being, early screening and real human support. Built for India."
+    },
+    "nav": {
+      "why": "Why",
+      "how": "How it works",
+      "privacy": "Privacy",
+      "start": "Get started"
+    },
+    "hero": {
+      "label": "Maternal mental well-being · India",
+      "titleLead": "Every mother deserves to be",
+      "titleEm": "heard",
+      "body": "A thoughtful space for maternal mental well-being, early screening and real human support.",
+      "start": "Get started",
+      "demo": "See the demo",
+      "note": "Screening and support · never a diagnosis"
+    },
+    "why": {
+      "label": "01 · Why this matters",
+      "titleLead": "The weeks after birth can be",
+      "titleEm": "quiet",
+      "body": "Many mothers struggle silently between visits. Help exists — and it works best when it arrives early.",
+      "source": "Source"
+    },
+    "meet": {
+      "label": "02 · Meet MindMom",
+      "titleLead": "A companion that",
+      "titleEm": "listens",
+      "body": "A minute a day, in English, Hindi or Kannada. It learns what her usual sounds like, notices when the weeks begin to drift, and brings a real person closer."
+    },
+    "companion": {
+      "label": "03 · Companion preview",
+      "title": "Talk or type. It listens without judgement.",
+      "preview": "Preview · scripted conversation",
+      "lines": [
+        "Couldn't sleep again. Everyone says it's normal.",
+        "Broken nights wear anyone down. How have the days felt after nights like that?",
+        "Heavy. I don't feel like myself.",
+        "Thank you for telling me. Would you like your care team to know you're having a hard week?"
+      ]
+    },
+    "how": {
+      "label": "04 · How it works",
+      "titleLead": "Compared only to",
+      "titleEm": "herself",
+      "steps": [
+        {
+          "t": "Check in",
+          "b": "A short voice or text check-in, and a gentle weekly questionnaire."
+        },
+        {
+          "t": "Her own baseline",
+          "b": "Sleep, mood, voice and words are compared with her usual — not with population cut-offs."
+        },
+        {
+          "t": "A person, in time",
+          "b": "When things drift, her care team sees why, in plain words, and reaches out."
+        }
+      ],
+      "note": "The risk model is trained on synthetic data and is not clinically validated."
+    },
+    "roles": {
+      "label": "05 · Everyone around her",
+      "titleLead": "One circle of",
+      "titleEm": "care",
+      "cards": [
+        {
+          "t": "Mother",
+          "b": "Daily check-ins, a listening companion and help in one tap."
+        },
+        {
+          "t": "Doctor / Counselor",
+          "b": "A calm triage queue that explains every flag."
+        },
+        {
+          "t": "ASHA worker",
+          "b": "Assisted check-ins on a shared phone, even offline."
+        },
+        {
+          "t": "Trusted family",
+          "b": "Support requests she chooses to share — nothing more."
+        },
+        {
+          "t": "Admin",
+          "b": "Users, roles and a tamper-evident audit trail."
+        }
+      ]
+    },
+    "privacy": {
+      "label": "06 · Privacy and safety",
+      "titleLead": "Her voice stays",
+      "titleEm": "hers",
+      "points": [
+        "Voice is analysed on her phone. Only numbers ever leave it.",
+        "Crisis support never depends on the AI: one tap to Tele-MANAS 14416 or 112.",
+        "Every data use is a separate switch she can turn off at any time."
+      ]
+    },
+    "start": {
+      "label": "07 · Get started",
+      "titleLead": "Begin with",
+      "titleEm": "a minute",
+      "start": "Get started",
+      "demo": "See the demo"
+    },
+    "footer": {
+      "disclaimer": "MindMom is a screening and support prototype. It never diagnoses and does not replace clinical care.",
+      "help": "Need to talk to someone now?",
+      "built": "Code Red ’26 · Unisys PS-10"
+    }
   }
 }

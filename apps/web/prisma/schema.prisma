@@ -16,6 +16,7 @@ enum Role {
   counselor
   clinician
   admin
+  family
 }
 
 enum RiskTier {
