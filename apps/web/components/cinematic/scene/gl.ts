@@ -49,21 +49,19 @@ void main(){
     p.y = mod(p.y + 1.8 + t * 0.03 * (0.5 + aSeed.w), 3.6) - 1.8;
     p.x += 0.05 * sin(t * 0.4 + aSeed.z * 20.);
   } else {
-    // orb: six twisted silk ribbons wrapped round a sphere + fine dust inside; amplitude ripples the ribbons
+    // Nine narrow ribbons sweep across the spherical surface, with fine dust inside.
     if (aSeed.w < 0.88) {
-      float band = floor(aSeed.y * 6.);
+      float lane = aSeed.y * 9.;
+      float band = floor(lane);
       vRibbon = band;
-      float th = (aSeed.x * 0.62 + band * 0.17) * TAU; // each ribbon spans ~60% of a turn → dense silk
-      float fl = t * (0.22 + 0.05 * band) * (mod(band, 2.) < 1. ? 1. : -1.);
-      float wdt = 0.025 + 0.13 * pow(0.5 + 0.5 * sin(th * 2. + band * 1.7 + fl * 1.3), 3.);
-      float across = (fract(aSeed.y * 6.) - 0.5) * wdt;
-      float twist = th * 1.5 + band + fl;
-      vec3 ring = vec3(cos(th + fl), 0., sin(th + fl));
-      vec3 up = vec3(0., 1., 0.);
-      vec3 q = ring * cos(across * 2.2) + up * sin(across * 2.2);
-      float fold = 0.10 * sin(twist) * (aSeed.z - 0.5) * 2.;
+      float th = aSeed.x * TAU;
+      float fl = t * (0.12 + 0.01 * band);
+      float width = 0.035 + 0.06 * pow(0.5 + 0.5 * sin(th * 2. + band + fl), 2.);
+      float lat = 0.23 * sin(th * 2. + band * 1.7 + fl) + (fract(lane) - 0.5) * width;
+      vec3 q = vec3(cos(th + fl) * cos(lat), sin(lat), sin(th + fl) * cos(lat));
+      float fold = 0.033 * sin(th * 2. + band + fl) * (aSeed.z - 0.5) * 2.;
       float r = 0.86 + fold + uAmp * 0.14 * sin(th * 6. + t * 5. + band) + uSpread * 0.03 * (aSeed.z - 0.5);
-      p = rotY(band * 0.9) * rotX(band * 0.62 + 0.35 + 0.25 * sin(fl * 0.5 + band)) * (q * r);
+      p = rotY(band * 2.39996) * rotX(acos(1. - (band + 0.5) * (2. / 9.))) * (q * r);
     } else {
       // dust: mostly inside the sphere, a few loose sparks just outside the rim
       vec3 dq = normalize(vec3(aSeed.x, aSeed.y, aSeed.z) * 2. - 1. + 0.0001);
@@ -114,10 +112,10 @@ void main(){
       // each ribbon runs violet-blue → magenta → hot amber along its length
       float g = 0.5 + 0.5 * sin(vSeed.x * 6.2831853 + vRibbon * 1.9);
       vec3 cool = mix(vec3(0.42, 0.30, 1.0), vec3(0.78, 0.30, 0.95), vSeed.z);
-      vec3 warm = mix(vec3(1.0, 0.45, 0.55), uC4 * 1.15, vSeed.z);
-      col = mix(cool, warm, smoothstep(0.25, 0.8, g) * (0.8 + 0.2 * uWarm)) * 1.4;
-      col = mix(col, vec3(1.0, 0.90, 0.72), smoothstep(0.94, 1.0, g) * 0.5);
-      add = 0.6;
+      vec3 warm = mix(vec3(0.96, 0.46, 0.64), uC4, vSeed.z);
+      col = mix(cool, warm, smoothstep(0.58, 1.0, g) * (0.68 + 0.28 * uWarm)) * 1.22;
+      col = mix(col, vec3(1.0, 0.86, 0.72), smoothstep(0.95, 1.0, g) * 0.18);
+      add = 0.44;
     }
   }
   col = mix(col, vec3(1.), pow(vSeed.w, 8.) * 0.5);
