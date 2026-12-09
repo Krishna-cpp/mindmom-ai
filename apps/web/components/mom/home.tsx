@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass";
-import { Scene } from "@/components/cinematic/scene/scene";
 import { LavenderWorld } from "@/components/cinematic/world";
 import { Button } from "@/components/ui/button";
 import { useMom } from "./mom-context";
@@ -53,10 +52,10 @@ export function Home() {
 
   return (
     <div className="px-4 py-5 sm:px-0">
-      <Scene mode="ambient" still={<LavenderWorld variant="dawn" />} className="!fixed inset-0 pointer-events-none" />
+      <div aria-hidden className="pointer-events-none fixed inset-0"><LavenderWorld variant="dawn" /></div>
       <div className="relative space-y-3">
         <GlassCard as="header" className="!py-5">
-          <MonoLabel className="text-ink-muted">
+          <MonoLabel className="block min-h-[3.2em] text-ink-muted">
             {dateLabel}
             {week > 0 && <> · {t("week", { week })}</>}
           </MonoLabel>
@@ -65,7 +64,7 @@ export function Home() {
         </GlassCard>
 
         {/* (a) Today's check-in */}
-        <GlassCard as="section" aria-labelledby="today-checkin" className="!py-5">
+        <GlassCard as="section" aria-labelledby="today-checkin" className="flex min-h-[22rem] flex-col justify-center !py-5 sm:min-h-[19rem]">
           <MonoLabel className="text-ink-muted">{primaryEpds ? t("epdsTitle") : t("todayCheckin")}</MonoLabel>
           <h2 id="today-checkin" className="mt-2 font-display text-[1.75rem] leading-[1.2] text-ink">
             {primaryEpds ? t("epdsBody") : doneToday ? t("doneTitle") : t(`prompts.${prompt}`)}

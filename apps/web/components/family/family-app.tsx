@@ -30,13 +30,14 @@ export function FamilyApp() {
   return (
     <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
       <GlassPanel className="mm-enter">
-        <MonoLabel as="p">Trusted family</MonoLabel>
-        <DisplayTitle as="h1" size="md" className="mt-2" lead={name ? `Supporting ${name}` : "Supporting her"} />
+        <MonoLabel as="p" className="min-h-[1.5em]">Trusted family{name ? ` · ${name}` : ""}</MonoLabel>
+        <DisplayTitle as="h1" size="md" className="mt-2" lead="Supporting her" />
         <p className="mt-3 text-sm text-[var(--mm-ink-muted)]">
           You see only the requests she sends you. Her check-ins, journal and anything she shares with her care team stay private. She can remove your access at any time.
         </p>
-        {data && data.mothers.length === 0 && <p className="mt-4 text-[15px] font-medium" role="status">You are not connected to anyone right now.</p>}
-        {error && <p className="mt-4 text-sm" role="alert">Couldn&apos;t load. Retrying…</p>}
+        <p className="mt-4 min-h-[1.5em] text-[15px] font-medium" role="status">
+          {error ? "Couldn't load. Retrying…" : data && data.mothers.length === 0 ? "You are not connected to anyone right now." : ""}
+        </p>
       </GlassPanel>
 
       <GlassCard as="section" aria-labelledby="fam-req" className="!p-5 sm:!p-6" data-testid="family-requests">

@@ -1,8 +1,10 @@
 "use client";
 /**
- * <Scene>: the ONE shared WebGL canvas (docs/REDESIGN_PLAN.md §3). Lazy (`next/dynamic`, ssr:false) and mounted
- * after first paint during idle time, so LCP is always text/CSS. A static still renders underneath and is the
- * finished look when WebGL is skipped. Only used on `/`, `/mom` and `/mom/companion`.
+ * <Scene>: the ONE shared WebGL canvas (docs/REDESIGN_PLAN.md §3). Lazy (`next/dynamic`, ssr:false) and mounted only
+ * after the visitor's FIRST INTERACTION (scroll, tap, key), then at idle time. Building the scene (shader compile +
+ * particle buffers) is one ~2.5 s main-thread task under Lighthouse's throttled mobile profile, so it must never run
+ * during page load. A static still renders underneath and is the finished look until then, or when WebGL is skipped.
+ * Only used on `/` and `/mom/companion`.
  */
 import dynamic from "next/dynamic";
 import * as React from "react";
@@ -34,14 +36,20 @@ export function Scene({ still, className, label, ...rest }: SceneProps) {
       return;
     }
     let cancelled = false;
-    void import("./gl").then(({ shouldUseStill }) => {
-      if (cancelled || shouldUseStill()) return;
-      const go = () => !cancelled && setMount(true);
-      if ("requestIdleCallback" in window) (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback(go, { timeout: 1500 });
-      else setTimeout(go, 600);
-    });
+    const EVENTS = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"] as const;
+    const onFirst = () => {
+      EVENTS.forEach((e) => window.removeEventListener(e, onFirst));
+      void import("./gl").then(({ shouldUseStill }) => {
+        if (cancelled || shouldUseStill()) return;
+        const go = () => !cancelled && setMount(true);
+        if ("requestIdleCallback" in window) (window as Window & { requestIdleCallback: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback(go, { timeout: 800 });
+        else setTimeout(go, 200);
+      });
+    };
+    EVENTS.forEach((e) => window.addEventListener(e, onFirst, { passive: true }));
     return () => {
       cancelled = true;
+      EVENTS.forEach((e) => window.removeEventListener(e, onFirst));
     };
   }, [reduceMotion]);
   return (

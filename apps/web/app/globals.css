@@ -215,7 +215,8 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 
 /* ---- Redesign: restrained motion + soft circle ---------------------------------- */
 .mm-enter { animation: mm-enter 180ms ease-out both; }
-@keyframes mm-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* transform only: an opacity-0 start hides the LCP element from Chrome (NO_LCP) */
+@keyframes mm-enter { from { transform: translateY(6px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mm-enter { animation: none; } }
 .mm-soft-circle { background: radial-gradient(circle at 35% 30%, #f3c9b4 0%, #d98a6c 55%, #c47358 100%); }
 
