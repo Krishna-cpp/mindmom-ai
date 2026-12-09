@@ -96,6 +96,53 @@ describe.runIf(DB)("workflow 2: family support request → acknowledgement", () 
   });
 });
 
+describe.runIf(DB)("support request routing", () => {
+  it("lists requests only for their intended audience and assigned ASHA", async () => {
+    await care.linkFamily(mom);
+    const toFamily = await prisma.supportRequest.create({ data: { motherId, kind: "family" } });
+    const callback = await prisma.supportRequest.create({ data: { motherId, kind: "callback" } });
+    const toAsha = await prisma.supportRequest.create({ data: { motherId, kind: "asha" } });
+    const toOtherAsha = await prisma.supportRequest.create({ data: { motherId: otherMotherId, kind: "asha" } });
+    const fixtureIds = new Set([toFamily.id, callback.id, toAsha.id, toOtherAsha.id]);
+
+    for (const [actor, expected] of [
+      [mom, [toFamily.id, callback.id, toAsha.id]],
+      [family, [toFamily.id]],
+      [stranger, []],
+      [asha, [toAsha.id]],
+      [otherAsha, [toOtherAsha.id]],
+      [clinician, [callback.id]],
+    ] as const) {
+      const result = await care.listSupportRequests(actor);
+      expect(result.status).toBe(200);
+      if (result.status !== 200) throw new Error("Support requests could not be listed");
+      const visible = result.body.requests.map((request) => request.id).filter((id) => fixtureIds.has(id));
+      expect(visible.sort()).toEqual([...expected].sort());
+    }
+  });
+
+  it("rejects acknowledgements from the wrong audience without changing the request", async () => {
+    const callback = await prisma.supportRequest.create({ data: { motherId, kind: "callback" } });
+    const toAsha = await prisma.supportRequest.create({ data: { motherId, kind: "asha" } });
+    for (const [actor, id] of [
+      [null, callback.id],
+      [mom, callback.id],
+      [family, callback.id],
+      [asha, callback.id],
+      [clinician, toAsha.id],
+      [otherAsha, toAsha.id],
+    ] as const) {
+      expect((await care.acknowledgeSupportRequest(actor, id)).status).toBe(403);
+    }
+    expect(await prisma.supportRequest.count({ where: { id: { in: [callback.id, toAsha.id] }, status: "acknowledged" } })).toBe(0);
+
+    expect((await care.acknowledgeSupportRequest(clinician, callback.id)).status).toBe(200);
+    expect((await care.acknowledgeSupportRequest(asha, toAsha.id)).status).toBe(200);
+    expect(await prisma.supportRequest.findUnique({ where: { id: callback.id } })).toMatchObject({ acknowledgedBy: clinician.uid });
+    expect(await prisma.supportRequest.findUnique({ where: { id: toAsha.id } })).toMatchObject({ acknowledgedBy: asha.uid });
+  });
+});
+
 describe.runIf(DB)("workflow 1 backend: clinician → ASHA follow-up → completed", () => {
   it("assigns to the mother's ASHA; only that ASHA can complete it; audited", async () => {
     const c = await care.createFollowUp(clinician, { motherId, note: "Home visit this week, please." });
@@ -135,5 +182,16 @@ describe.runIf(DB)("appointments", () => {
     expect((await care.updateAppointment(clinician, id, { status: "cancelled" })).status).toBe(200);
     const after = (await care.listAppointments(mom)).body as { appointments: Array<{ id: string }> };
     expect(after.appointments.find((a) => a.id === id)).toBeUndefined();
+  });
+
+  it("ignores a motherId filter from a mother session and returns only her visits", async () => {
+    const at = new Date(Date.now() + 86_400_000);
+    const own = await prisma.appointment.create({ data: { motherId, clinicianId: clinician.uid, at } });
+    const other = await prisma.appointment.create({ data: { motherId: otherMotherId, clinicianId: clinician.uid, at, note: "Care team only" } });
+    const result = await care.listAppointments(mom, otherMotherId);
+    expect(result).toMatchObject({ status: 200, body: { appointments: [{ id: own.id, motherId, note: null }] } });
+
+    const staff = await care.listAppointments(clinician, otherMotherId);
+    expect(staff).toMatchObject({ status: 200, body: { appointments: [{ id: other.id, motherId: otherMotherId, note: "Care team only" }] } });
   });
 });
