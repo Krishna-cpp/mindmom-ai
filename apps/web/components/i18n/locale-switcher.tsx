@@ -20,27 +20,30 @@ export function LocaleSwitcher({ variant = "short", className }: { variant?: "sh
   React.useEffect(() => setValue(locale), [locale]);
 
   return (
-    <SegmentedControl
-      aria-label={t("label")}
-      size={variant === "short" ? "sm" : "lg"}
-      className={className}
-      value={value}
-      onValueChange={(next) => {
-        setValue(next);
-        startTransition(async () => {
-          await setLocale(next);
-          router.refresh();
-        });
-      }}
-      options={locales.map((l) => ({
-        value: l,
-        label: (
-          <span lang={l} className={pending && value === l ? "opacity-60" : undefined}>
-            {variant === "short" ? localeLabels[l].short : localeLabels[l].native}
-          </span>
-        ),
-        ariaLabel: localeLabels[l].english,
-      }))}
-    />
+    <div className={className}>
+      <SegmentedControl
+        aria-label={t("label")}
+        size={variant === "short" ? "sm" : "lg"}
+        block={variant === "full"}
+        value={value}
+        onValueChange={(next) => {
+          setValue(next);
+          startTransition(async () => {
+            await setLocale(next);
+            router.refresh();
+          });
+        }}
+        options={locales.map((l) => ({
+          value: l,
+          label: (
+            <span lang={l} className={pending && value === l ? "opacity-60" : undefined}>
+              {variant === "short" ? localeLabels[l].short : localeLabels[l].native}
+            </span>
+          ),
+          ariaLabel: localeLabels[l].english,
+        }))}
+      />
+      {locale !== "en" && <p className="mt-1 text-xs text-ink-muted">{t("unvalidated")}</p>}
+    </div>
   );
 }

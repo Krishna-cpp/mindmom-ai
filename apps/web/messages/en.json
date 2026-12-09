@@ -65,6 +65,7 @@
     "language": {
       "label": "Language",
       "choose": "Choose your language",
+      "unvalidated": "Working translation · not yet validated",
       "en": "English",
       "hi": "हिन्दी",
       "kn": "ಕನ್ನಡ"
