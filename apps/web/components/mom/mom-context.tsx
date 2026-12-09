@@ -8,6 +8,8 @@
 import * as React from "react";
 import { flush, onQueueChange } from "@/lib/offline/queue";
 import { getSession } from "@/lib/services/auth";
+import { getMother } from "@/lib/services/mother";
+import { ServiceError } from "@/lib/services/http";
 import { getMotherId, KEYS, read, setMotherId, write, type MotherView } from "./store";
 
 type Status = "loading" | "none" | "ready" | "error";
@@ -33,10 +35,6 @@ export function useMom() {
   return v;
 }
 
-async function fetchView(id: string): Promise<Response> {
-  return fetch(`/api/mothers/${id}`, { cache: "no-store", credentials: "same-origin" });
-}
-
 export function MomProvider({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = React.useState<Status>("loading");
   const [motherId, setId] = React.useState<string | null>(null);
@@ -47,18 +45,22 @@ export function MomProvider({ children }: { children: React.ReactNode }) {
 
   const load = React.useCallback(async (id: string) => {
     try {
-      let res = await fetchView(id);
-      if (res.status === 401 || res.status === 403) {
+      const view = await getMother(id).catch(async (error: unknown) => {
+        if (!(error instanceof ServiceError) || (error.status !== 401 && error.status !== 403)) throw error;
         // Session cookie missing — re-establish it for this mother (prototype login).
         const login = await fetch("/api/auth/demo", {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ role: "mother", motherId: id }),
         });
-        if (login.status === 404) res = login;
-        else res = await fetchView(id);
-      }
-      if (res.status === 404) {
+        if (login.status === 404) throw new ServiceError(404, "Unknown mother");
+        return getMother(id);
+      });
+      write(KEYS.cache, view);
+      setMother(view);
+      setStatus("ready");
+    } catch (error) {
+      if (error instanceof ServiceError && error.status === 404) {
         setMotherId(null);
         write(KEYS.cache, null);
         setId(null);
@@ -66,12 +68,6 @@ export function MomProvider({ children }: { children: React.ReactNode }) {
         setStatus("none");
         return;
       }
-      if (!res.ok) throw new Error(String(res.status));
-      const view = (await res.json()) as MotherView;
-      write(KEYS.cache, view);
-      setMother(view);
-      setStatus("ready");
-    } catch {
       const cached = read<MotherView | null>(KEYS.cache, null);
       if (cached && cached.id === id) {
         setMother(cached);

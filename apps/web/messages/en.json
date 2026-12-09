@@ -138,6 +138,40 @@
     }
   },
   "mom": {
+    "mood": {
+      "title": "Mood check-in",
+      "choose": "What feels closest today?",
+      "note": "Optional note",
+      "save": "Save mood",
+      "saved": "Mood saved.",
+      "queued": "Mood saved on this device. It will sync when you’re online.",
+      "error": "Your mood couldn’t be saved. Please try again.",
+      "history": "Mood history",
+      "range": "History range",
+      "week": "Week",
+      "month": "Month",
+      "empty": "No mood entries in this period yet.",
+      "states": {
+        "heavy": "Heavy",
+        "low": "Low",
+        "steady": "Steady",
+        "light": "Lighter",
+        "bright": "Bright"
+      }
+    },
+    "trends": {
+      "title": "Insights",
+      "moodNav": "Mood",
+      "monthTitle": "Days you checked in this month",
+      "monthCount": "{count, plural, one {# day} other {# days}}",
+      "screeningHistory": "Past check-ins",
+      "noScreenings": "No weekly reflections yet.",
+      "appointments": "Upcoming appointments",
+      "noAppointments": "No appointments yet",
+      "appointmentSource": "Coming from your care team.",
+      "noEntry": "No check-in",
+      "chartKeys": "Use the left and right arrow keys to read each day."
+    },
     "onboarding": {
       "welcomeTitle": "Hi. I'm here for the <em>in-between</em> days.",
       "welcomeBody": "A minute a day to check in with yourself — by speaking or writing. No judgement, no right answers.",
@@ -355,6 +389,8 @@
     }
   },
   "checkin": {
+    "stepProgress": "Step {step} of 3",
+    "savedTitle": "Thank you — saved",
     "title": "Today's check-in",
     "intro": "Tell me a little about today. Speak or type — whichever feels easier.",
     "prompts": {
@@ -444,6 +480,7 @@
     "seeWeeks": "See your weeks"
   },
   "epds": {
+    "purpose": "This short, 10-question check asks about the past 7 days. It helps your care team support you. It is not a test result about you.",
     "title": "A few questions about the past 7 days",
     "intro": "These are questions many care teams use. There are no right or wrong answers.",
     "progress": "Question {current} of {total}",

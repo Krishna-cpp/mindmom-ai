@@ -49,7 +49,7 @@ export function RatingScale({
               data-value={v}
               onClick={() => onChange(v)}
               className={cn(
-                "relative size-[52px] overflow-hidden rounded-full transition-[box-shadow,opacity] duration-150 active:opacity-70",
+                "relative size-[52px] min-h-11 min-w-11 overflow-hidden rounded-full motion-safe:transition-[box-shadow,opacity] active:opacity-70",
                 selected ? "ring-2 ring-accent ring-offset-2 ring-offset-bg" : "ring-1 ring-border-strong",
               )}
             >

@@ -4,7 +4,7 @@ import { ChevronRight, HeartHandshake, Waves } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { DisplayTitle, GlassCard, MonoLabel, Scrim } from "@/components/cinematic/glass";
+import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass";
 import { Scene } from "@/components/cinematic/scene/scene";
 import { LavenderWorld } from "@/components/cinematic/world";
 import { Button } from "@/components/ui/button";
@@ -55,7 +55,7 @@ export function Home() {
     <div className="px-4 py-5 sm:px-0">
       <Scene mode="ambient" still={<LavenderWorld variant="dawn" />} className="!fixed inset-0 pointer-events-none" />
       <div className="relative space-y-3">
-        <GlassCard as="header">
+        <GlassCard as="header" className="!py-5">
           <MonoLabel className="text-ink-muted">
             {dateLabel}
             {week > 0 && <> · {t("week", { week })}</>}
@@ -65,7 +65,7 @@ export function Home() {
         </GlassCard>
 
         {/* (a) Today's check-in */}
-        <GlassCard as="section" aria-labelledby="today-checkin">
+        <GlassCard as="section" aria-labelledby="today-checkin" className="!py-5">
           <MonoLabel className="text-ink-muted">{primaryEpds ? t("epdsTitle") : t("todayCheckin")}</MonoLabel>
           <h2 id="today-checkin" className="mt-2 font-display text-[1.75rem] leading-[1.2] text-ink">
             {primaryEpds ? t("epdsBody") : doneToday ? t("doneTitle") : t(`prompts.${prompt}`)}
@@ -96,12 +96,12 @@ export function Home() {
 
         <nav className="space-y-3">
           {/* (b) Your week */}
-          <Row href="/mom/weeks" icon={<Waves />} title={t("weeksTitle")} body={t("weeksBody")} />
+          <Row href="/mom/insights" icon={<Waves />} title={t("weeksTitle")} body={t("weeksBody")} />
           {/* (c) Get help now: always visible */}
           <Row href={helpHref} external testId="home-help" icon={<HeartHandshake className="text-accent" />} title={t("getHelp")} body={t("getHelpBody")} />
         </nav>
 
-        <Scrim className="!p-3 text-center text-footnote text-white">{t("disclaimer")}</Scrim>
+        <footer className="mm-glass rounded-md px-3 py-2 text-center text-footnote text-ink-muted">{t("disclaimer")}</footer>
       </div>
     </div>
   );

@@ -4,6 +4,7 @@
  * Every access is wrapped: private mode / blocked storage must never break the app.
  */
 import type { ConsentScopes, ProsodyFeatures, WearableFeatures } from "@mindmom/shared";
+export type { MotherDay, MotherView } from "@/lib/services/mother";
 
 export const KEYS = {
   motherId: "mm_mother_id",
@@ -50,25 +51,6 @@ export function setMotherId(id: string | null) {
   } catch {
     /* ignore */
   }
-}
-
-export interface MotherDay {
-  at: string;
-  mood: number | null;
-  sleep: number | null;
-  energy: number | null;
-  mode: string;
-}
-
-export interface MotherView {
-  id: string;
-  pseudoId?: string;
-  name: string | null;
-  locale: "en" | "hi" | "kn";
-  deliveryDate: string;
-  consent: ConsentScopes & { version: string | null };
-  days: MotherDay[];
-  lastEpdsAt: string | null;
 }
 
 /** Exactly what the last check-in sent (or will send, if queued). */

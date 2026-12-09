@@ -1,11 +1,5 @@
-"use client";
-
-import { useMom } from "@/components/mom/mom-context";
-import { HomeSkeleton } from "@/components/mom/states";
-import { Weeks } from "@/components/mom/weeks";
+import { redirect } from "next/navigation";
 
 export default function WeeksPage() {
-  const { status } = useMom();
-  if (status !== "ready") return <HomeSkeleton />;
-  return <Weeks />;
+  redirect("/mom/insights");
 }

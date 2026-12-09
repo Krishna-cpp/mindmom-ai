@@ -7,6 +7,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useTranslations } from "next-intl";
 import {
   Activity, Bell, CalendarDays, ClipboardList, HandHeart, Heart, Home, LayoutGrid, LifeBuoy, LogOut,
   Settings, Shield, Sparkles, UserCog, Users,
@@ -14,7 +15,7 @@ import {
 import { cn } from "../ui/cn";
 
 export type DockRole = "mother" | "clinician" | "counselor" | "asha" | "family" | "admin";
-type Item = { href: string; label: string; icon: React.ComponentType<{ className?: string }> };
+type Item = { href: string; label: string; icon: React.ComponentType<{ className?: string }>; mobileOnly?: boolean };
 
 const ITEMS: Record<DockRole, { main: Item[]; more?: Item[] }> = {
   mother: {
@@ -22,11 +23,12 @@ const ITEMS: Record<DockRole, { main: Item[]; more?: Item[] }> = {
       { href: "/mom", label: "Home", icon: Home },
       { href: "/mom/companion", label: "Companion", icon: Sparkles },
       { href: "/mom/checkin", label: "Check-in", icon: Heart },
-      { href: "/mom/weeks", label: "Your week", icon: Activity },
     ],
     more: [
       { href: "/mom/epds", label: "Weekly screening", icon: ClipboardList },
       { href: "/mom/privacy", label: "Privacy & settings", icon: Settings },
+      { href: "/mom/insights", label: "Insights", icon: Activity, mobileOnly: true },
+      { href: "/mom/mood", label: "Mood", icon: Heart },
     ],
   },
   clinician: {
@@ -47,15 +49,20 @@ const ITEMS: Record<DockRole, { main: Item[]; more?: Item[] }> = {
     ],
   },
 };
+const INSIGHTS: Item = { href: "/mom/insights", label: "Insights", icon: Activity };
 ITEMS.counselor = ITEMS.clinician;
 
 export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRole; motherId?: string | null; notifications?: number; dark?: boolean }) {
   const path = usePathname();
+  const t = useTranslations("mom.trends");
   const router = useRouter();
   const [moreOpen, setMoreOpen] = React.useState(false);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const { main, more = [] } = ITEMS[role];
   const showHelp = role === "mother" || role === "asha";
+  const localized = (item: Item) => item.href === "/mom/insights"
+    ? { ...item, label: t("title") }
+    : item.href === "/mom/mood" ? { ...item, label: t("moodNav") } : item;
   const helpHref = role === "mother" ? `/crisis?from=button${motherId ? `&m=${encodeURIComponent(motherId)}` : ""}` : "/crisis";
   const active = (href: string) => (href === "/mom" || href === "/clinic" || href === "/admin" ? path === href : path?.startsWith(href));
 
@@ -70,7 +77,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
         aria-label="Main"
         className={cn(
           "mm-glass fixed inset-x-1 bottom-3 z-50 flex items-center gap-0 rounded-[22px] px-1 py-1.5 sm:inset-x-auto sm:left-1/2 sm:top-4 sm:bottom-auto sm:-translate-x-1/2 sm:gap-1 sm:px-3",
-          role === "mother" && "max-sm:[&_.mm-dock-btn]:px-0 max-sm:[&_.mm-dock-label]:text-[9px] max-[359px]:[&_.mm-dock-label]:sr-only",
+          role === "mother" && "max-sm:grid max-sm:grid-cols-6 max-sm:[&_.mm-dock-btn]:w-full max-sm:[&_.mm-dock-btn]:px-0 max-sm:[&_.mm-dock-label]:whitespace-nowrap max-sm:[&_.mm-dock-label]:text-[9px] max-[359px]:[&_.mm-dock-label]:text-[8px]",
           dark && "[--mm-glass:#1b1328d9]",
         )}
         style={{ paddingBottom: "max(0.375rem, env(safe-area-inset-bottom))" }}
@@ -78,6 +85,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
         {main.map((it) => (
           <DockLink key={it.href} item={it} active={!!active(it.href)} />
         ))}
+        {role === "mother" && <DockLink item={localized(INSIGHTS)} active={!!active(INSIGHTS.href)} className="!hidden sm:!flex" />}
         {more.length > 0 && (
           <button type="button" onClick={() => setMoreOpen(true)} className="mm-dock-btn" aria-label="More" aria-haspopup="dialog" aria-expanded={moreOpen}>
             <LayoutGrid className="size-5" aria-hidden />
@@ -90,7 +98,7 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
             <span className="mm-dock-label">Get help</span>
           </a>
         )}
-        <div className="relative ml-1">
+        <div className="relative sm:ml-1">
           <button type="button" onClick={() => setMenuOpen((v) => !v)} className="mm-dock-btn" aria-haspopup="menu" aria-expanded={menuOpen} aria-label="Profile and notifications">
             <span className="relative">
               <UserCog className="size-5" aria-hidden />
@@ -117,8 +125,8 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
           <div role="dialog" aria-label="More" className="mm-glass mm-enter w-full rounded-t-[28px] p-4 sm:w-[420px] sm:rounded-[28px]" onClick={(e) => e.stopPropagation()}>
             <div className="grid grid-cols-2 gap-2">
               {more.map((it) => (
-                <Link key={it.href} href={it.href} onClick={() => setMoreOpen(false)} className="flex min-h-14 items-center gap-3 rounded-2xl px-4 text-[15px] font-medium hover:bg-[var(--mm-accent-soft)]">
-                  <it.icon className="size-5 text-[var(--mm-accent)]" /> {it.label}
+                <Link key={it.href} href={it.href} aria-current={active(it.href) ? "page" : undefined} onClick={() => setMoreOpen(false)} className={cn("flex min-h-14 items-center gap-3 rounded-2xl px-4 text-[15px] font-medium hover:bg-[var(--mm-accent-soft)]", it.mobileOnly && "sm:hidden")}>
+                  <it.icon className="size-5 shrink-0 text-[var(--mm-accent)]" /> {localized(it).label}
                 </Link>
               ))}
             </div>
@@ -130,10 +138,10 @@ export function Dock({ role, motherId, notifications = 0, dark }: { role: DockRo
   );
 }
 
-function DockLink({ item, active }: { item: Item; active: boolean }) {
+function DockLink({ item, active, className }: { item: Item; active: boolean; className?: string }) {
   const Icon = item.icon;
   return (
-    <Link href={item.href} aria-label={item.label} aria-current={active ? "page" : undefined} className={cn("mm-dock-btn", active && "mm-dock-active")}>
+    <Link href={item.href} aria-label={item.label} aria-current={active ? "page" : undefined} className={cn("mm-dock-btn", active && "mm-dock-active", className)}>
       <Icon className="size-5" aria-hidden />
       <span className="mm-dock-label">{item.label}</span>
     </Link>

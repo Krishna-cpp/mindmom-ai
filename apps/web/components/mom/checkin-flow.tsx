@@ -12,10 +12,11 @@ import { sendOrQueue } from "@/lib/offline/queue";
 import { assessTextSync } from "@/lib/safety";
 import { Orb } from "@/components/orb/orb";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/components/ui/cn";
+import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
 import { Textarea } from "@/components/ui/input";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FlowHeader } from "./flow-header";
+import { DawnBackdrop } from "./dawn-backdrop";
 import { useMom } from "./mom-context";
 import { RatingScale } from "./rating-scale";
 import { KEYS, read, write, type LastUpload, type PendingWearable } from "./store";
@@ -39,6 +40,7 @@ export function countNumbers(p: ProsodyFeatures): number {
 
 export function CheckinFlow() {
   const t = useTranslations("checkin");
+  const actions = useTranslations("common.actions");
   const router = useRouter();
   const reduce = useReducedMotion();
   const { mother, motherId, refresh } = useMom();
@@ -210,6 +212,7 @@ export function CheckinFlow() {
   const allRated = !!(ratings.mood && ratings.sleep && ratings.energy);
   const mm = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`;
   const fullscreenVoice = stage === "capture" && mode === "voice" && (voice === "recording" || voice === "processing" || voice === "starting");
+  const step = stage === "capture" || stage === "kept" ? 1 : stage === "rate" ? 2 : 3;
 
   const fade = {
     initial: reduce ? { opacity: 0 } : { opacity: 0, y: 16 },
@@ -219,14 +222,17 @@ export function CheckinFlow() {
   };
 
   return (
-    <div className="flex min-h-dvh flex-col">
+    <div className="px-4 py-5 sm:px-0">
+      <DawnBackdrop />
+      <GlassPanel className="relative !p-4 sm:!p-6">
       <FlowHeader
+        center={<MonoLabel className="text-ink-muted">{t("stepProgress", { step })}</MonoLabel>}
         onBack={stage === "rate" ? () => setStage(mode === "voice" && prosody ? "kept" : "capture") : stage === "kept" ? () => setStage("capture") : undefined}
       />
 
       <AnimatePresence mode="wait" initial={false}>
         {stage === "capture" && (
-          <motion.main key={`capture-${mode}`} {...fade} className="flex flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+          <motion.main key={`capture-${mode}`} {...fade} className="flex flex-col">
             {!fullscreenVoice && (
               <SegmentedControl
                 block
@@ -246,9 +252,7 @@ export function CheckinFlow() {
 
             {mode === "voice" ? (
               <div className="flex flex-1 flex-col items-center text-center">
-                <h1 className="mt-10 px-2 font-display text-[2rem] leading-[1.15] text-ink">
-                  {voice === "processing" ? t("processing") : t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)}
-                </h1>
+                <DisplayTitle size="md" className="mt-6 px-2 normal-case !leading-tight" lead={voice === "processing" ? t("processing") : t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)} />
                 <p className="mt-3 min-h-6 text-callout text-ink-muted" aria-live="polite">
                   {voice === "recording" ? t("listening") : voice === "error" ? "" : t("voiceHint")}
                 </p>
@@ -324,7 +328,7 @@ export function CheckinFlow() {
               </div>
             ) : (
               <div className="flex flex-1 flex-col">
-                <h1 className="mt-10 font-display text-[2rem] leading-[1.15] text-ink">{t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)}</h1>
+                <DisplayTitle size="md" className="mt-6 normal-case !leading-tight" lead={t(`voicePrompts.${VOICE_PROMPTS[promptIdx]}`)} />
                 <p className="mt-3 text-callout text-ink-muted">{t("journalHint")}</p>
                 <label htmlFor="journal" className="sr-only">
                   {t("journalLabel")}
@@ -348,7 +352,7 @@ export function CheckinFlow() {
                 </Link>
                 <div className="mt-auto pt-6">
                   <Button size="xl" block onClick={continueFromText} data-testid="text-continue">
-                    {text.trim() ? t("continue") : t("skipWriting")}
+                    {text.trim() ? actions("next") : t("skipWriting")}
                   </Button>
                 </div>
               </div>
@@ -357,8 +361,8 @@ export function CheckinFlow() {
         )}
 
         {stage === "kept" && prosody && (
-          <motion.main key="kept" {...fade} className="flex flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <h1 className="mt-10 text-center font-display text-[2rem] leading-[1.15] text-ink">{t("keptTitle")}</h1>
+          <motion.main key="kept" {...fade} className="flex flex-col">
+            <DisplayTitle size="md" className="mt-6 text-center normal-case !leading-tight" lead={t("keptTitle")} />
             <p className="mx-auto mt-3 max-w-sm text-center text-callout text-ink-muted">{t("keptBody", { count: countNumbers(prosody) })}</p>
             <ul className="mt-8 flex flex-col divide-y divide-border border-y border-border">
               <KeptRow icon={<Trash2 />} tone="sage" title={t("keptAudio")} value={t("keptAudioValue")} />
@@ -371,20 +375,20 @@ export function CheckinFlow() {
               />
               {wearable && consent?.wearable && <KeptRow icon={<Watch />} tone="lilac" title={t("keptWearable")} value={wearable.date} />}
             </ul>
-            <Link href="/mom/privacy#left" className="mt-3 self-center px-2 py-3 text-subhead font-medium text-accent">
+            <Link href="/mom/privacy#left" className="mt-3 inline-flex min-h-11 items-center self-center px-2 text-subhead font-medium text-accent">
               {t("keptSeeExact")}
             </Link>
             <div className="mt-auto pt-6">
               <Button size="xl" block onClick={() => setStage("rate")} data-testid="kept-continue">
-                {t("continue")}
+                {actions("next")}
               </Button>
             </div>
           </motion.main>
         )}
 
         {stage === "rate" && (
-          <motion.main key="rate" {...fade} className="flex flex-1 flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-            <h1 className="mt-6 font-display text-[2rem] leading-[1.15] text-ink">{t("rateTitle")}</h1>
+          <motion.main key="rate" {...fade} className="flex flex-col">
+            <DisplayTitle size="md" className="mt-6 normal-case !leading-tight" lead={t("rateTitle")} />
             <div className="mt-8 flex flex-col gap-8">
               <RatingScale
                 name="mood"
@@ -411,7 +415,7 @@ export function CheckinFlow() {
                 onChange={(v) => setRatings((r) => ({ ...r, energy: v }))}
               />
             </div>
-            <div className="sticky bottom-0 mt-auto bg-bg pb-1 pt-4">
+            <div className="mt-auto pt-6">
               <Button size="xl" block disabled={!allRated} onClick={() => void submit()} data-testid="checkin-submit">
                 {t("submit")}
               </Button>
@@ -420,10 +424,10 @@ export function CheckinFlow() {
         )}
 
         {(stage === "saving" || stage === "done") && (
-          <motion.main key="done" {...fade} className="flex flex-1 flex-col items-center px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-center">
-            <h1 className="mt-16 font-display text-[2rem] leading-[1.15] text-ink" data-testid={stage === "done" ? "checkin-done" : undefined}>
-              {stage === "saving" ? t("saving") : t("doneTitle")}
-            </h1>
+          <motion.main key="done" {...fade} className="flex flex-col items-center text-center">
+            <div data-testid={stage === "done" ? "checkin-done" : undefined}>
+              <DisplayTitle size="md" className="mt-6 normal-case !leading-tight" lead={stage === "saving" ? t("saving") : queued ? t("doneTitle") : t("savedTitle")} />
+            </div>
             {stage === "done" && (
               <>
                 <p className="mt-3 max-w-xs text-callout text-ink-muted">{t(supportiveKey(ratings))}</p>
@@ -433,7 +437,7 @@ export function CheckinFlow() {
                     <Link href="/mom">{t("backHome")}</Link>
                   </Button>
                   <Button asChild size="lg" variant="ghost" block>
-                    <Link href="/mom/weeks">{t("seeWeeks")}</Link>
+                    <Link href="/mom/insights">{t("seeWeeks")}</Link>
                   </Button>
                 </div>
               </>
@@ -441,6 +445,7 @@ export function CheckinFlow() {
           </motion.main>
         )}
       </AnimatePresence>
+      </GlassPanel>
     </div>
   );
 }

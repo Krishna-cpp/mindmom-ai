@@ -27,8 +27,14 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
   - Live microphone levels and on-device voice features, chat with EN/HI/KN replies and crisis routing, and a redirect from `/mom/chat`.
   - First-load JS: `/mom` 178 kB, `/mom/companion` 187 kB. Vitest 168/168 and mother E2E 1/1. Both 390×844 screenshots are in `apps/web/e2e/__screens__/`.
 
+- [x] Step 3b, Check-in, mood, weekly reflection, and insights
+  - Six mobile dock items with Insights in More and a footer in the home page flow.
+  - Static dawn backdrops, check-in progress and confirmation, mood capture with a local crisis check, and mood, sleep, and energy trends.
+  - Screening dates use the latest reflection date available in the mother view. The appointments card is ready for care team data in step 4.
+  - First-load JS in kB: home 179, check-in 190, mood 185, EPDS 196, insights 179. Vitest 168/168 and mother E2E 1/1.
+
 ## Pending (in order)
-3b. Remaining mother screens in the redesign plan
+3c. Garden, wellness, journal, support, privacy
 4. Clinician, ASHA, family (+ backend), admin, demo room
 5. Workflows 1–3 with E2E specs
 6. Quality pass: screenshots ×2, lint, tsc, all tests, build, Lighthouse, deck rebuild
@@ -40,4 +46,4 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
 - Fonts: Instrument Serif, Inter, Geist Mono and Noto Sans (Deva + Knda): 4 families.
 
 ## Exact next step
-Step 3b, mother app. Restyle the existing `/mom/checkin` flow, preserving voice and text capture, ratings, privacy details, and offline submission.
+3c: garden, wellness, journal, support, privacy

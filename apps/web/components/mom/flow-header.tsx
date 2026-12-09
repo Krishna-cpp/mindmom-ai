@@ -4,29 +4,23 @@ import { ChevronLeft, X } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { HelpPill } from "./shell";
 
-/** Header for full-screen flows (check-in, EPDS): close or back · centre slot · help pill. */
+/** Back navigation and progress for the check-in flows. */
 export function FlowHeader({ onBack, center }: { onBack?: () => void; center?: React.ReactNode }) {
   const t = useTranslations("common.actions");
-  const btn = "grid size-11 place-items-center rounded-pill text-ink transition-colors duration-150 hover:bg-ink/5";
+  const btn = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-pill px-2 text-sm text-ink motion-safe:transition-colors hover:bg-ink/5";
   return (
-    <div className="sticky top-0 z-30 bg-bg pt-safe">
-      <div className="relative flex h-[52px] items-center justify-between px-2">
-        {onBack ? (
-          <button type="button" onClick={onBack} aria-label={t("back")} className={btn}>
-            <ChevronLeft className="size-6" />
-          </button>
-        ) : (
-          <Link href="/mom" aria-label={t("close")} className={btn}>
-            <X className="size-6" />
-          </Link>
-        )}
-        <div className="pointer-events-none absolute inset-x-20 flex justify-center">{center}</div>
-        <div className="pr-2">
-          <HelpPill compact />
-        </div>
-      </div>
-    </div>
+    <header className="flex min-h-12 items-center justify-between gap-3 border-b border-border pb-2">
+      {onBack ? (
+        <button type="button" onClick={onBack} className={btn}>
+          <ChevronLeft aria-hidden className="size-5" /> {t("back")}
+        </button>
+      ) : (
+        <Link href="/mom" className={btn}>
+          <X aria-hidden className="size-5" /> {t("close")}
+        </Link>
+      )}
+      {center}
+    </header>
   );
 }
