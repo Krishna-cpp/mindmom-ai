@@ -82,10 +82,10 @@ export function Wellness({ motherId }: { motherId: string }) {
           }} className="mt-1 min-h-11 w-full rounded-xl border border-border bg-surface-raised px-3">
             {PATTERNS.map((key) => <option key={key} value={key}>{t(`patterns.${key}`)}</option>)}
           </select>
-          <div className="mt-3 rounded-2xl bg-[#302145] px-4 py-4 text-center text-white motion-reduce:bg-accent-soft motion-reduce:text-ink">
+          <div className="mt-3 rounded-2xl bg-[#6e2a27] px-4 py-4 text-center text-white motion-reduce:bg-accent-soft motion-reduce:text-ink">
             {!reduced && (
               <div aria-hidden className="mx-auto grid h-32 place-items-center motion-reduce:hidden">
-                <div className="size-24 rounded-full border border-[#e3d1f9]/65 bg-[radial-gradient(circle_at_35%_30%,#ddcff8,#8061a7_65%,#543c72)] shadow-[0_0_32px_#c4a5f96b] motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-linear"
+                <div className="size-24 rounded-full border border-[#d7a99f]/65 bg-[radial-gradient(circle_at_35%_30%,#d7a99f,#b4553b_65%,#6e2a27)] shadow-[0_0_32px_#d7a99f55] motion-safe:transition-transform motion-safe:duration-100 motion-safe:ease-linear"
                   style={{ transform: `scale(${.8 + (complete ? 0 : .42 * expansion)})` }} />
               </div>
             )}

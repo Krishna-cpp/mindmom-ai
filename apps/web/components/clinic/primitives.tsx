@@ -150,7 +150,7 @@ export const CButton = React.forwardRef<
         size === "sm" && "h-7 px-2.5 text-[12.5px]",
         size === "md" && "h-8 px-3 text-[13px]",
         variant === "primary" && "bg-accent text-accent-ink hover:bg-accent-hover",
-        variant === "secondary" && "bg-surface-raised text-ink ring-1 ring-inset ring-border hover:bg-[#262630] hover:ring-border-strong/60",
+        variant === "secondary" && "bg-surface-raised text-ink ring-1 ring-inset ring-border hover:bg-surface-sunken hover:ring-border-strong/60",
         variant === "outline" && "text-ink ring-1 ring-inset ring-border hover:bg-ink/[0.05]",
         variant === "ghost" && "text-ink-muted hover:bg-ink/[0.06] hover:text-ink",
         variant === "danger" && "bg-tier-urgent-soft text-tier-urgent ring-1 ring-inset ring-tier-urgent/35 hover:bg-tier-urgent/20",

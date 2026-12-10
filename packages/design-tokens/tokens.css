@@ -3,7 +3,7 @@
    --------------------------------------------------------------------------
    Two themes, applied with a wrapper attribute:
      <div data-theme="mother">  warm, bone + plum, never alarming
-     <div data-theme="clinic">  near-black console, same accent family
+     <div data-theme="clinic">  light console, cobalt actions
    All semantic colours are SOLID hex (or #RRGGBBAA composited over --mm-bg)
    so packages/design-tokens/contrast-check.mjs can verify them.
    Tailwind v4 mapping lives in apps/web/app/globals.css (@theme inline).
@@ -94,77 +94,109 @@
 }
 
 [data-theme="clinic"] {
-  color-scheme: dark;
+  color-scheme: light;
 
-  --mm-bg: #120b1c;               /* near-black plum */
-  --mm-surface: #1b1328;
-  --mm-surface-raised: #241a35;
-  --mm-surface-sunken: #0c0713;
-  --mm-overlay: #000000a6;
+  --mm-bg: #f4eee6;               /* cool paper */
+  --mm-surface: #fcf8f2;
+  --mm-surface-raised: #fcf8f2;
+  --mm-surface-sunken: #ece2d8;
+  --mm-overlay: #1b171473;
 
-  --mm-ink: #f1ecf8;
-  --mm-ink-muted: #b7abcb;
-  --mm-ink-subtle: #948aa8;
-  --mm-ink-inverse: #120b1c;
+  --mm-ink: #1b1714;
+  --mm-ink-muted: #51453d;
+  --mm-ink-subtle: #65564b;
+  --mm-ink-inverse: #f4eee6;
 
-  --mm-border: #33264a;
-  --mm-border-strong: #75689a;
+  --mm-border: #d9c9bb;
+  --mm-border-strong: #857060;
 
-  --mm-accent: #aa96d5;           /* lavender */
-  --mm-accent-hover: #bba9e0;
-  --mm-accent-ink: #1a1027;
-  --mm-accent-soft: #aa96d524;
-  --mm-accent-soft-ink: #d8c9ef;
+  --mm-accent: #6e2a27;           /* oxblood */
+  --mm-accent-hover: #57201e;
+  --mm-accent-ink: #fcf8f2;
+  --mm-accent-soft: #eddeD6;
+  --mm-accent-soft-ink: #6e2a27;
 
-  --mm-sage: #8fb59a;
-  --mm-sage-soft: #8fb59a1f;
-  --mm-sage-ink: #a9d1b4;
-  --mm-lilac: #aa96d5;
-  --mm-lilac-soft: #aa96d51f;
-  --mm-lilac-ink: #d8c9ef;
-  --mm-honey-soft: #d9b45a1f;
-  --mm-honey-ink: #e6c677;
-  --mm-blush: #e8bcd5;
-  --mm-amber: #f2a65a;
+  --mm-sage: #288163;
+  --mm-sage-soft: #def4eb;
+  --mm-sage-ink: #26553e;
+  --mm-lilac: #6e2a27;
+  --mm-lilac-soft: #efe1d9;
+  --mm-lilac-ink: #6e2a27;
+  --mm-honey-soft: #fff1cd;
+  --mm-honey-ink: #61460b;
+  --mm-blush: #d7a99f;
+  --mm-amber: #c39445;
 
-  --mm-focus: #d8c9ef;
+  --mm-focus: #6e2a27;
 
   --mm-positive: var(--mm-sage-ink);
   --mm-attention: var(--mm-honey-ink);
-  --mm-destructive-soft: #f0566a1f;
-  --mm-destructive-soft-ink: #f59aa6;
+  --mm-destructive-soft: #ffe6e8;
+  --mm-destructive-soft-ink: #982f41;
 
   /* risk tiers — clinic only */
-  --mm-tier-low: #7fc8a0;
-  --mm-tier-watch: #f5b84a;
-  --mm-tier-elevated: #f59a62;
-  --mm-tier-urgent: #ff7a70;
-  --mm-tier-low-soft: #7fc8a01a;
-  --mm-tier-watch-soft: #f5b84a1a;
-  --mm-tier-elevated-soft: #f59a621a;
-  --mm-tier-urgent-soft: #ff7a701f;
+  --mm-tier-low: #24674b;
+  --mm-tier-watch: #765509;
+  --mm-tier-elevated: #97401c;
+  --mm-tier-urgent: #a33637;
+  --mm-tier-low-soft: #dff5eb;
+  --mm-tier-watch-soft: #fff0c9;
+  --mm-tier-elevated-soft: #ffe9d9;
+  --mm-tier-urgent-on: #f4eee6;
+  --mm-tier-urgent-soft: #ffe0df;
 
-  --mm-orb-1: #aa96d5;
-  --mm-orb-2: #7964a8;
-  --mm-orb-3: #e8bcd5;
-  --mm-orb-4: #f2a65a;
-  --mm-orb-glow: #f8f4fa;
-  --mm-sky-top: #21152f;
-  --mm-sky-mid: #35214d;
-  --mm-sky-low: #4a3466;
-  --mm-horizon: #120b1c;
-  --mm-water: #2a1d3d;
+  --mm-orb-1: #6e2a27;
+  --mm-orb-2: #6e2a27;
+  --mm-orb-3: #d7a99f;
+  --mm-orb-4: #c39445;
+  --mm-orb-glow: #f4eee6;
+  --mm-sky-top: #1e2230;
+  --mm-sky-mid: #6e2a27;
+  --mm-sky-low: #b4553b;
+  --mm-horizon: #f4eee6;
+  --mm-water: #66554b;
 
-  --mm-glass: #241a35cc;
-  --mm-glass-border: #aa96d533;
-  --mm-scrim: #0c0713b3;
+  --mm-glass: #fcf8f2f0;
+  --mm-glass-border: #d9c9bb;
+  --mm-scrim: #1b171473;
 
   --mm-grain-opacity: 0;
   --mm-grain-blend: soft-light;
 
-  --mm-shadow-sm: 0 1px 0 #ffffff08 inset, 0 1px 2px #00000066;
-  --mm-shadow-md: 0 1px 0 #ffffff0a inset, 0 8px 24px -8px #000000a6;
-  --mm-shadow-lg: 0 1px 0 #ffffff0d inset, 0 24px 64px -12px #000000cc;
+  --mm-shadow-sm: 0 1px 0 #ffffff85 inset, 0 1px 2px #1b171416;
+  --mm-shadow-md: 0 1px 0 #ffffff85 inset, 0 8px 24px -8px #1b171473;
+  --mm-shadow-lg: 0 1px 0 #ffffff0d inset, 0 24px 64px -12px #1b171428;
+}
+
+
+.pop-app-surface, .pop-mini {
+  --mm-bg: #f4eee6;
+  --mm-surface: #faf5ee;
+  --mm-surface-raised: #fcf8f2;
+  --mm-surface-sunken: #ece2d8;
+  --mm-ink: #1b1714;
+  --mm-ink-muted: #51453d;
+  --mm-ink-subtle: #65564b;
+  --mm-ink-inverse: #f4eee6;
+  --mm-accent: #6e2a27;
+  --mm-accent-ink: #f4eee6;
+  --mm-accent-hover: #57201e;
+  --mm-accent-soft: #ede0d6;
+  --mm-accent-soft-ink: #6e2a27;
+  --mm-border: #d9c9bb;
+  --mm-border-strong: #857060;
+  --mm-sage: #87977a;
+  --mm-sage-soft: #e3e8dc;
+  --mm-lilac: #d7a99f;
+  --mm-lilac-soft: #efe1d9;
+  --mm-lilac-ink: #6e2a27;
+  --mm-honey-soft: #f1e5c9;
+  --mm-blush: #d7a99f;
+  --mm-focus: #6e2a27;
+  --mm-glass: #fcf8f2f5;
+  --mm-glass-border: #d9c9bb;
+  --mm-shadow-md: 2px 2px 12px #1b17141a;
+  --mm-shadow-lg: 2px 2px 20px #1b171426;
 }
 
 /* ---------------------------------------------------------------------------

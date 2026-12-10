@@ -38,9 +38,9 @@ const DOMAIN: Record<Exclude<Sig, "energy">, [number | string, number | string]>
   text: ["dataMin - 0.1", "dataMax + 0.1"],
 };
 
-export function TrendChart({ model, height = 220 }: { model: TimelineModel; height?: number }) {
+export function TrendChart({ model, height = 220, initialSignal = "risk" }: { model: TimelineModel; height?: number; initialSignal?: Signal }) {
   const t = useTranslations("clinic.trend");
-  const [signal, setSignal] = React.useState<Signal>("risk");
+  const [signal, setSignal] = React.useState<Signal>(initialSignal);
   const [voice, setVoice] = React.useState<VoiceSub>("pitch");
   const [asTable, setAsTable] = React.useState(false);
   const [hoverT, setHoverT] = React.useState<number | null>(null);

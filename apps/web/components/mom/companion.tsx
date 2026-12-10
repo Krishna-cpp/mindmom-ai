@@ -6,9 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass";
-import { Scene } from "@/components/cinematic/scene/scene";
 import type { OrbState } from "@/components/cinematic/scene/gl";
-import { OrbStill } from "@/components/cinematic/world";
 import { Button } from "@/components/ui/button";
 import { startVoiceCheckIn, type VoiceSession } from "@/lib/audio/recorder";
 import { assessTextSync } from "@/lib/safety";
@@ -38,21 +36,20 @@ export function Companion({ motherId }: { motherId: string }) {
   const generation = useRef(0);
   const replyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const recordingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const amplitude = useRef(0);
+  const breathingForm = useRef<HTMLDivElement>(null);
   const waveform = useRef<HTMLDivElement>(null);
   const levels = useRef<number[]>(Array(BAR_COUNT).fill(0));
   const lastSample = useRef(0);
-  const getAmplitude = useCallback(() => amplitude.current, []);
   const recording = state === "listening" || state === "muted";
   const busy = opening || state === "thinking";
   const crisisHref = `/crisis?from=button&m=${encodeURIComponent(motherId)}`;
 
   const showLevel = useCallback((level: number) => {
-    amplitude.current = level;
     const now = performance.now();
     if (now - lastSample.current < 50) return;
     lastSample.current = now;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("mm-reduced-motion")) return;
+    breathingForm.current?.style.setProperty("--mic-scale", String(1 + Math.max(0, Math.min(1, level)) * .045));
     levels.current.push(level);
     levels.current.shift();
     waveform.current?.querySelectorAll<HTMLElement>("span").forEach((bar, index) => {
@@ -61,7 +58,7 @@ export function Companion({ motherId }: { motherId: string }) {
   }, []);
 
   function resetLevel() {
-    amplitude.current = 0;
+    breathingForm.current?.style.removeProperty("--mic-scale");
     levels.current.fill(0);
     waveform.current?.querySelectorAll<HTMLElement>("span").forEach((bar) => {
       bar.style.transform = "scaleY(0.12)";
@@ -191,26 +188,23 @@ export function Companion({ motherId }: { motherId: string }) {
 
   return (
     <main className="px-4 py-5 sm:px-0 lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-8 lg:px-6">
-      {/* full-bleed dark stage behind the whole page (covers the sky backdrop) */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_38%_45%,#1a0f33_0%,#0b0616_55%,#050309_100%)]" />
-      <section aria-label={t("title")} className="relative text-white lg:sticky lg:top-24">
+      <section aria-label={t("title")} className="relative text-ink lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-3">
-          <DisplayTitle lead={t("title")} size="lg" className="text-white" />
+          <DisplayTitle lead={t("title")} size="lg" />
           <select
             aria-label={t("language")}
             value={language}
             onChange={(event) => setLanguage(event.target.value as Language)}
-            className="min-h-11 min-w-16 rounded-xl border border-white/25 bg-white/10 px-2 text-sm text-white [&>option]:text-ink"
+            className="min-h-11 min-w-16 rounded-xl border border-border-strong bg-surface-raised px-2 text-sm text-ink"
           >
             {LANGUAGES.map((lang) => <option key={lang} value={lang}>{lang.toUpperCase()}</option>)}
           </select>
         </div>
-        <div className="relative -mt-6 lg:-mt-10">
-          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[94%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,#8c54bd32_0%,#8c54bd20_36%,#b4766c14_58%,transparent_73%)]" />
-          <Scene mode="orb" orbState={state} getAmplitude={getAmplitude} still={<OrbStill state={state} className="mx-auto block h-full max-w-full" />} className="h-[clamp(340px,80vh,900px)]" />
-          <div className="absolute inset-x-0 bottom-3 flex justify-center">
-            <MonoLabel role="status" className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white">{t(`states.${state}`)}</MonoLabel>
+        <div className="grid min-h-[320px] place-items-center rounded-[var(--mm-radius-xl)] bg-surface-sunken px-6 py-9 sm:min-h-[460px]">
+          <div ref={breathingForm} aria-hidden className="tender-mic-form w-[min(85%,460px)]">
+            <div className="tender-form" />
           </div>
+          <MonoLabel role="status" className="mt-5 rounded-full border border-border-strong bg-surface-raised px-4 py-2 text-ink">{t(`states.${state}`)}</MonoLabel>
         </div>
       </section>
 

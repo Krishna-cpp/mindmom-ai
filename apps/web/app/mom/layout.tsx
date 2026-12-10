@@ -14,12 +14,12 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F8F4FA",
+  themeColor: "#F4EEE6",
 };
 
 export default function MomLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeScope theme="mother" className="min-h-dvh">
+    <ThemeScope theme="mother" className="min-h-dvh pop-app-surface">
       <MomProvider>
         <MomShell>{children}</MomShell>
       </MomProvider>

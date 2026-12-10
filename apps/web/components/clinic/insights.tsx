@@ -227,8 +227,8 @@ export function EpdsBreakdown({ epds }: { epds: Epds[] }) {
                         <div
                           className={cn(
                             "mx-auto grid h-6 w-6 place-items-center rounded-[5px] font-mono text-[12px] tabular",
-                            i10 && v > 0 ? "bg-tier-urgent text-[#1c0f0a] font-semibold" : HEAT[v] ?? HEAT[0],
-                            !i10 && v >= 2 ? "text-[#1c0f0a]" : !(i10 && v > 0) && "text-ink-muted",
+                            i10 && v > 0 ? "bg-tier-urgent text-[var(--mm-tier-urgent-on)] font-semibold" : HEAT[v] ?? HEAT[0],
+                            !i10 && v >= 2 ? "text-[var(--mm-tier-urgent-on)]" : !(i10 && v > 0) && "text-ink-muted",
                             i10 && v === 0 && "ring-1 ring-inset ring-tier-urgent/25",
                           )}
                           title={`${tr(`epdsPanel.items.${i + 1}`)}: ${v}`}

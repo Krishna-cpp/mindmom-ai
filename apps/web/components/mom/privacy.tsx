@@ -171,7 +171,7 @@ export function Privacy() {
                     initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                     animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
                     exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                    className="max-h-80 overflow-auto rounded-lg bg-[#2a1b2e] p-4 font-mono text-[11.5px] leading-relaxed text-[#f3ece6]"
+                    className="max-h-80 overflow-auto rounded-lg bg-[#1e2230] p-4 font-mono text-[11.5px] leading-relaxed text-[#f3ece6]"
                   >
                     {JSON.stringify({ prosody: last.prosody, wearable: last.wearable, text: last.textSent ? "(encrypted on server if journal analysis is on)" : null, ...last.ratings }, null, 2)}
                   </motion.pre>
