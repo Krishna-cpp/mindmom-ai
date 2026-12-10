@@ -11,7 +11,7 @@ import { cn } from "../ui/cn";
 export { HELPLINES };
 
 /**
- * CrisisSheet — the one-tap support sheet. Calm, never alarming: plum + terracotta, no red.
+ * CrisisSheet — the one-tap support sheet. Calm, never alarming: ink + terracotta, no red.
  * Big tel: links for Tele-MANAS (14416) and 112, plus an optional "ask my care team to call me".
  * Not dismissible by drag (explicit close only) so it can't vanish by accident.
  *
@@ -111,7 +111,7 @@ function HelplineCard({
         <span className="block text-headline font-semibold">{name}</span>
         <span className={cn("block text-footnote", primary ? "text-accent-ink/85" : "text-ink-muted")}>{desc}</span>
       </span>
-      <span className="shrink-0 rounded-pill bg-white/90 px-3.5 py-2 text-subhead font-semibold text-[#2a1b2e] tabular">
+      <span className="shrink-0 rounded-pill bg-white/90 px-3.5 py-2 text-subhead font-semibold text-[#1b1714] tabular">
         {cta}
       </span>
     </a>

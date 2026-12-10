@@ -22,9 +22,9 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           position: "relative",
-          background: "#F6F1EA",
+          background: "#F4EEE6",
           fontFamily: "Instrument Serif",
-          color: "#2A1B2E",
+          color: "#1B1714",
           overflow: "hidden",
         }}
       >
@@ -49,7 +49,7 @@ export default async function OpengraphImage() {
             height: 430,
             borderRadius: 9999,
             background:
-              "radial-gradient(circle at 32% 24%, #FFF1E6 0%, #F2B59B 32%, #D9785A 72%, #9C7FB6 100%)",
+              "radial-gradient(circle at 32% 24%, #FFF1E6 0%, #D7A99F 32%, #B4553B 72%, #874036 100%)",
           }}
         />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px", width: "100%" }}>
@@ -60,7 +60,7 @@ export default async function OpengraphImage() {
                 height: 34,
                 borderRadius: 9999,
                 marginRight: 14,
-                background: "radial-gradient(circle at 35% 28%, #FFF1E6, #F2B59B 35%, #D9785A 75%, #9C7FB6)",
+                background: "radial-gradient(circle at 35% 28%, #FFF1E6, #D7A99F 35%, #B4553B 75%, #874036)",
               }}
             />
             Mind<span style={{ fontStyle: "italic" }}>Mom</span>
@@ -68,9 +68,9 @@ export default async function OpengraphImage() {
           <div style={{ display: "flex", flexDirection: "column", fontSize: 88, lineHeight: 1, letterSpacing: -2 }}>
             <span>Every new mother</span>
             <span>deserves to be asked,</span>
-            <span style={{ fontStyle: "italic", color: "#A3472A" }}>how are you, really?</span>
+            <span style={{ fontStyle: "italic", color: "#6E2A27" }}>how are you, really?</span>
           </div>
-          <div style={{ display: "flex", fontSize: 26, color: "#5C4A5E", fontFamily: "Instrument Serif" }}>
+          <div style={{ display: "flex", fontSize: 26, color: "#51453D", fontFamily: "Instrument Serif" }}>
             Gentle, voice-first check-ins for new mothers in India · English · Hindi · Kannada
           </div>
         </div>

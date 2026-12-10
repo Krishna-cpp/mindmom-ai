@@ -1,11 +1,10 @@
 "use client";
 
 import { ChevronRight, HeartHandshake, Waves } from "lucide-react";
-import { Magnetic } from "@/components/cinematic/fx";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass";
+import { DisplayTitle, GlassCard, MonoLabel } from "@/components/v5/primitives";
 import { Button } from "@/components/ui/button";
 import { useMom } from "./mom-context";
 import { SyncIndicator } from "./shell";
@@ -77,21 +76,21 @@ export function Home() {
           </h2>
           <div className="lg:max-w-md">
             {primaryEpds ? (
-              <Magnetic strength={0.12} className="!block mt-4 lg:mt-8">
+              <div className="mt-4 lg:mt-8">
                 <Button asChild size="xl" block>
                   <Link href="/mom/epds" data-testid="home-epds">
                     {t("epdsTitle")}
                   </Link>
                 </Button>
-              </Magnetic>
+              </div>
             ) : (
-              <Magnetic strength={0.12} className="!block mt-4 lg:mt-8">
+              <div className="mt-4 lg:mt-8">
                 <Button asChild size="xl" block variant={doneToday ? "outline" : "primary"}>
                   <Link href="/mom/checkin" data-testid="home-checkin">
                     {doneToday ? t("checkinAgain") : t("checkinCta")}
                   </Link>
                 </Button>
-              </Magnetic>
+              </div>
             )}
             {!doneToday && <p className="mt-3 text-center text-callout text-ink-muted lg:text-left">{t("takesAMinute")}</p>}
             {doneToday && !due && <p className="mt-3 text-center text-callout text-ink-muted lg:text-left">{t("doneToday")}</p>}
@@ -113,7 +112,7 @@ export function Home() {
           >
             <div aria-hidden className="tender-form tender-form-static w-28 shrink-0" />
             <span>
-              <span className="block font-display text-3xl uppercase leading-none">{tc("title")}</span>
+              <span className="block font-display text-3xl leading-none">{tc("title")}</span>
               <span className="mt-2 block text-callout text-white/80">{t("saathiBody")}</span>
             </span>
             <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-white/70" />
@@ -124,9 +123,9 @@ export function Home() {
             {/* (c) Get help now: always visible */}
             <Row href={helpHref} external testId="home-help" icon={<HeartHandshake className="text-accent" />} title={t("getHelp")} body={t("getHelpBody")} />
           </nav>
-          <footer className="mm-glass rounded-md px-3 py-2 text-center text-footnote text-ink-muted">{t("disclaimer")}</footer>
+          <footer className="mm-card rounded-md px-3 py-2 text-center text-footnote text-ink-muted">{t("disclaimer")}</footer>
         </div>
-        <Link href="/mom/insights" className="mm-glass hidden rounded-[var(--mm-radius-xl)] px-8 py-6 lg:flex lg:items-center lg:gap-8">
+        <Link href="/mom/insights" className="mm-card hidden rounded-[var(--mm-radius-xl)] px-8 py-6 lg:flex lg:items-center lg:gap-8">
           <div className="min-w-0 flex-1">
             <h2 className="text-headline font-semibold">{t("weeksTitle")}</h2>
             <p className="mt-1 text-callout text-ink-muted">{recentMood.length ? td("mood") : td("noData")}</p>
@@ -140,7 +139,7 @@ export function Home() {
           )}
           <ChevronRight aria-hidden className="size-5 shrink-0 text-ink-subtle" />
         </Link>
-        <Link href="/mom/wellness" className="mm-glass hidden rounded-[var(--mm-radius-xl)] px-8 py-6 lg:flex lg:items-center lg:gap-5">
+        <Link href="/mom/wellness" className="mm-card hidden rounded-[var(--mm-radius-xl)] px-8 py-6 lg:flex lg:items-center lg:gap-5">
           <div className="flex-1">
             <h2 className="text-headline font-semibold">{tw("title")}</h2>
             <p className="mt-1 text-callout text-ink-muted">{(tw.raw("topics.selfCare.tips") as string[])[dayIdx % 3]}</p>
@@ -168,7 +167,7 @@ function Row({
   testId?: string;
 }) {
   const cls =
-    "mm-glass flex min-h-[72px] items-center gap-4 rounded-[var(--mm-radius-xl)] px-5 py-3 active:opacity-80";
+    "mm-card flex min-h-[72px] items-center gap-4 rounded-[var(--mm-radius-xl)] px-5 py-3 active:opacity-80";
   const inner = (
     <>
       <span aria-hidden className="text-ink-muted [&_svg]:size-6">

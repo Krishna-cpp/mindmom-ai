@@ -5,8 +5,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass";
-import type { OrbState } from "@/components/cinematic/scene/gl";
+import { DisplayTitle, GlassCard, MonoLabel } from "@/components/v5/primitives";
 import { Button } from "@/components/ui/button";
 import { startVoiceCheckIn, type VoiceSession } from "@/lib/audio/recorder";
 import { assessTextSync } from "@/lib/safety";
@@ -18,6 +17,10 @@ import { KEYS, write, type LastUpload } from "./store";
 const LANGUAGES = ["en", "hi", "kn"] as const;
 type Language = (typeof LANGUAGES)[number];
 const BAR_COUNT = 21;
+
+
+/** Companion presence state, shown as a label beside the breathing form. */
+type OrbState = "idle" | "listening" | "thinking" | "speaking" | "muted" | "ended";
 
 export function Companion({ motherId }: { motherId: string }) {
   const t = useTranslations("companion");

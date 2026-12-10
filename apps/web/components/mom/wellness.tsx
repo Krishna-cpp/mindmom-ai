@@ -3,7 +3,7 @@
 import { Pause, Play } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/v5/primitives";
 import { Button } from "@/components/ui/button";
 import { useReducedMotion } from "@/components/motion/lite";
 import { BREATH_PATTERNS, breathPhase, cycleLength, type BreathPattern } from "@/lib/services/breathing";

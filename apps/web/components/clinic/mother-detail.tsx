@@ -77,6 +77,9 @@ export function MotherDetail({
     [q.data, drift.data],
   );
 
+  // Fewer than 10 check-ins: the personal baseline is not meaningful yet, so say so instead of drawing a near-empty chart.
+  const baselineForming = (q.data?.checkIns.length ?? 0) < 10;
+
   if (q.error && isForbidden(q.error)) return <NotForRole />;
 
   const panel = variant === "panel";
@@ -152,10 +155,13 @@ export function MotherDetail({
             <Section title={tr("trend.title")}>
               {drift.loading && !drift.data ? (
                 <SkeletonChart height={220} />
-              ) : model ? (
+              ) : model && !baselineForming ? (
                 <TrendChart model={model} height={panel ? 180 : 220} />
               ) : (
-                <p className="py-8 text-center text-[12px] text-ink-subtle">{tr("timeline.none")}</p>
+                <div className="rounded-[var(--mm-radius-lg)] border border-dashed border-border-strong/60 bg-surface px-5 py-7 text-center" data-testid="baseline-forming">
+                  <p className="text-[14px] font-semibold text-ink">{tr("timeline.forming")}</p>
+                  <p className="mx-auto mt-1 max-w-[46ch] text-[13px] text-ink-muted">{tr("timeline.formingBody")}</p>
+                </div>
               )}
             </Section>
 

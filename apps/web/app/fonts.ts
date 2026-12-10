@@ -9,7 +9,7 @@ export const fontSerif = localFont({
     { path: "./fonts/instrument-serif.woff2", weight: "400", style: "normal" },
     { path: "./fonts/instrument-serif-italic.woff2", weight: "400", style: "italic" },
   ],
-  variable: "--font-serif",
+  variable: "--font-instrument",
   display: "swap",
   adjustFontFallback: "Times New Roman",
 });

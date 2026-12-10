@@ -12,7 +12,7 @@
   background: var(--paper);
   font-family: Satoshi, var(--font-ui), var(--font-deva), var(--font-knda), sans-serif;
 }
-.pop em { font-family: var(--font-serif), var(--font-deva), var(--font-knda), serif; font-style: italic; font-weight: 400; }
+.pop em { font-family: var(--font-instrument), var(--font-deva), var(--font-knda), serif; font-style: italic; font-weight: 400; }
 .pop a:focus-visible,.pop button:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
 .pop-skip { color: var(--ink); clip-path: inset(50%); position: fixed; z-index: 20; top: 12px; left: 12px; background: var(--paper); padding: 12px; transform: translateY(-150%); }
 .pop-skip:focus { clip-path: none; transform: none; }
@@ -168,7 +168,7 @@
 
 .pop-preview-disclaimer { margin-top: 4px; font-size: .82rem; }
 
-.pop-reveal-motion [data-word]:last-child { font: italic 400 1em var(--font-serif), serif; }
+.pop-reveal-motion [data-word]:last-child { font: italic 400 1em var(--font-instrument), serif; }
 .pop:lang(kn) :is(h1,h2,h3) { overflow-wrap: anywhere; }
 .pop-mini [role="radiogroup"] { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 560px) {
