@@ -111,8 +111,8 @@ void main(){
     } else {
       // each ribbon runs violet-blue → magenta → hot amber along its length
       float g = 0.5 + 0.5 * sin(vSeed.x * 6.2831853 + vRibbon * 1.9);
-      vec3 cool = mix(vec3(0.42, 0.30, 1.0), vec3(0.78, 0.30, 0.95), vSeed.z);
-      vec3 warm = mix(vec3(0.96, 0.46, 0.64), uC4, vSeed.z);
+      vec3 cool = mix(uC1, uC2, vSeed.z);
+      vec3 warm = mix(uC3, uC4, vSeed.z);
       col = mix(cool, warm, smoothstep(0.58, 1.0, g) * (0.68 + 0.28 * uWarm)) * 1.22;
       col = mix(col, vec3(1.0, 0.86, 0.72), smoothstep(0.95, 1.0, g) * 0.18);
       add = 0.44;

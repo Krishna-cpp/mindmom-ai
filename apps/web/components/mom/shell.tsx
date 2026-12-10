@@ -8,7 +8,6 @@ import { useTranslations } from "next-intl";
 import * as React from "react";
 import { cn } from "@/components/ui/cn";
 import { Dock } from "@/components/cinematic/dock";
-import { SkyBackdrop } from "@/components/cinematic/backdrops";
 import { useMom } from "./mom-context";
 import { applyAccessibility, readSettings } from "./settings-store";
 
@@ -38,7 +37,6 @@ export function MomShell({ children }: { children: React.ReactNode }) {
   const wide = pathname === "/mom" || pathname.startsWith("/mom/companion");
   return (
     <>
-      <SkyBackdrop />
       {status === "ready" && <Dock role="mother" motherId={motherId} />}
       <div data-mm-motion className={cn("relative mx-auto min-h-dvh w-full", wide ? "max-w-[1240px]" : "max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
         {children}

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-/** /clinic — clinician & counselor console. Always dark (data-theme="clinic"). */
+/** /clinic — clinician & counselor console. Light console (data-theme="clinic"). */
 export default function ClinicLayout({ children }: { children: React.ReactNode }) {
   return (
     <ThemeScope theme="clinic" className="min-h-dvh">

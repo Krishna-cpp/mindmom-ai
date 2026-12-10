@@ -192,7 +192,7 @@ export function Companion({ motherId }: { motherId: string }) {
   return (
     <main className="px-4 py-5 sm:px-0 lg:grid lg:grid-cols-[1.55fr_1fr] lg:items-start lg:gap-8 lg:px-6">
       {/* full-bleed dark stage behind the whole page (covers the sky backdrop) */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_38%_45%,#1a0f33_0%,#0b0616_55%,#050309_100%)]" />
+      <div aria-hidden className="pointer-events-none fixed inset-0 bg-[radial-gradient(ellipse_at_38%_45%,#211e57_0%,#111127_55%,#0f0e17_100%)]" />
       <section aria-label={t("title")} className="relative text-white lg:sticky lg:top-24">
         <div className="flex items-center justify-between gap-3">
           <DisplayTitle lead={t("title")} size="lg" className="text-white" />
@@ -206,7 +206,7 @@ export function Companion({ motherId }: { motherId: string }) {
           </select>
         </div>
         <div className="relative -mt-6 lg:-mt-10">
-          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[94%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,#8c54bd32_0%,#8c54bd20_36%,#b4766c14_58%,transparent_73%)]" />
+          <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/2 aspect-square h-[94%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle,#3d3bf34a_0%,#36e2b420_36%,#ff8fc721_58%,transparent_73%)]" />
           <Scene mode="orb" orbState={state} getAmplitude={getAmplitude} still={<OrbStill state={state} className="mx-auto block h-full max-w-full" />} className="h-[clamp(340px,80vh,900px)]" />
           <div className="absolute inset-x-0 bottom-3 flex justify-center">
             <MonoLabel role="status" className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-white">{t(`states.${state}`)}</MonoLabel>

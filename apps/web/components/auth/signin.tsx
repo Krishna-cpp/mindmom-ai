@@ -111,7 +111,7 @@ export function SignIn() {
               {msg.text}
             </p>
           )}
-          <button type="submit" disabled={busy} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--mm-ink)] text-[15px] font-medium text-[var(--mm-ink-inverse)] disabled:opacity-60">
+          <button type="submit" disabled={busy} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-accent text-[15px] font-semibold text-accent-ink disabled:opacity-60">
             {busy && <Loader2 className="size-4 animate-spin" aria-hidden />}
             {mode === "signin" ? "Sign in" : mode === "register" ? "Create account" : "Send reset link"}
           </button>
