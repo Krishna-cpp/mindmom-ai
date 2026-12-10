@@ -14,7 +14,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFF8EE",
+  themeColor: "#F4EEE6",
 };
 
 export default function MomLayout({ children }: { children: React.ReactNode }) {

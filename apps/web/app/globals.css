@@ -320,28 +320,6 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 @font-face { font-family: Cabinet; src: url('/fonts/cabinet-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: Satoshi; src: url('/fonts/satoshi.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
 .pop-app-surface {
-  --mm-bg: #fff8ee;
-  --mm-surface: #fffdf7;
-  --mm-surface-raised: #fff;
-  --mm-surface-sunken: #f1edff;
-  --mm-ink: #0f0e17;
-  --mm-ink-muted: #4f495e;
-  --mm-ink-subtle: #635a72;
-  --mm-accent: #3d3bf3;
-  --mm-accent-hover: #2c29c6;
-  --mm-accent-soft: #eae8ff;
-  --mm-accent-soft-ink: #28228e;
-  --mm-border: #ddd5e4;
-  --mm-border-strong: #80758f;
-  --mm-sage-soft: #d8f7eb;
-  --mm-honey-soft: #fff0b9;
-  --mm-focus: #3d3bf3;
-  --mm-glass: #fffdf5f5;
-  --mm-glass-border: #ded6e7;
-  --mm-orb-1: #36e2b4;
-  --mm-orb-2: #3d3bf3;
-  --mm-orb-3: #ff8fc7;
-  --mm-orb-4: #ffd23f;
   background-color: var(--mm-bg);
   color: var(--mm-ink);
   font-family: Satoshi, var(--font-ui), var(--font-deva), var(--font-knda), sans-serif;
@@ -350,9 +328,34 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
   font-family: Cabinet, var(--font-deva), var(--font-knda), sans-serif;
   font-weight: 750;
 }
+.pop-app-surface :is(h1,h2,h3) em {
+  font-family: var(--font-serif), var(--font-deva), var(--font-knda), serif;
+  font-weight: 400;
+}
 .pop-app-surface :is(button,a).bg-accent:not(.mm-safety-layer) {
-  box-shadow: 2px 3px 0 var(--mm-ink);
+  box-shadow: 2px 2px 0 #1b1714cc;
 }
 [data-theme="clinic"] .mm-attention,
 [data-theme="clinic"] .mm-attention::after,
 [data-theme="clinic"] [class*="mm-sla-pulse"] { animation: none; }
+
+.tender-form {
+  width: 100%;
+  aspect-ratio: 1.14;
+  border-radius: 55% 45% 53% 47% / 56% 51% 49% 44%;
+  background: radial-gradient(ellipse at 33% 26%, #d7a99f 0%, #cb9183 34%, #b4553b 72%, #874036 100%);
+  box-shadow: inset 0 0 0 1px #f4eee62c, 2px 2px 14px #1b17142b;
+  animation: tender-breath 5s ease-in-out infinite;
+}
+.tender-form.tender-form-static { width: 7rem; animation: none; }
+.tender-mic-form { scale: var(--mic-scale, 1); transition: scale 950ms ease-out; }
+@keyframes tender-breath {
+  0%, 100% { transform: scale(.98); }
+  44% { transform: scale(1.035, 1.048); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tender-form { animation: none; }
+  .tender-mic-form { scale: 1; transition: none; }
+}
+.mm-reduced-motion .tender-form { animation: none; }
+.mm-reduced-motion .tender-mic-form { scale: 1; transition: none; }

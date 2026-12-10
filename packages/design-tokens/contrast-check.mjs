@@ -28,7 +28,8 @@ function parseTheme(name) {
     const sel = m[1].trim();
     const isMother = name === "mother" && (/(^|,)\s*:root\s*(,|$)/.test(sel) || sel.includes('[data-theme="mother"]'));
     const isClinic = name === "clinic" && sel.includes('[data-theme="clinic"]');
-    if (!isMother && !isClinic) continue;
+    const isTender = name === "tender" && (/(^|,)\s*:root\s*(,|$)/.test(sel) || sel.includes('[data-theme="mother"]') || sel.startsWith(".pop-app-surface"));
+    if (!isMother && !isClinic && !isTender) continue;
     for (const d of m[2].split(";")) {
       const mm = d.match(/^\s*(--mm-[\w-]+)\s*:\s*(.+?)\s*$/);
       if (mm) vars[mm[1]] = mm[2];
@@ -104,6 +105,8 @@ const PAIRS = {
   ],
 };
 
+PAIRS.tender = PAIRS.mother;
+
 let failures = 0;
 for (const theme of Object.keys(PAIRS)) {
   const vars = parseTheme(theme);
@@ -121,6 +124,21 @@ for (const theme of Object.keys(PAIRS)) {
       `  ${ok ? "PASS" : "FAIL"}  ${r.toFixed(2).padStart(5)} >= ${min}  ${fgName} on ${bgName}${note ? `  (${note})` : ""}`,
     );
   }
+}
+const landing = readFileSync(join(here, "../../apps/web/components/landing/pop.css"), "utf8");
+const palette = Object.fromEntries([...landing.matchAll(/--([a-z]+):\s*(#[0-9a-f]{6});/gi)].map(([, name, value]) => [name, value]));
+console.log("\n  LANDING");
+for (const [fg, bg] of [
+  ["paper", "oxblood"], ["paper", "midnight"], ["paper", "ink"],
+  ["ink", "paper"], ["ink", "rose"], ["ink", "sage"], ["ink", "ochre"],
+  ["oxblood", "paper"], ["paper", "#302522"],
+  ["paper", "#252633"], ["oxblood", "#efe3d8"], ["ink", "#efe3d8"], ["ink", "#dcb8ad"],
+  ["paper", "#261d19"], ["ink", "#e9ddd0"], ["paper", "#282c39"], ["ink", "#eee1d6"],
+]) {
+  const r = ratio(hexToRgba(palette[fg] ?? fg), hexToRgba(palette[bg] ?? bg));
+  const ok = r >= TEXT;
+  if (!ok) failures++;
+  console.log(`  ${ok ? "PASS" : "FAIL"}  ${r.toFixed(2).padStart(5)} >= ${TEXT}  ${fg} on ${bg}`);
 }
 console.log(failures ? `\n  ${failures} contrast failure(s)\n` : "\n  All contrast pairs pass WCAG AA\n");
 process.exit(failures ? 1 : 0);

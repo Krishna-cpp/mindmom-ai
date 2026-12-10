@@ -6,7 +6,6 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass";
-import { OrbStill } from "@/components/cinematic/world";
 import { Button } from "@/components/ui/button";
 import { useMom } from "./mom-context";
 import { SyncIndicator } from "./shell";
@@ -105,9 +104,9 @@ export function Home() {
           {/* companion tile: desktop only (the dock already links it on phones) */}
           <Link
             href="/mom/companion"
-            className="mm-rise [--i:2] relative hidden min-h-[11rem] items-center gap-5 overflow-hidden rounded-[var(--mm-radius-xl)] bg-[radial-gradient(ellipse_at_30%_50%,#1a0f33_0%,#0b0616_70%)] px-6 py-5 text-white motion-safe:transition-opacity hover:opacity-95 lg:flex"
+            className="mm-rise [--i:2] relative hidden min-h-[11rem] items-center gap-5 overflow-hidden rounded-[var(--mm-radius-xl)] bg-[var(--mm-accent)] px-6 py-5 text-white motion-safe:transition-opacity hover:opacity-95 lg:flex"
           >
-            <OrbStill className="h-28 w-28 shrink-0" sizes="112px" />
+            <div aria-hidden className="tender-form tender-form-static w-28 shrink-0" />
             <span>
               <span className="block font-display text-3xl uppercase leading-none">{tc("title")}</span>
               <span className="mt-2 block text-callout text-white/80">{t("saathiBody")}</span>

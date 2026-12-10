@@ -124,7 +124,7 @@ export function SignIn() {
 
       <GlassPanel id="demo" className="mm-enter">
         <MonoLabel as="p" className="text-[var(--mm-accent)]">Demo access</MonoLabel>
-        <h2 className="mt-2 font-display text-3xl leading-tight">Enter as any role</h2>
+        <h2 className="mt-2 font-display text-3xl leading-tight">Enter as any <em>role</em></h2>
         <p className="mt-2 text-sm leading-relaxed text-[var(--mm-ink-muted)]">Synthetic accounts for judging. In production, roles are assigned and verified by the hospital system, never self-selected.</p>
         <ul className="mt-6 flex flex-col gap-2">
           {DEMO.map((d) => (

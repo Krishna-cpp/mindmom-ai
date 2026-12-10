@@ -1,10 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import ClickSpark from "./bits/ClickSpark";
+import { useEffect, useState, type ReactNode } from "react";
 import Magnet from "./bits/Magnet";
-import TextPressure from "./bits/TextPressure";
 
 export function usePopMotion() {
   const [enabled, setEnabled] = useState(false);
@@ -18,48 +16,11 @@ export function usePopMotion() {
   return enabled;
 }
 
-export function Heartbeat() {
-  const enabled = usePopMotion();
-  const art = useRef<HTMLDivElement>(null);
-  function move(event: PointerEvent<HTMLDivElement>) {
-    if (!enabled || event.pointerType !== "mouse" || !art.current) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    art.current.style.setProperty("--px", `${((event.clientX - rect.left) / rect.width - .5) * 55}px`);
-    art.current.style.setProperty("--py", `${((event.clientY - rect.top) / rect.height - .5) * 55}px`);
-  }
-  return (
-    <div aria-hidden className="pop-art-area" onPointerMove={move} onPointerLeave={() => {
-      art.current?.style.removeProperty("--px");
-      art.current?.style.removeProperty("--py");
-    }}>
-      <div className="pop-orbit" />
-      <div className="pop-heart" ref={art}><div /><div /><span>✦</span></div>
-      <span className="pop-art-spark">✳</span>
-      <span className="pop-art-spark pop-art-spark-small">✦</span>
-    </div>
-  );
-}
-
 export function PopAction({ href, children }: { href: string; children: ReactNode }) {
   const enabled = usePopMotion();
-  return <ClickSpark disabled={!enabled} sparkColor={["#fff8ee", "#ffd23f"]} sparkCount={8}>
-    <Magnet disabled={!enabled} maxOffset={5} padding={14}>
-      <Link href={href} className="pop-pill pop-primary">{children} <span aria-hidden>↗</span></Link>
-    </Magnet>
-  </ClickSpark>;
-}
-
-export function PopPressure({ text }: { text: string }) {
-  const enabled = usePopMotion();
-  const [engaged, setEngaged] = useState(false);
-  return <span className="pop-pressure" data-pop-line onPointerEnter={event => {
-    if (event.pointerType === "mouse") setEngaged(true);
-  }}>
-    <span className={enabled && engaged ? "pop-pressure-source" : undefined}>{text}</span>
-    {enabled && engaged && <span aria-hidden className="pop-pressure-live">
-      <TextPressure text={text} fontFamily="Cabinet" fontUrl="" width={false} italic={false} flex={false} />
-    </span>}
-  </span>;
+  return <Magnet disabled={!enabled} maxOffset={2} padding={12} tilt={0} scale={1} spring={{ stiffness: 35, damping: 12, mass: 1 }}>
+    <Link href={href} className="pop-pill pop-primary">{children} <span aria-hidden>↗</span></Link>
+  </Magnet>;
 }
 
 export function PopMotion() {
@@ -72,15 +33,15 @@ export function PopMotion() {
       const page = document.querySelector<HTMLElement>("[data-pop]");
       if (cancelled || !page) return;
       gsap.registerPlugin(ScrollTrigger);
-      const lenis = new Lenis({ duration: .95, anchors: false });
+      const lenis = new Lenis({ duration: 1.1, anchors: false });
       const tick = (time: number) => lenis.raf(time * 1000);
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
       const ctx = gsap.context(() => {
-        gsap.from("[data-pop-line]", { yPercent: 18, duration: .8, stagger: .07, ease: "power3.out" });
+        gsap.from("[data-pop-line]", { yPercent: 7, duration: 1.1, stagger: .08, ease: "power2.out" });
         const entranceFields: Record<string, string> = {
-          why: "#302dc7", manifesto: "#ffe8cc", how: "#ffea8c",
-          product: "#251e36", privacy: "#b2f6e3", roles: "#ffc4e3", start: "#ff8b58",
+          why: "#efe3d8", manifesto: "#252633", how: "#dcb8ad",
+          product: "#261d19", privacy: "#e9ddd0", roles: "#282c39", start: "#eee1d6",
         };
         for (const field of page.querySelectorAll<HTMLElement>("section[data-field]")) {
           const entrance = entranceFields[field.id];
