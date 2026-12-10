@@ -9,6 +9,7 @@ import { DisplayTitle, GlassCard, MonoLabel } from "@/components/cinematic/glass
 import { Button } from "@/components/ui/button";
 import { useMom } from "./mom-context";
 import { SyncIndicator } from "./shell";
+import { series } from "./trend-data";
 import { isSameLocalDay, KEYS, read, weeksSince } from "./store";
 
 const PROMPTS = ["p1", "p2", "p3", "p4", "p5", "p6", "p7"] as const;
@@ -23,6 +24,8 @@ export function epdsDue(lastServer: string | null): boolean {
 export function Home() {
   const t = useTranslations("mom.home");
   const tc = useTranslations("companion");
+  const td = useTranslations("dashboard");
+  const tw = useTranslations("mom.wellness");
   const { mother, motherId } = useMom();
   const [now, setNow] = React.useState<Date | null>(null);
   const [localCheckin, setLocalCheckin] = React.useState<string | null>(null);
@@ -40,6 +43,8 @@ export function Home() {
   const hour = now?.getHours() ?? 9;
   const greetingKey = hour < 12 ? "greetingMorning" : hour < 17 ? "greetingAfternoon" : "greetingEvening";
   const week = mother ? weeksSince(mother.deliveryDate) : 0;
+  const latestMood = mother?.days.findLast(day => day.mood != null);
+  const recentMood = mother && latestMood ? series(mother.days, "mood", 7, new Date(latestMood.at)) : [];
   const lastDay = mother?.days.at(-1)?.at ?? null;
   const doneToday =
     !!now && [lastDay, localCheckin].some((s) => s && isSameLocalDay(new Date(s), now));
@@ -65,7 +70,7 @@ export function Home() {
         </GlassCard>
 
         {/* (a) Today's check-in */}
-        <GlassCard as="section" aria-labelledby="today-checkin" className="mm-rise [--i:1] flex min-h-[22rem] flex-col justify-center !py-5 sm:min-h-[19rem] lg:min-h-[26rem] lg:!px-10">
+        <GlassCard as="section" aria-labelledby="today-checkin" className="mm-rise [--i:1] flex min-h-[22rem] flex-col justify-center !py-5 sm:min-h-[19rem] lg:min-h-[20rem] lg:!px-10">
           <MonoLabel className="text-ink-muted">{primaryEpds ? t("epdsTitle") : t("todayCheckin")}</MonoLabel>
           <h2 id="today-checkin" className="mt-2 font-display text-[1.75rem] leading-[1.2] text-ink lg:text-[2.4rem]">
             {primaryEpds ? t("epdsBody") : doneToday ? t("doneTitle") : t(`prompts.${prompt}`)}
@@ -115,12 +120,33 @@ export function Home() {
           </Link>
           <nav className="space-y-3">
             {/* (b) Your week */}
-            <Row href="/mom/insights" icon={<Waves />} title={t("weeksTitle")} body={t("weeksBody")} />
+            <div className="lg:hidden"><Row href="/mom/insights" icon={<Waves />} title={t("weeksTitle")} body={t("weeksBody")} /></div>
             {/* (c) Get help now: always visible */}
             <Row href={helpHref} external testId="home-help" icon={<HeartHandshake className="text-accent" />} title={t("getHelp")} body={t("getHelpBody")} />
           </nav>
           <footer className="mm-glass rounded-md px-3 py-2 text-center text-footnote text-ink-muted">{t("disclaimer")}</footer>
         </div>
+        <Link href="/mom/insights" className="mm-glass hidden rounded-[var(--mm-radius-xl)] px-8 py-6 lg:flex lg:items-center lg:gap-8">
+          <div className="min-w-0 flex-1">
+            <h2 className="text-headline font-semibold">{t("weeksTitle")}</h2>
+            <p className="mt-1 text-callout text-ink-muted">{recentMood.length ? td("mood") : td("noData")}</p>
+          </div>
+          {recentMood.length > 0 && (
+            <div className="flex h-12 items-end gap-1.5" aria-hidden>
+              {recentMood.map(({ date, value }) => (
+                <span key={date.toISOString()} className={value == null ? "w-3 rounded-full bg-surface-sunken" : "w-3 rounded-full bg-accent"} style={{ height: value == null ? 3 : value * 8 }} />
+              ))}
+            </div>
+          )}
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-ink-subtle" />
+        </Link>
+        <Link href="/mom/wellness" className="mm-glass hidden rounded-[var(--mm-radius-xl)] px-8 py-6 lg:flex lg:items-center lg:gap-5">
+          <div className="flex-1">
+            <h2 className="text-headline font-semibold">{tw("title")}</h2>
+            <p className="mt-1 text-callout text-ink-muted">{(tw.raw("topics.selfCare.tips") as string[])[dayIdx % 3]}</p>
+          </div>
+          <ChevronRight aria-hidden className="size-5 shrink-0 text-ink-subtle" />
+        </Link>
       </div>
     </main>
   );
