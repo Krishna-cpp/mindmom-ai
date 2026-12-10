@@ -7,7 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { cn } from "@/components/ui/cn";
-import { Dock } from "@/components/cinematic/dock";
+import { Dock } from "@/components/v5/dock";
 import { useMom } from "./mom-context";
 import { applyAccessibility, readSettings } from "./settings-store";
 

@@ -26,6 +26,6 @@
 }
 [data-theme="clinic"] { font-feature-settings: "ss01", "cv11", "tnum" 0; }
 [data-theme="clinic"] ::-webkit-scrollbar { width: 10px; height: 10px; }
-[data-theme="clinic"] ::-webkit-scrollbar-thumb { background: #2a2a33; border-radius: 8px; border: 2px solid var(--mm-bg); }
+[data-theme="clinic"] ::-webkit-scrollbar-thumb { background: #b9a797; border-radius: 8px; border: 2px solid var(--mm-bg); }
 [data-theme="clinic"] ::-webkit-scrollbar-track { background: transparent; }
 [data-theme="clinic"] .recharts-surface:focus, [data-theme="clinic"] .recharts-wrapper:focus { outline: none; }

@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/v5/primitives";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { toast } from "@/components/ui/toaster";
@@ -238,7 +238,7 @@ export function Privacy() {
           {t("delete")}
         </Button>
       </GlassCard>
-      <p className="mm-glass flex items-start gap-2 rounded-xl p-3 text-caption text-ink-muted">
+      <p className="mm-card flex items-start gap-2 rounded-xl p-3 text-caption text-ink-muted">
         <ShieldCheck aria-hidden className="mt-0.5 size-3.5 shrink-0" /> {t("footer")}
       </p>
 

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { listAppointments, type AppointmentItem } from "@/lib/services/support";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/v5/primitives";
 import { Button } from "@/components/ui/button";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { MotherView } from "@/lib/services/mother";

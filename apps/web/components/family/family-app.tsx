@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Check, Phone } from "lucide-react";
 import { acknowledgeSupport, familyOverview, type FamilyRequest } from "@/lib/services/support";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "../cinematic/glass";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "../v5/primitives";
 import { HELPLINES } from "../crisis/helplines";
 
 const TIPS = [
@@ -29,7 +29,7 @@ export function FamilyApp() {
 
   return (
     <div className="mx-auto flex w-full max-w-[720px] flex-col gap-4">
-      <GlassPanel className="mm-enter">
+      <GlassPanel>
         <MonoLabel as="p" className="min-h-[1.5em]">Trusted family{name ? ` · ${name}` : ""}</MonoLabel>
         <DisplayTitle as="h1" size="md" className="mt-2" lead="Supporting her" />
         <p className="mt-3 text-sm text-[var(--mm-ink-muted)]">

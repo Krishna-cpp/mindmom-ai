@@ -15,12 +15,12 @@ export function HomeSkeleton({ label, variant = "column" }: { label?: string; va
       <div className="px-4 py-5 sm:px-0 lg:px-6 lg:py-8" aria-busy>
         <LoadingAnnouncer label={label} />
         <div className="space-y-3 lg:grid lg:grid-cols-[1.4fr_1fr] lg:gap-6 lg:space-y-0">
-          <div className="mm-glass rounded-[var(--mm-radius-xl)] p-5 lg:col-span-2 lg:px-10 lg:py-9">
+          <div className="mm-card rounded-[var(--mm-radius-xl)] p-5 lg:col-span-2 lg:px-10 lg:py-9">
             <Skeleton className="h-3 w-40 rounded-md" />
             <Skeleton className="mt-4 h-10 w-3/4 rounded-md lg:h-14" />
             <Skeleton className="mt-3 h-10 w-1/2 rounded-md lg:h-14" />
           </div>
-          <div className="mm-glass flex min-h-[22rem] flex-col justify-center rounded-[var(--mm-radius-xl)] p-5 sm:min-h-[19rem] lg:min-h-[26rem] lg:px-10">
+          <div className="mm-card flex min-h-[22rem] flex-col justify-center rounded-[var(--mm-radius-xl)] p-5 sm:min-h-[19rem] lg:min-h-[26rem] lg:px-10">
             <Skeleton className="h-3 w-32 rounded-md" />
             <Skeleton className="mt-4 h-8 w-4/5 rounded-md lg:h-10" />
             <Skeleton className="mt-8 h-14 w-full rounded-pill lg:max-w-md" />

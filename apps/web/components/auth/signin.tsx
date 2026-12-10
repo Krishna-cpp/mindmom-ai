@@ -8,7 +8,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Baby, Eye, EyeOff, HandHeart, Loader2, ShieldCheck, Stethoscope, UserRound } from "lucide-react";
 import { credentialSignIn, demoLogin, requestPasswordReset, type DemoRole } from "@/lib/services/auth";
-import { GlassPanel, MonoLabel } from "../cinematic/glass";
+import { GlassPanel, MonoLabel } from "../v5/primitives";
 
 type Mode = "signin" | "register" | "forgot";
 const DEMO: Array<{ role: DemoRole; label: string; desc: string; icon: React.ComponentType<{ className?: string }>; to: string }> = [

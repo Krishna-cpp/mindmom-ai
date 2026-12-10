@@ -2,95 +2,92 @@
    MindMom design tokens
    --------------------------------------------------------------------------
    Two themes, applied with a wrapper attribute:
-     <div data-theme="mother">  warm, bone + plum, never alarming
-     <div data-theme="clinic">  light console, cobalt actions
+     <div data-theme="mother">  v5 paper + oxblood, never alarming
+     <div data-theme="clinic">  calm paper console, oxblood actions
    All semantic colours are SOLID hex (or #RRGGBBAA composited over --mm-bg)
    so packages/design-tokens/contrast-check.mjs can verify them.
    Tailwind v4 mapping lives in apps/web/app/globals.css (@theme inline).
    ========================================================================== */
 
-/* Cinematic lavender identity (docs/REDESIGN_PLAN.md §2). Palette:
-   plum #21152F · violet-deep #35214D · purple-muted #7964A8 · lavender #AA96D5 · lilac #D8C9EF
-   blush #E8BCD5 · ivory #F8F4FA · amber #F2A65A (orb highlights only). */
+/* v5 "tender and bold" identity. Palette:
+   paper #F4EEE6 · ink #1B1714 · oxblood #6E2A27 · terracotta #B4553B · ochre #C39445
+   sage #87977A · dusty rose #D7A99F · midnight #1E2230. */
 :root,
 [data-theme="mother"] {
   color-scheme: light;
 
+  /* ---- palette (raw) ---- */
+  --mm-paper: #f4eee6;
+  --mm-oxblood: #6e2a27;
+  --mm-terracotta: #b4553b;
+  --mm-ochre: #c39445;
+  --mm-rose: #d7a99f;
+  --mm-midnight: #1e2230;
+
   /* ---- surfaces ---- */
-  --mm-bg: #f8f4fa;               /* ivory */
-  --mm-surface: #fdfbfe;          /* glass card (solid fallback) */
-  --mm-surface-raised: #ffffff;
-  --mm-surface-sunken: #eee6f6;   /* wells, inputs, segmented track */
-  --mm-overlay: #21152f73;        /* scrim behind sheets */
+  --mm-bg: #f4eee6;               /* paper */
+  --mm-surface: #faf5ee;          /* card */
+  --mm-surface-raised: #fcf8f2;
+  --mm-surface-sunken: #ece2d8;   /* wells, inputs, segmented track */
+  --mm-overlay: #1b171473;        /* scrim behind sheets */
 
   /* ---- ink ---- */
-  --mm-ink: #21152f;              /* plum */
-  --mm-ink-muted: #574a6b;        /* secondary copy (AA on bg/surface) */
-  --mm-ink-subtle: #726581;       /* secondary labels and placeholders */
-  --mm-ink-inverse: #f8f4fa;
+  --mm-ink: #1b1714;
+  --mm-ink-muted: #51453d;        /* secondary copy (AA on bg/surface) */
+  --mm-ink-subtle: #65564b;       /* secondary labels and placeholders */
+  --mm-ink-inverse: #f4eee6;
 
   /* ---- lines ---- */
-  --mm-border: #e3d9ef;
-  --mm-border-strong: #85789a;    /* UI boundary (3:1 on bg) */
+  --mm-border: #d9c9bb;
+  --mm-border-strong: #857060;    /* UI boundary (3:1 on bg) */
 
-  /* ---- accent: violet ---- */
-  --mm-accent: #5e4494;           /* primary fill */
-  --mm-accent-hover: #4e3780;
-  --mm-accent-ink: #fbf8fe;       /* text on accent */
-  --mm-accent-soft: #ebe2f7;      /* lilac wash */
-  --mm-accent-soft-ink: #45306f;
+  /* ---- accent: oxblood ---- */
+  --mm-accent: #6e2a27;
+  --mm-accent-hover: #57201e;
+  --mm-accent-ink: #f4eee6;
+  --mm-accent-soft: #ede0d6;
+  --mm-accent-soft-ink: #6e2a27;
 
   /* ---- supporting hues ---- */
-  --mm-sage: #8fa68a;
-  --mm-sage-soft: #e2ebdf;
-  --mm-sage-ink: #34502f;
-  --mm-lilac: #aa96d5;
-  --mm-lilac-soft: #efe8f8;
-  --mm-lilac-ink: #45306f;
-  --mm-honey-soft: #f7ead8;       /* gentle "worth a look" — never red */
-  --mm-honey-ink: #6a4c10;
-  --mm-blush: #e8bcd5;
-  --mm-amber: #f2a65a;            /* orb highlights only */
+  --mm-sage: #87977a;
+  --mm-sage-soft: #e3e8dc;
+  --mm-sage-ink: #3f4d36;
+  --mm-lilac: #d7a99f;            /* legacy name: now dusty rose */
+  --mm-lilac-soft: #efe1d9;
+  --mm-lilac-ink: #6e2a27;
+  --mm-honey-soft: #f1e5c9;       /* gentle "worth a look", never red */
+  --mm-honey-ink: #61460b;
+  --mm-blush: #d7a99f;
+  --mm-amber: #c39445;
 
   /* ---- focus ---- */
-  --mm-focus: #6d4ab0;
+  --mm-focus: #6e2a27;
 
   /* ---- status (mother side: soft, never alarming) ---- */
   --mm-positive: var(--mm-sage-ink);
   --mm-attention: var(--mm-honey-ink);
-  --mm-destructive-soft: #f6e0e6;
-  --mm-destructive-soft-ink: #7a2e44;
+  --mm-destructive-soft: #f3e0db;
+  --mm-destructive-soft-ink: #7d2c27;
 
   /* ---- clinic-only tiers (do NOT use on mother screens) ---- */
-  --mm-tier-low: #4d7a5c;
-  --mm-tier-watch: #8a6a12;
-  --mm-tier-elevated: #a8501f;
-  --mm-tier-urgent: #a8501f;
+  --mm-tier-low: #4a6340;
+  --mm-tier-watch: #765509;
+  --mm-tier-elevated: #97401c;
+  --mm-tier-urgent: #a33637;
 
-  /* ---- orb / scene palette (read at runtime by the shared scene) ---- */
-  --mm-orb-1: #aa96d5;
-  --mm-orb-2: #7964a8;
-  --mm-orb-3: #e8bcd5;
-  --mm-orb-4: #f2a65a;
-  --mm-orb-glow: #f8f4fa;
-  --mm-sky-top: #9b86cc;
-  --mm-sky-mid: #c4b2e6;
-  --mm-sky-low: #e8bcd5;
-  --mm-horizon: #4a3466;
-  --mm-water: #8f7bbd;
-
-  /* ---- glass ---- */
-  --mm-glass: #fdfbfecc;
-  --mm-glass-border: #ffffff99;
-  --mm-scrim: #21152f8c;
+  /* ---- card surface (was frosted glass) ---- */
+  --mm-glass: #faf5ee;
+  --mm-glass-border: #d9c9bb;
+  --mm-scrim: #1b171473;
 
   --mm-grain-opacity: 0;
   --mm-grain-blend: multiply;
 
-  /* ---- elevation ---- */
-  --mm-shadow-sm: 0 1px 2px #21152f0f, 0 1px 1px #21152f0a;
-  --mm-shadow-md: 0 2px 6px #21152f0d, 0 12px 28px -8px #21152f24;
-  --mm-shadow-lg: 0 4px 12px #21152f12, 0 32px 64px -16px #21152f33;
+  /* ---- elevation: softened offset shadows ---- */
+  --mm-shadow-offset: 2px 2px 0 #1b1714cc;
+  --mm-shadow-sm: 1px 1px 4px #1b171414;
+  --mm-shadow-md: 2px 2px 12px #1b17141a;
+  --mm-shadow-lg: 2px 2px 20px #1b171426;
 }
 
 [data-theme="clinic"] {
@@ -113,16 +110,16 @@
   --mm-accent: #6e2a27;           /* oxblood */
   --mm-accent-hover: #57201e;
   --mm-accent-ink: #fcf8f2;
-  --mm-accent-soft: #eddeD6;
+  --mm-accent-soft: #ede0d6;
   --mm-accent-soft-ink: #6e2a27;
 
-  --mm-sage: #288163;
-  --mm-sage-soft: #def4eb;
-  --mm-sage-ink: #26553e;
-  --mm-lilac: #6e2a27;
+  --mm-sage: #87977a;
+  --mm-sage-soft: #e3e8dc;
+  --mm-sage-ink: #3f4d36;
+  --mm-lilac: #d7a99f;
   --mm-lilac-soft: #efe1d9;
   --mm-lilac-ink: #6e2a27;
-  --mm-honey-soft: #fff1cd;
+  --mm-honey-soft: #f6ead0;
   --mm-honey-ink: #61460b;
   --mm-blush: #d7a99f;
   --mm-amber: #c39445;
@@ -131,30 +128,20 @@
 
   --mm-positive: var(--mm-sage-ink);
   --mm-attention: var(--mm-honey-ink);
-  --mm-destructive-soft: #ffe6e8;
-  --mm-destructive-soft-ink: #982f41;
+  --mm-destructive-soft: #f6e1dd;
+  --mm-destructive-soft-ink: #8e2f2b;
 
   /* risk tiers — clinic only */
-  --mm-tier-low: #24674b;
+  --mm-tier-low: #4a6340;
   --mm-tier-watch: #765509;
   --mm-tier-elevated: #97401c;
   --mm-tier-urgent: #a33637;
-  --mm-tier-low-soft: #dff5eb;
-  --mm-tier-watch-soft: #fff0c9;
-  --mm-tier-elevated-soft: #ffe9d9;
+  --mm-tier-low-soft: #e3e8dc;
+  --mm-tier-watch-soft: #f4e7c8;
+  --mm-tier-elevated-soft: #f5e1d6;
   --mm-tier-urgent-on: #f4eee6;
-  --mm-tier-urgent-soft: #ffe0df;
+  --mm-tier-urgent-soft: #f6dedc;
 
-  --mm-orb-1: #6e2a27;
-  --mm-orb-2: #6e2a27;
-  --mm-orb-3: #d7a99f;
-  --mm-orb-4: #c39445;
-  --mm-orb-glow: #f4eee6;
-  --mm-sky-top: #1e2230;
-  --mm-sky-mid: #6e2a27;
-  --mm-sky-low: #b4553b;
-  --mm-horizon: #f4eee6;
-  --mm-water: #66554b;
 
   --mm-glass: #fcf8f2f0;
   --mm-glass-border: #d9c9bb;

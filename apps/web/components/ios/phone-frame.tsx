@@ -42,7 +42,7 @@ export function PhoneFrame({
           style={{ transform: `scale(${scale})`, width: 417, height: 876 }}
         >
           {/* outer titanium band */}
-          <div className="absolute inset-0 rounded-[68px] bg-[#2b2830] p-[3px] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)]">
+          <div className="absolute inset-0 rounded-[68px] bg-[#1b1714] p-[3px] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)]">
             <div className="h-full w-full rounded-[65px] bg-black p-[9px]">
               <ThemeScope
                 theme={theme}
@@ -52,7 +52,7 @@ export function PhoneFrame({
                 <div
                   className={cn(
                     "pointer-events-none absolute inset-x-0 top-0 z-50 flex h-[54px] items-center justify-between px-9 pt-1 text-[16px] font-semibold",
-                    tone === "light" ? "text-white" : "text-[#1b1220]",
+                    tone === "light" ? "text-white" : "text-[#1b1714]",
                   )}
                   aria-hidden
                 >
@@ -90,7 +90,7 @@ export function PhoneFrame({
                 <div
                   className={cn(
                     "pointer-events-none absolute bottom-2 left-1/2 z-50 h-[5px] w-[139px] -translate-x-1/2 rounded-pill",
-                    tone === "light" ? "bg-white/80" : "bg-[#1b1220]/85",
+                    tone === "light" ? "bg-white/80" : "bg-[#1b1714]/85",
                   )}
                   aria-hidden
                 />
@@ -98,10 +98,10 @@ export function PhoneFrame({
             </div>
           </div>
           {/* side buttons */}
-          <span className="absolute -left-[2px] top-[180px] h-[34px] w-[3px] rounded-l bg-[#2b2830]" aria-hidden />
-          <span className="absolute -left-[2px] top-[240px] h-[64px] w-[3px] rounded-l bg-[#2b2830]" aria-hidden />
-          <span className="absolute -left-[2px] top-[318px] h-[64px] w-[3px] rounded-l bg-[#2b2830]" aria-hidden />
-          <span className="absolute -right-[2px] top-[260px] h-[100px] w-[3px] rounded-r bg-[#2b2830]" aria-hidden />
+          <span className="absolute -left-[2px] top-[180px] h-[34px] w-[3px] rounded-l bg-[#1b1714]" aria-hidden />
+          <span className="absolute -left-[2px] top-[240px] h-[64px] w-[3px] rounded-l bg-[#1b1714]" aria-hidden />
+          <span className="absolute -left-[2px] top-[318px] h-[64px] w-[3px] rounded-l bg-[#1b1714]" aria-hidden />
+          <span className="absolute -right-[2px] top-[260px] h-[100px] w-[3px] rounded-r bg-[#1b1714]" aria-hidden />
         </div>
       </div>
       {label && <figcaption className="text-footnote font-medium uppercase tracking-[0.1em] text-ink-muted">{label}</figcaption>}

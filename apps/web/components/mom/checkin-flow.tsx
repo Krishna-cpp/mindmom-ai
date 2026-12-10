@@ -12,7 +12,7 @@ import { sendOrQueue } from "@/lib/offline/queue";
 import { assessTextSync } from "@/lib/safety";
 import { Orb } from "@/components/orb/orb";
 import { Button } from "@/components/ui/button";
-import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/cinematic/glass";
+import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/v5/primitives";
 import { Textarea } from "@/components/ui/input";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { FlowHeader } from "./flow-header";

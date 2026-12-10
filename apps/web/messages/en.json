@@ -1166,7 +1166,9 @@
         "pause": "Pauses",
         "epds": "EPDS",
         "text": "Text"
-      }
+      },
+      "forming": "Her baseline is still forming",
+      "formingBody": "Check back after day 10, once she has enough check-ins to compare against."
     },
     "consent": {
       "questionnaire": "Questionnaire",

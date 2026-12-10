@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/http";
 import { can } from "@/lib/rbac";
 import { prisma } from "@/lib/db";
-import { Dock } from "@/components/cinematic/dock";
+import { Dock } from "@/components/v5/dock";
 
 export const metadata: Metadata = { title: "Admin · MindMom", robots: { index: false } };
 export const dynamic = "force-dynamic";
@@ -72,7 +72,7 @@ export default async function AdminPage() {
           </ul>
         </section>
       </div>
-      <Dock role="admin" dark />
+      <Dock role="admin" />
     </main>
   );
 }

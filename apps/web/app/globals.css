@@ -49,14 +49,14 @@
   --color-tier-watch-soft: var(--mm-tier-watch-soft, transparent);
   --color-tier-elevated-soft: var(--mm-tier-elevated-soft, transparent);
   --color-tier-urgent-soft: var(--mm-tier-urgent-soft, transparent);
-  --color-orb-1: var(--mm-orb-1);
-  --color-orb-2: var(--mm-orb-2);
-  --color-orb-3: var(--mm-orb-3);
-  --color-orb-4: var(--mm-orb-4);
 
   /* type families (next/font variables set on <html>) */
-  --font-sans: var(--font-ui), var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, "Noto Sans", sans-serif;
-  --font-display: var(--font-serif), var(--font-deva), var(--font-knda), "Iowan Old Style", Georgia, serif;
+  /* v5: Satoshi body, Cabinet Grotesk display, Instrument Serif italic for the one emotional word */
+  --font-sans: Satoshi, var(--font-ui), var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, "Noto Sans", sans-serif;
+  --font-display: Cabinet, var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, sans-serif;
+  /* `font-serif` is kept as an alias for the v5 display face (the crisis page uses it; it may only change via tokens) */
+  --font-serif: Cabinet, var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, sans-serif;
+  --font-italic: var(--font-instrument), var(--font-deva), var(--font-knda), "Iowan Old Style", Georgia, serif;
   --font-mono: var(--font-code, ui-monospace), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* type scale — iOS-flavoured names; display sizes are fluid */
@@ -161,6 +161,8 @@
   button, [role="button"], a { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   h1, h2, h3 { text-wrap: balance; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 750; letter-spacing: -0.02em; }
+  :is(h1, h2, h3, .font-display) em { font-family: var(--font-italic); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
   p { text-wrap: pretty; }
 }
 
@@ -182,7 +184,7 @@
     background: var(--mm-surface-sunken);
   }
   .italic-display {
-    font-family: var(--font-display);
+    font-family: var(--font-italic);
     font-style: italic;
     font-weight: 400;
   }
@@ -220,22 +222,16 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 @media (prefers-reduced-motion: reduce) { .mm-enter { animation: none; } }
 .mm-soft-circle { background: radial-gradient(circle at 35% 30%, #f3c9b4 0%, #d98a6c 55%, #c47358 100%); }
 
-/* ---- Cinematic identity (docs/REDESIGN_PLAN.md §2) -------------------------------------------------------- */
-.mm-glass {
-  background: var(--mm-glass);
-  border: 1px solid var(--mm-glass-border);
-  box-shadow: var(--mm-shadow-md);
-  /* No backdrop-filter: every backdrop is now a static photo or a solid colour, so a live blur adds little and costs
-     a lot (large blurred layers stalled the first frame by ~1.2 s on the GPU in Lighthouse's software-rendered runs). */
-}
-.mm-glass-glow { box-shadow: 0 0 0 1px #aa96d559, 0 0 32px -6px #aa96d58c, var(--mm-shadow-md); }
+/* ---- v5 card: paper surface, hairline, softened offset shadow (replaces the old frosted glass) ---- */
+.mm-card { background: var(--mm-surface); border: 1px solid var(--mm-border); box-shadow: var(--mm-shadow-md); }
+.mm-card-lift { box-shadow: var(--mm-shadow-offset); border-color: var(--mm-ink); }
 /* ---- Motion system (landing + mother app only; staff, ASHA, family, admin and crisis surfaces stay still) -----
    One shared easing curve for every entrance. Anything that starts hidden is gated by html.mm-motion, which an
    inline script sets only when prefers-reduced-motion is off (and only on landing / mother pages), so no-JS and
    reduced-motion visitors always see content immediately. Help / crisis UI never carries these classes. */
 :root { --mm-ease: cubic-bezier(0.22, 1, 0.36, 1); }
 
-/* fade-up on scroll (IntersectionObserver adds .mm-in: components/cinematic/reveal-observer.tsx) */
+/* fade-up on scroll (IntersectionObserver adds .mm-in: components/v5/reveal.tsx) */
 .mm-reveal { transition: opacity 900ms var(--mm-ease), transform 900ms var(--mm-ease); transition-delay: calc(var(--d, 0) * 1ms); }
 .mm-motion [data-mm-motion] .mm-reveal:not(.mm-in) { opacity: 0; transform: translateY(32px); }
 
@@ -252,48 +248,13 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 .mm-motion [data-mm-motion] .mm-rise { animation: mm-rise 700ms var(--mm-ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
 @keyframes mm-rise { from { opacity: 0.01; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
-/* underline that draws in from the left on hover */
-.mm-underline { background-image: linear-gradient(currentColor, currentColor); background-size: 0% 1px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 1px; transition: background-size 500ms var(--mm-ease); text-decoration: none; }
-.mm-underline:hover, .mm-underline:focus-visible { background-size: 100% 1px; }
-.mm-underline-static { background-size: 100% 1px; }
-
-/* film grain for dark stage panels (content inside needs `relative z-[2]`) */
-.mm-grain { position: relative; isolation: isolate; }
-.mm-grain::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; border-radius: inherit; opacity: 0.07; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-
-/* landing scroll progress (CSS scroll timeline; hidden where unsupported) */
-.mm-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; pointer-events: none; transform-origin: 0 50%; transform: scaleX(0);
-  background: linear-gradient(90deg, #8f6bff, #c9b2ff, #ffb35c); display: none; }
-@supports (animation-timeline: scroll()) { .mm-progress { display: block; animation: mm-progress linear both; animation-timeline: scroll(root); } }
-@keyframes mm-progress { to { transform: scaleX(1); } }
-
-/* header that hides on scroll down and returns on scroll up */
-.mm-header { transition: transform 350ms var(--mm-ease), background-color 350ms var(--mm-ease); }
-.mm-header[data-hidden="true"] { transform: translateY(-110%); }
-
-/* 3D tilt + glare and magnetic buttons (pointer-driven, set from components/cinematic/fx.tsx) */
-.mm-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry2, 0deg)); transition: transform 400ms var(--mm-ease); transform-style: preserve-3d; }
-.mm-tilt[data-active="true"] { transition-duration: 120ms; }
-.mm-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; mix-blend-mode: soft-light; transition: opacity 400ms var(--mm-ease);
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.55), rgba(255,255,255,0) 55%); }
-.mm-tilt[data-active="true"] .mm-glare { opacity: 1; }
-.mm-magnetic { display: inline-block; transform: translate3d(var(--mx, 0px), var(--my, 0px), 0); transition: transform 450ms var(--mm-ease); }
-.mm-magnetic[data-active="true"] { transition-duration: 150ms; }
-
 /* skeleton shimmer (mother app) */
 .mm-motion [data-mm-motion] .skeleton-shimmer { background: linear-gradient(90deg, var(--mm-surface-sunken) 0%, color-mix(in srgb, var(--mm-surface-sunken) 40%, white) 45%, var(--mm-surface-sunken) 80%); background-size: 200% 100%; animation: mm-shimmer 1.4s ease-in-out infinite; }
 @keyframes mm-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
-.mm-parallax { animation: mm-parallax linear both; animation-timeline: view(); }
-@keyframes mm-parallax { from { transform: translateY(6%); } to { transform: translateY(-6%); } }
-.mm-drift { animation: mm-drift 24s ease-in-out infinite alternate; }
-@keyframes mm-drift { from { transform: translate3d(-1.5%, 0, 0); } to { transform: translate3d(1.5%, -1%, 0); } }
 @media (prefers-reduced-motion: reduce) {
   .mm-reveal, .mm-words .mm-w > span, .mm-words-load .mm-w > span, .mm-rise { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
-  .mm-parallax, .mm-drift, .mm-progress, .skeleton-shimmer { animation: none !important; }
-  .mm-underline, .mm-header, .mm-tilt, .mm-magnetic { transition: none !important; }
-  .mm-tilt, .mm-magnetic { transform: none !important; }
+  .skeleton-shimmer { animation: none !important; }
 }
 /* Layer reserved for safety UI: help-now and crisis controls always sit above scenes and docks. */
 .mm-safety-layer { position: relative; z-index: 60; }
@@ -324,15 +285,8 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
   color: var(--mm-ink);
   font-family: Satoshi, var(--font-ui), var(--font-deva), var(--font-knda), sans-serif;
 }
-.pop-app-surface :is(h1,h2,h3) {
-  font-family: Cabinet, var(--font-deva), var(--font-knda), sans-serif;
-  font-weight: 750;
-}
-.pop-app-surface :is(h1,h2,h3) em {
-  font-family: var(--font-serif), var(--font-deva), var(--font-knda), serif;
-  font-weight: 400;
-}
-.pop-app-surface :is(button,a).bg-accent:not(.mm-safety-layer) {
+/* v5 primary actions carry the softened offset shadow everywhere except staff consoles and safety controls */
+:where([data-theme="mother"]) :is(button,a).bg-accent:not(.mm-safety-layer) {
   box-shadow: 2px 2px 0 #1b1714cc;
 }
 [data-theme="clinic"] .mm-attention,
