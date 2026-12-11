@@ -108,12 +108,12 @@ export function Home() {
           {/* companion tile: desktop only (the dock already links it on phones) */}
           <Link
             href="/mom/companion"
-            className="mm-rise [--i:2] relative hidden min-h-[11rem] items-center gap-5 overflow-hidden rounded-[var(--mm-radius-xl)] bg-[var(--mm-accent)] px-6 py-5 text-white motion-safe:transition-opacity hover:opacity-95 lg:flex"
+            className="mm-rise [--i:2] relative hidden min-h-[11rem] items-center gap-5 overflow-hidden rounded-[var(--mm-radius-xl)] bg-[var(--mm-accent)] px-6 py-5 text-accent-ink motion-safe:transition-opacity hover:opacity-95 lg:flex"
           >
-            <div aria-hidden className="tender-form tender-form-static w-28 shrink-0" />
+            <div aria-hidden className="team-orb-still !w-28 shrink-0" />
             <span>
               <span className="block font-display text-3xl leading-none">{tc("title")}</span>
-              <span className="mt-2 block text-callout text-white/80">{t("saathiBody")}</span>
+              <span className="mt-2 block text-callout">{t("saathiBody")}</span>
             </span>
             <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-white/70" />
           </Link>

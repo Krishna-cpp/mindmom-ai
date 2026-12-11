@@ -4,6 +4,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Toaster } from "@/components/ui/toaster";
 import { fontVariables } from "./fonts";
 import "./globals.css";
+import "./team-surfaces.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing.meta");

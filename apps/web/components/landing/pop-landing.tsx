@@ -9,6 +9,7 @@ import { PopCount, PopReveal, PopProduct, PopSpotlight, PopPreview } from "./pop
 import personas from "@/data/demo/personas.json";
 import { ScoreResponse } from "@mindmom/shared";
 import { LandingScenes } from "./ScrollCraftMount";
+import { LandingConversation } from "./team-conversation";
 import "./pop.css";
 import "./team-landing.css";
 
@@ -98,7 +99,12 @@ export async function PopLanding() {
             </ol>
           </div>
         </section>
-        <section className="pop-field pop-product" id="product" data-sc-act="flow" data-field="#1b1714">
+        <section className="team-conversation" id="companion" data-sc-act="flow">
+          <div className="pop-wrap team-conversation-inner">
+            <LandingConversation />
+          </div>
+        </section>
+        <section className="pop-field pop-product" id="product" data-field="#1b1714">
           <div className="pop-wrap pop-product-grid">
             <div><p className="pop-kicker">{copy("inside")}</p>
               <h2 className="pop-title">{copy("productLead")} <em>{copy("productEm")}</em></h2>

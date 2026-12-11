@@ -24,7 +24,7 @@ export default function MotherAtmosphere() {
           <Lights /><Sky frozen={frozen} /><Terrain /><Water frozen={frozen} /><Rocks mirror={false} /><Grass n={1800} frozen={frozen} /><Lavender n={80} frozen={frozen} /><Motes n={300} frozen={frozen} /><Drift frozen={frozen} />
         </Canvas>
       </Boundary>
-      <div className="absolute inset-0 bg-[#f4ebfa]/85" />
+      <div className="absolute inset-0 bg-[#21152f]/65" />
     </div>
   );
 }

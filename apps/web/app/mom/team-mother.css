@@ -1,16 +1,29 @@
 ﻿.team-mother-surface {
   isolation: isolate;
-  background: #f0e6f6;
-  --mm-surface: rgb(253 248 255 / 84%);
-  --mm-surface-raised: #fbf5ff;
-  --mm-surface-sunken: #e7d8ee;
-  --mm-accent: #603581;
-  --mm-accent-hover: #4f286d;
-  --mm-accent-ink: #fff;
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 70% 0%, #635079, transparent 65%), #21152f;
+  --mm-bg: #21152f;
+  --mm-ink: #f8f4fa;
+  --mm-ink-muted: #ded0eb;
+  --mm-ink-subtle: #cab8dd;
+  --mm-ink-inverse: #21152f;
+  --mm-surface: #35214de8;
+  --mm-surface-raised: #402c57;
+  --mm-surface-sunken: #2b1c3d;
+  --mm-border: #6c547f;
+  --mm-border-strong: #9c80b4;
+  --mm-accent: #e8bcd5;
+  --mm-accent-hover: #f6d8e8;
+  --mm-accent-ink: #21152f;
+  --mm-accent-soft: #503664;
+  --mm-accent-soft-ink: #f8f4fa;
+  --mm-focus: #f6d8e8;
+  --mm-shadow-md: 0 12px 30px -18px #10081d;
 }
 
 .team-mother-surface :is(h1, h2).font-display {
   font-family: var(--font-instrument), Georgia, var(--font-deva), var(--font-knda), serif;
+  font-weight: 400;
 }
 
 .team-orb-still {
@@ -27,6 +40,7 @@
     flex-direction: column;
     align-items: stretch;
     padding-inline: .5rem;
+    translate: none;
     transform: translateY(-50%);
   }
 

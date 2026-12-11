@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, type MutableRefObject } from "react";
+import { useEffect, useMemo, type MutableRefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { groundY, hexVec, rng, WATER_Y, smoothstep } from "@/lib/three-utils";

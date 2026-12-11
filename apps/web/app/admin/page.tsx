@@ -27,7 +27,7 @@ export default async function AdminPage() {
   const stats: Array<[string, number]> = [["Mothers enrolled", mothers], ["Open alerts", openAlerts], ["Open ASHA follow-ups", openFollowUps], ["Active family links", links]];
 
   return (
-    <main data-theme="clinic" className="min-h-dvh bg-[var(--mm-bg)] px-[var(--mm-gutter)] pb-28 pt-10 text-[var(--mm-ink)]">
+    <main data-theme="clinic" className="team-staff min-h-dvh bg-[var(--mm-bg)] px-[var(--mm-gutter)] pb-28 pt-10 text-[var(--mm-ink)]">
       <div className="mx-auto flex max-w-[1000px] flex-col gap-8">
         <header>
           <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--mm-ink-subtle)]">Admin · synthetic demo data</p>

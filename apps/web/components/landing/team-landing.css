@@ -1,4 +1,4 @@
-﻿.landing-root {
+.landing-root {
   isolation: isolate;
   background: #21152f;
 }
@@ -22,9 +22,9 @@
 }
 
 .landing-root .pop-headline {
-  max-width: 20ch;
+  max-width: 100%;
   font-family: var(--font-instrument), Georgia, var(--font-deva), var(--font-knda), serif;
-  font-size: clamp(3rem, 7vw, 7.6rem);
+  font-size: clamp(3rem, 6.2vw, 6.75rem);
   font-weight: 400;
   letter-spacing: -.025em;
   text-transform: uppercase;
@@ -37,8 +37,31 @@
   text-transform: none;
 }
 
-.landing-root .pop-nav {
-  position: absolute;
+.landing-root .pop-headline > span:not(:first-child),
+.landing-root .pop-headline > em {
+  display: inline;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+.landing-root .pop-hero-bottom {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.landing-root .pop-primary {
+  --paper: #f8f4fa;
+  --ochre: #f8f4fa;
+  box-shadow: none;
+}
+
+.landing-root .pop-brand {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .landing-root .pop-nav-help {
@@ -77,4 +100,61 @@
   inset: 0;
   pointer-events: none;
   background: #57436e url(/images/hero-lake-1280.webp) center / cover no-repeat;
+}
+
+.team-conversation {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  color: #f8f4fa;
+  background: linear-gradient(90deg, #21152fe8 0%, #21152f85 42%, transparent 80%);
+}
+
+.team-conversation-inner {
+  padding-block: 5rem;
+}
+
+.team-conversation-copy {
+  width: min(100%, 31rem);
+}
+
+.team-conversation-copy h2 {
+  margin-bottom: 2rem;
+  font: 400 clamp(2.75rem, 6vw, 5rem)/.95 var(--font-instrument), Georgia, var(--font-deva), var(--font-knda), serif;
+  text-transform: uppercase;
+}
+
+.team-conversation-card {
+  border: 1px solid #aa91c3;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  color: #f8f4fa;
+  background: #35214de8;
+}
+
+.team-conversation-log {
+  min-height: 5rem;
+  display: grid;
+  align-content: start;
+  gap: .5rem;
+  margin-block: .75rem;
+}
+
+.team-conversation-log p {
+  border-radius: .75rem;
+  padding: .5rem .75rem;
+  background: #503664;
+}
+
+.team-conversation-card .pop-pill {
+  font-weight: 650;
+  box-shadow: none;
+}
+
+@media (max-width: 650px) {
+  .team-conversation {
+    align-items: end;
+    background: linear-gradient(180deg, transparent 20%, #21152fef 75%);
+  }
 }
