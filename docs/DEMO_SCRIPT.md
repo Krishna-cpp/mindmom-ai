@@ -1,37 +1,24 @@
-# MindMom demo walkthrough
+﻿# MindMom judge walkthrough
 
-## Set up before presenting
+## Set up
 
-- Open the hosted site or run `pnpm start:all` locally after installing workspace dependencies. Use a 1440×900 projector viewport with browser zoom at 100%.
-- Open `/demo` and reset the synthetic data once. Open `/signin` in separate browser profiles for Mother, Clinician and ASHA so their session cookies stay independent. The Mother shortcut opens Meera.
-- Start at the landing hero with the companion and clinic tabs ready. Grant microphone access only for the voice demonstration. Keep the recording available locally and use the precomputed replay if microphone or live scoring is unavailable.
-- Use the local stack if venue Wi-Fi drops. The mother app's cached crisis screen and call links can open offline after it has loaded once. Server alerts need a connection.
+Run the local stack or open the hosted synthetic deployment. In `/demo`, select **Reset demo** once to restore the cohort. Start on the landing page at 1440 × 900. Use a separate browser profile for any role you want to explore alongside the tour, which switches its own demo session to exercise the real ASHA permission check.
 
-## Three-minute live walkthrough
+## Three-minute live script
 
-| Time | Screen and action | Say |
+| Time | Screen | Say |
 | --- | --- | --- |
-| 0:00–0:20 | Show the lavender lake hero at `/`. Use **Get started** to point out demo sign-in and the role choices. | “MindMom gives mothers a private way to check in between appointments. About one in five mothers in India experience postpartum depression, according to the cited systematic review.” |
-| 0:20–0:45 | Open Meera's `/mom` home and choose **Companion**. Show the orb and the voice and text controls. If the microphone is ready, start a short voice check-in and stop it. | “Meera can speak or type. The voice recording stays on her phone. With consent, the browser sends numeric features, and she can see what was sent in Privacy.” |
-| 0:45–1:05 | Point to **Get help** in the dock and **Insights**. Switch to `/demo` with Meera selected. | “Meera sees her check-ins and gentle trends. The clinic sees screening flags. Urgent help is directly available from her dock.” |
-| 1:05–1:35 | Scrub Meera to day 27, let the alert settle, then point out the day 42 EPDS milestone. | “On day 27, Meera's signals have shifted from her usual pattern and the model flags her Elevated. Her questionnaire first reaches 13 on day 42. This synthetic replay shows a 15-day lead for Meera.” |
-| 1:35–2:00 | Open Meera's clinician detail and scroll to **Why this was flagged**. Point out a signal, the review controls and the care plan. | “The clinician can see which signals moved, review the alert, and assign a follow-up when an ASHA is linked. These scores are from synthetic data and have no clinical validation.” |
-| 2:00–2:35 | Return to `/demo`. Select Lakshmi and scrub to day 28. Show the immediate help card, then the urgent row in the clinician queue. | “An EPDS item 10 response above zero goes directly through the safety rule. Help opens immediately and the connected clinician queue raises an urgent alert with a 15-minute review SLA.” |
-| 2:35–3:00 | Show `/asha` with an assigned demo mother. Point out assisted check-in and the sync indicator. | “ASHA workers can help on shared phones with PIN checks and an offline outbox. The next step is a supervised pilot to measure reliability and review workload.” |
+| 0:00–0:15 | Landing. Select **Start the 3-minute tour**. | “MindMom gives mothers a private check-in between visits. This is a synthetic clinic with real screening, safety and follow-up workflows.” |
+| 0:15–0:35 | **Meera starts checking in**. | “Meera’s check-ins create records on the same backend that runs the app. She can speak or type. With voice consent, the phone sends numeric features and keeps the recording on the device.” |
+| 0:35–0:55 | Select **Next**. Show **Her pattern changes** and the mood chart. | “We compare Meera’s recent signals with her own history. Personal-baseline features help the model see changes between questionnaires.” |
+| 0:55–1:20 | **The model flags Meera early**. | “The model flags Meera on day 27. Her weekly EPDS first reaches 13 on day 42. That’s 15 days in this example. The score was precomputed using the real model and the replay creates a real alert.” |
+| 1:20–1:45 | **The clinician sees why**. Point to one reason. | “The clinician sees the signals that contributed to the flag. This is a prompt for human review. All scores are synthetic and have no clinical validation.” |
+| 1:45–2:10 | **A clinician assigns a follow-up**, then **The ASHA completes the follow-up**. | “We create a real task for Sunita. Her role can complete it because she is assigned to Meera. The task and completion note are stored and audited. There was no actual visit.” |
+| 2:10–2:40 | **Lakshmi gets immediate help**. | “A nonzero item 10 response opens help through the deterministic safety rule. The connected clinic receives an urgent flag. An installed app with cached help can show it offline.” |
+| 2:40–3:00 | Follow **See the evidence**, then point to **How it works** and **Feature status**. | “The figures come from the checked-in evaluation and clean holdout reports. We show the false-alert burden and subgroup gaps because a supervised pilot has to measure both.” |
 
-Use the [cited source](SOURCES.md) for the India prevalence figure and the [committed persona replay](../apps/web/data/demo/personas.json) for Meera's timing.
+Meera’s timing comes from the [committed replay](../apps/web/data/demo/personas.json). The dedicated drift detector crosses its threshold after the model’s early flag. The earlier tour chart shows changes in her own check-ins.
 
-## 90-second backup video
+## Backup video
 
-| Time | Shot | Voice-over or caption |
-| --- | --- | --- |
-| 0–9 s | Lake hero and MindMom wordmark | “A private check-in between appointments.” |
-| 9–21 s | Meera's home, then Saathi with the full orb and voice levels | “Speak or type in English, Hindi or Kannada.” |
-| 21–29 s | Privacy and **What left my phone** | “Voice features are extracted on the device. The recording stays on the phone.” |
-| 29–47 s | Demo split screen at Meera day 27, then the day 42 threshold marker | “In this synthetic replay, Meera is flagged 15 days before her EPDS reaches 13.” |
-| 47–59 s | Clinician queue and **Why this was flagged** panel | “The care team sees the reasons and decides how to follow up.” |
-| 59–72 s | Lakshmi at day 28, immediate help and urgent queue row | “The hard safety rule opens help immediately. The connected queue raises an urgent alert.” |
-| 72–84 s | ASHA assisted flow, offline outbox and sync | “Check-ins can queue on a shared phone and sync when connectivity returns.” |
-| 84–90 s | Landing still and display the prototype disclosure | “MindMom · screening and support. Synthetic data · not clinically validated.” |
-
-Leave the help control visible in the mother shots. Use an uninterrupted cut to the crisis screen so the offline help path is shown as it behaves.
+The screen captions follow the same seven steps and record the actual tour. Open [MindMom_demo.mp4](../deliverables/MindMom_demo.mp4). To capture it again on an already running synthetic stack, run `pnpm --filter web exec tsx e2e/record-demo.ts`. Reset the demo after recording and before presenting.

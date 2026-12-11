@@ -2,11 +2,11 @@
 
 1. **What does MindMom do?** It helps care teams review changes between postpartum visits. Mothers can speak or type a check-in and see their own trends. Staff see flags and reasons for follow-up. [Feature status](FEATURE_STATUS.md)
 
-2. **Why add this when EPDS already exists?** The prototype looks for sustained changes against a mother's own baseline between scheduled questionnaires. In Meera's synthetic replay, the model flags her on day 27 and her EPDS first reaches 13 on day 42. [Persona replay data](../apps/web/data/demo/personas.json)
+2. **Why add this when EPDS already exists?** The model uses changes against a mother's own baseline between scheduled questionnaires. In Meera's synthetic replay, the model flags her on day 27 and her EPDS first reaches 13 on day 42. The dedicated drift rule crosses on day 32. [Persona replay data](../apps/web/data/demo/personas.json)
 
 3. **Did you train on real mothers?** The training and evaluation cohorts are synthetic. The generator and held-out protocol are in the repo. The model is not clinically validated. [Model card](MODEL_CARD.md)
 
-4. **How did the model perform?** LightGBM with calibration reached AUROC 0.969, sensitivity 0.914 and specificity 0.921 on the synthetic test set. The logistic baseline reached AUROC 0.967. These results describe the simulator. [Evaluation report](../services/ml/reports/eval_report.md)
+4. **How did the model perform?** LightGBM with calibration reached AUROC 0.969, sensitivity 0.914 and specificity 0.921 on the synthetic test set. The logistic baseline reached AUROC 0.967. These results describe the simulator. The ablation and subgroup tables at `/evidence` come from the committed report. [Evaluation report](../services/ml/reports/eval_report.md)
 
 5. **How many false alarms should we expect?** Real-world rates are unknown. In the synthetic daily scoring simulation, 46% of non-episode mothers were flagged Elevated at least once. A pilot needs to measure review workload and false alerts. [Bias and safety review](BIAS_SAFETY_REVIEW.md)
 
@@ -24,7 +24,7 @@
 
 12. **Can you distribute EPDS in this app?** The repo records the Royal College of Psychiatrists copyright and treats written permission as a prerequisite for real use. The Hindi and Kannada wording here is an unvalidated working translation. [EPDS sources](SOURCES.md)
 
-13. **How does it work for ASHA workers with spotty connectivity?** Assigned mothers can complete assisted check-ins using a shared phone and a per-mother PIN. The outbox queues submissions and syncs when the network returns. The care team can assign and review follow-up tasks. [Integration](INTEGRATION.md) · [ASHA workflow test](../apps/web/e2e/workflows.spec.ts)
+13. **How does it work for ASHA workers with spotty connectivity?** Assigned mothers can complete assisted check-ins using a shared phone and a per-mother PIN. The outbox queues submissions and syncs when the network returns. In the tour, the real API assigns a task to Meera's ASHA. The completion goes through the normal role check and audit. The visit is simulated. [Integration](INTEGRATION.md) · [ASHA workflow test](../apps/web/e2e/workflows.spec.ts)
 
 14. **What would the pilot prove?** The draft proposes a supervised Karnataka study with a blinded structured interview and a comparison against EPDS alone. It would measure screening performance, safety response, feasibility and workload. A clinical partner and ethics approval are still pending. [Pilot plan](PILOT_PLAN.md)
 
