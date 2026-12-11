@@ -18,7 +18,10 @@ async function signIn(context: BrowserContext, role: Role, motherId?: string) {
 
 async function run() {
   await mkdir(output, { recursive: true });
-  const browser = await chromium.launch({ args: ["--enable-unsafe-swiftshader"] });
+  const gpuArgs = process.platform === "win32" && process.env.CAPTURE_HARDWARE === "1"
+    ? ["--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=d3d11"]
+    : ["--enable-unsafe-swiftshader"];
+  const browser = await chromium.launch({ args: gpuArgs });
 
   try {
     const context = await browser.newContext({ baseURL, viewport: { width: 1440, height: 900 } });
@@ -89,7 +92,7 @@ async function run() {
     if (!deck) {
       await open("/mom");
       await page.locator(".mm-mother-dock").waitFor();
-      await page.locator(".team-mother-surface canvas").waitFor();
+      await page.waitForTimeout(500);
       await save("mother-home");
     }
     await open("/mom/companion");

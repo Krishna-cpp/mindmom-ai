@@ -53,11 +53,24 @@ function Director({ morph, bloom, frozen }: { morph: { current: number }; bloom:
   });
   return null;
 }
-function PerfGuard() {
-  const { setDpr, viewport } = useThree(); const acc = useRef({ n: 0, sum: 0 });
-  useFrame((_, dt) => { if (dt > 0.25) return; const a = acc.current; a.n++; a.sum += dt; if (a.n === 120) { if (a.sum / 120 > 0.028 && viewport.dpr > 1) setDpr(Math.max(1, viewport.dpr - 0.25)); a.n = 0; a.sum = 0; } });
+function PerfGuard({ floor }: { floor: number }) {
+  const { setDpr, viewport } = useThree();
+  const sample = useRef({ frames: 0, seconds: 0 });
+  useFrame((_, seconds) => {
+    if (seconds > 0.25) return;
+    const current = sample.current;
+    current.frames++;
+    current.seconds += seconds;
+    if (current.frames < 36) return;
+    if (current.seconds / current.frames > 0.028 && viewport.dpr > floor) {
+      setDpr(Math.max(floor, viewport.dpr - 0.2));
+    }
+    current.frames = 0;
+    current.seconds = 0;
+  });
   return null;
 }
+
 function World({ q, frozen }: { q: Quality; frozen: boolean }) {
   const stateRef = useRef<OrbState>("idle"); const morph = useRef(0); const bloom = useRef(0); const glow = useRef(0.45);
   const geo = useSculptureGeometry(q.sculpt);
@@ -69,7 +82,7 @@ function World({ q, frozen }: { q: Quality; frozen: boolean }) {
       <Grass n={q.grass} frozen={frozen} /><Lavender n={q.lavender} frozen={frozen} /><Flowers n={q.flowers} bloomRef={bloom} frozen={frozen} /><Motes n={q.motes} frozen={frozen} />
       <group ref={grp} position={[0, SCULPT_Y, SCULPT_Z]} scale={SCULPT_S}><Glow scale={5.4} opacityRef={glow} /><ParticleSculpture geometry={geo} stateRef={stateRef} morphRef={morph} size={size} alpha={0.95} additive={false} colors={DEEP} frozen={frozen} /></group>
       {!q.low && <group position={[0, 2 * WATER_Y - SCULPT_Y, SCULPT_Z]} scale={[SCULPT_S, -SCULPT_S, SCULPT_S]}><ParticleSculpture geometry={geo} stateRef={stateRef} morphRef={morph} size={size} alpha={0.3} additive={false} colors={DEEP} frozen={frozen} /></group>}
-      <Director morph={morph} bloom={bloom} frozen={frozen} /><PerfGuard />
+      <Director morph={morph} bloom={bloom} frozen={frozen} /><PerfGuard floor={q.dpr[0]} />
     </>
   );
 }

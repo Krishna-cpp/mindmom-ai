@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getQuality, hasWebGL, type Quality } from "@/lib/webgl";
+import { detectWebGL, getQuality, type Quality, type WebGLSupport } from "@/lib/webgl";
 
 export function useSceneVisibility(visibleSections?: string) {
   const [element, setElement] = useState<HTMLDivElement | null>(null);
@@ -36,14 +36,14 @@ export function useSceneQuality(respectInAppMotion = false) {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const mobile = matchMedia("(max-width: 767px)");
     const root = document.documentElement;
-    let available: boolean | undefined;
+    let support: WebGLSupport | undefined;
     const update = () => {
       if (motion.matches || (respectInAppMotion && root.classList.contains("mm-reduced-motion"))) {
         setQuality(null);
         return;
       }
-      available ??= hasWebGL();
-      setQuality(available ? getQuality() : null);
+      support ??= detectWebGL();
+      setQuality(support === "unavailable" ? null : getQuality(support));
     };
     const observer = respectInAppMotion ? new MutationObserver(update) : null;
     observer?.observe(root, { attributes: true, attributeFilter: ["class"] });
