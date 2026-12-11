@@ -12,12 +12,18 @@ from pptx.enum.text import MSO_AUTO_SIZE
 from pptx.oxml.ns import qn
 from lxml import etree
 
+import json
 import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
 TEMPLATE = f"{ROOT}/CODERED'26 PPT Template.pptx"
 OUT = f"{ROOT}/MindMom_CodeRed26_Round1.pptx"
 OWNER_BACKUP = f"{ROOT}/deck/MindMom_CodeRed26_Round1.owner-backup.pptx"
 SCREENSHOTS = f"{ROOT}/deck/screens"
+with open(f"{ROOT}/services/ml/reports/metrics.json", encoding="utf-8") as report:
+    metrics = json.load(report)
+epds_only = next(row for row in metrics["ablation"] if row["model"] == "EPDS only")
+all_signals = metrics["ablation"][-1]
+test_mothers = metrics["cohort"]["split_mothers"]["test"]
 
 RED = RGBColor(0xED, 0x20, 0x24)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
@@ -166,7 +172,7 @@ fill(b, [
     bullet(W("60-second daily voice or text check-in, plus the weekly EPDS questionnaire")),
     bullet(W("Compares each mother to "), Wb("her own baseline"), W(" and flags decline to her care team between visits")),
     bullet(W("Self-harm answers or crisis words go straight to help, "), Wb("outside the AI")),
-    bullet(W("Screening support only: "), Wb("never a diagnosis")),
+    bullet(W("Screening flags for "), Wb("human review")),
     label("USE CASES"),
     bullet(Wb("Mother: "), W("private daily check-in in English, Hindi or Kannada")),
     bullet(Wb("Clinician: "), W("live triage queue that explains why each mother was flagged")),
@@ -212,7 +218,7 @@ fill(b, [
     head("Novelty · market · revenue"),
     label("WHAT IS NEW", 2),
     bullet(Wb("Personal-baseline drift: "), W("Meera flagged "), R("15 days"), W(" before her EPDS reached 13")),
-    bullet(Wb("Private voice: "), W("analysed on the phone; only 26 numbers are sent")),
+    bullet(Wb("Private voice: "), W("Processed on her phone. Meera's example sent 26 numeric values.")),
     bullet(Wb("Safety outside the AI: "), W("caught "), R("17/17"), W(" crisis messages on a clean frozen holdout (lexicon + classifier)")),
     bullet(Wb("ASHA mode: "), W("shared phones, read-aloud, per-mother PIN, offline sync")),
     bullet(Wb("Explainable triage: "), W("plain-language reasons and confidence band for clinicians")),
@@ -223,17 +229,18 @@ fill(b, [
     ([("Market size not estimated here: no figure we could cite.", SMALL, False, MUTED)], {"before": 10, "after": 0}),
 ])
 # evidence panel (right)
-px, py, pw, ph = 12.25, 2.35, 7.35, 4.85
+px, py, pw, ph = 12.25, 1.63, 7.35, 4.75
 panel(s, px, py, pw, ph)
 textbox(s, px + 0.4, py + 0.3, pw - 0.8, ph - 0.5, [
     ([("MORE THAN A QUESTIONNAIRE", LBL, True, RED)], {"after": 10}),
     ([("EPDS only", 20, True, WHITE)], {"after": 2}),
-    ([("AUROC ", 20, False, MUTED), ("0.938", 40, True, RED), ("   specificity ", 20, False, MUTED), ("0.805", 40, True, RED)], {"after": 14}),
+    ([("AUROC ", 20, False, MUTED), (f"{epds_only['auroc']:.3f}", 40, True, RED), ("   specificity ", 20, False, MUTED), (f"{epds_only['specificity']:.3f}", 40, True, RED)], {"after": 14}),
     ([("All signals (+ text, voice, drift)", 20, True, WHITE)], {"after": 2}),
-    ([("AUROC ", 20, False, MUTED), ("0.971", 40, True, RED), ("   specificity ", 20, False, MUTED), ("0.925", 40, True, RED)], {"after": 14}),
-    ([("Specificity compared at ~0.90 sensitivity on 1,000 held-out test mothers.", SMALL, False, MUTED)], {"after": 8}),
+    ([("AUROC ", 20, False, MUTED), (f"{all_signals['auroc']:.3f}", 40, True, RED), ("   specificity ", 20, False, MUTED), (f"{all_signals['specificity']:.3f}", 40, True, RED)], {"after": 14}),
+    ([(f"Specificity compared at ~0.90 sensitivity on {test_mothers:,} held-out test mothers.", SMALL, False, MUTED)], {"after": 8}),
     ([("Synthetic data, not clinically validated.", SMALL, True, WHITE)], {"after": 0}),
 ], "Evidence panel")
+screenshot(s, "evidence", "Evidence page: evaluation, fairness and safety results", 13.0, 6.7, 5.85)
 
 # ---------------- Slide 5: flow diagram ----------------
 s = S[4]
