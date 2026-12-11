@@ -38,7 +38,7 @@ export async function PopLanding() {
         <Link href="/signin" className="pop-pill pop-signin">{copy("signIn")} <span aria-hidden>↗</span></Link>
       </header>
       <main id="main-content" tabIndex={-1}>
-        <section className="pop-field pop-hero" id="hero" data-sc-act="flow">
+        <section className="pop-field pop-hero" id="hero" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap pop-hero-inner">
             <p className="pop-kicker">{t("hero.label")}</p>
             <h1 className="pop-headline">
@@ -99,7 +99,7 @@ export async function PopLanding() {
             </ol>
           </div>
         </section>
-        <section className="team-conversation" id="companion" data-sc-act="flow">
+        <section className="team-conversation" id="companion" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap team-conversation-inner">
             <LandingConversation />
           </div>
@@ -130,7 +130,7 @@ export async function PopLanding() {
             <div className="pop-bento">{roles.map((role, index) => <PopSpotlight key={role.t} index={index}><span aria-hidden>{["○", "◐", "↗", "◇", "▦"][index]}</span><h3>{role.t}</h3><p>{role.b}</p></PopSpotlight>)}</div>
           </div>
         </section>
-        <section className="pop-field pop-end" id="start" data-sc-act="flow" data-field="#f4eee6">
+        <section className="pop-field pop-end" id="start" data-sc-act="flow" data-team-lake data-field="#f4eee6">
           <div className="pop-wrap pop-end-inner">
             <div><h2 className="pop-title">{t("start.titleLead")} <em>{t("start.titleEm")}.</em></h2>
             <PopAction href="/demo">{demo}</PopAction></div>

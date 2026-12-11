@@ -1,10 +1,8 @@
 "use client";
-import { useEffect, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Boundary } from "./Boundary";
 import { Grass, Lavender, Lights, Motes, Rocks, Sky, Terrain, Water } from "./world/World";
-import { getQuality, hasWebGL, prefersReducedMotion, type Quality } from "@/lib/webgl";
-import { useSceneVisibility } from "./visibility";
+import { useSceneQuality, useSceneVisibility } from "./visibility";
 
 function Drift({ frozen }: { frozen: boolean }) {
   const { camera } = useThree();
@@ -13,9 +11,9 @@ function Drift({ frozen }: { frozen: boolean }) {
 }
 // Lightweight living backdrop for the Mother dashboard. Skipped on low-power devices, reduced motion or without WebGL.
 export default function MotherAtmosphere() {
-  const [q, setQ] = useState<Quality | null>(null); const [ref, visible] = useSceneVisibility();
-  useEffect(() => { if (!prefersReducedMotion() && !document.documentElement.classList.contains("mm-reduced-motion") && hasWebGL()) { const qq = getQuality(); if (!qq.low) setQ(qq); } }, []);
-  if (!q) return null;
+  const [ref, visible] = useSceneVisibility();
+  const q = useSceneQuality(true);
+  if (!q || q.low) return null;
   const frozen = false;
   return (
     <div ref={ref} aria-hidden className="pointer-events-none fixed inset-0 z-0">

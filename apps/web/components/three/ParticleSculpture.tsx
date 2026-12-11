@@ -50,6 +50,7 @@ export function useSculptureGeometry(count: number) {
   return geo;
 }
 
+const PARAM_KEYS = Object.keys(ORB_TARGETS.idle) as (keyof OrbParams)[];
 const DEFAULT_COLORS: [string, string, string] = ["#8F5CD6", "#C3A8F0", "#F3BEE0"];
 interface Props { additive?: boolean; colors?: [string, string, string]; geometry: THREE.BufferGeometry; stateRef: MutableRefObject<OrbState>; morphRef?: MutableRefObject<number>; alpha?: number; size?: number; frozen?: boolean; level?: { current: number } }
 // Thousands of real 3D points morphing between shapes, reshaped by interaction state.
@@ -64,7 +65,7 @@ export function ParticleSculpture({ geometry, stateRef, morphRef, alpha = 1, siz
   const { gl, camera } = useThree();
   useFrame((st, dt) => {
     const d = Math.min(dt, 0.05), tgt = ORB_TARGETS[stateRef.current], k = frozen ? 1 : 1 - Math.exp(-d * 3.5), c = cur.current;
-    (Object.keys(c) as (keyof OrbParams)[]).forEach((key) => { c[key] += (tgt[key] - c[key]) * k; });
+    for (const key of PARAM_KEYS) c[key] += (tgt[key] - c[key]) * k;
     angle.current += frozen ? 0 : c.swirl * d;
     const u = mat.uniforms;
     u.uTime.value = frozen ? 0 : st.clock.elapsedTime; u.uMorph.value = morphRef ? morphRef.current : 1;

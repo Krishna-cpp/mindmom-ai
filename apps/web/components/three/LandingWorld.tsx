@@ -1,14 +1,14 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import { Boundary } from "./Boundary";
 import { Glow } from "./Glow";
 import { ParticleSculpture, useSculptureGeometry } from "./ParticleSculpture";
 import { Flowers, Grass, Lavender, Lights, Motes, Rocks, Sky, Terrain, Water } from "./world/World";
-import { getQuality, hasWebGL, prefersReducedMotion, type Quality } from "@/lib/webgl";
+import type { Quality } from "@/lib/webgl";
 import { smooth, WATER_Y } from "@/lib/three-utils";
-import { useSceneVisibility } from "./visibility";
+import { useSceneQuality, useSceneVisibility } from "./visibility";
 import type { OrbState } from "@/lib/orbParams";
 
 // Camera keyframes: K[i] is where the camera is when ScrollCraft act i finishes (t = i).
@@ -33,6 +33,7 @@ function Director({ morph, bloom, frozen }: { morph: { current: number }; bloom:
     window.addEventListener("pointermove", mv); return () => window.removeEventListener("pointermove", mv);
   }, [frozen]);
   const v1 = useMemo(() => new THREE.Vector3(), []), v2 = useMemo(() => new THREE.Vector3(), []);
+  const offset = useMemo(() => new THREE.Vector3(), []);
   useFrame((_, dt) => {
     if (frame.current++ % 90 === 0) acts.current = Array.from(document.querySelectorAll<HTMLElement>("[data-sc-act]"));
     let t = 0, ok = false;
@@ -47,14 +48,14 @@ function Director({ morph, bloom, frozen }: { morph: { current: number }; bloom:
     const p = ptr.current; p.x += (p.tx - p.x) * 0.05; p.y += (p.ty - p.y) * 0.05;
     const aspect = size.width / size.height;
     v2.x *= Math.min(1, Math.max(0, (aspect - 1.1) / 0.5)); // on wide screens the orb sits right of the copy; centred on phones
-    if (aspect < 1) { const extra = Math.min(10, (1 / aspect - 1) * 6); v1.add(v1.clone().sub(v2).normalize().multiplyScalar(extra)); } // keep the sculpture framed on portrait phones
+    if (aspect < 1) { const extra = Math.min(10, (1 / aspect - 1) * 6); v1.add(offset.copy(v1).sub(v2).normalize().multiplyScalar(extra)); } // keep the sculpture framed on portrait phones
     camera.position.set(v1.x + p.x * 0.5, v1.y - p.y * 0.25, v1.z); camera.lookAt(v2);
   });
   return null;
 }
 function PerfGuard() {
   const { setDpr, viewport } = useThree(); const acc = useRef({ n: 0, sum: 0 });
-  useFrame((_, dt) => { const a = acc.current; a.n++; a.sum += dt; if (a.n === 120) { if (a.sum / 120 > 0.028 && viewport.dpr > 1) setDpr(Math.max(1, viewport.dpr - 0.25)); a.n = 0; a.sum = 0; } });
+  useFrame((_, dt) => { if (dt > 0.25) return; const a = acc.current; a.n++; a.sum += dt; if (a.n === 120) { if (a.sum / 120 > 0.028 && viewport.dpr > 1) setDpr(Math.max(1, viewport.dpr - 0.25)); a.n = 0; a.sum = 0; } });
   return null;
 }
 function World({ q, frozen }: { q: Quality; frozen: boolean }) {
@@ -76,11 +77,8 @@ const Fallback = () => (<div aria-hidden className="team-lake-still" />);
 
 // One fixed WebGL world behind the whole landing page. The ScrollCraft acts above it drive its camera.
 export default function LandingWorld() {
-  const [wrap, visible] = useSceneVisibility();
-  const [q, setQ] = useState<Quality | null>(null);
-  useEffect(() => {
-    if (!prefersReducedMotion() && hasWebGL()) setQ(getQuality());
-  }, []);
+  const [wrap, visible] = useSceneVisibility("[data-team-lake]");
+  const q = useSceneQuality();
   if (!q) return <Fallback />;
   return (
     <div aria-hidden ref={wrap} className="pointer-events-none fixed inset-0 z-0">

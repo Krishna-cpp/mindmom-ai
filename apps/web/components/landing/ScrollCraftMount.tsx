@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
+import { usePopMotion } from "./pop-motion";
 
 const LandingWorld = dynamic(() => import("@/components/three/LandingWorld"), {
   ssr: false,
@@ -30,10 +31,11 @@ function loadEngine() {
 
 export function LandingScenes() {
   const anchor = useRef<HTMLDivElement>(null);
+  const enabled = usePopMotion();
 
   useEffect(() => {
     const root = anchor.current?.closest(".landing-root");
-    if (!root || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root || !enabled) return;
 
     let active = true;
     let scene: ReturnType<ScrollCraft["mount"]> | undefined;
@@ -55,7 +57,7 @@ export function LandingScenes() {
       css.remove();
       document.documentElement.classList.remove("sc-ready");
     };
-  }, []);
+  }, [enabled]);
 
   return <div ref={anchor} aria-hidden><LandingWorld /></div>;
 }
