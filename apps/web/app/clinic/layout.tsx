@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 /** /clinic — clinician & counselor console. Light console (data-theme="clinic"). */
 export default function ClinicLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeScope theme="clinic" className="team-staff min-h-dvh">
+    <ThemeScope theme="clinic" className="team-staff min-h-dvh" data-clinic-surface>
       {children}
     </ThemeScope>
   );

@@ -1,6 +1,9 @@
 {
   "teamTour": {
-    "start": "Start the 3-minute tour"
+    "start": "Start the 3-minute tour",
+    "resources": "Judge resources",
+    "evidence": "Evidence",
+    "status": "Feature status"
   },
   "teamConversation": {
     "title": "A conversation, one question at a time",
@@ -1750,7 +1753,7 @@
       "reload": "Reload console",
       "open": "Open in a new tab",
       "unavailable": "The console isn't available yet.",
-      "unavailableBody": "The live feed and model panel on the right still show every alert as it fires."
+      "unavailableBody": "Reload the console or open it in a new tab."
     },
     "judgeNotes": {
       "audio": "<b>Raw audio never left the phone.</b> Only these {n} numbers did.",

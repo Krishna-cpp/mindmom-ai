@@ -143,7 +143,15 @@ export async function PopLanding() {
           <div className="pop-footer-grid">
             <div><p>{t("footer.disclaimer")}</p><p className="pop-kicker">{t("footer.built")}</p></div>
             <HelpLinks label={t("footer.help")} />
-            <div><LocaleSwitcher /><p className="pop-credit">{copy("photoCredit")} Rohit Dey / <a href="https://unsplash.com/" rel="noreferrer" target="_blank">Unsplash</a></p></div>
+            <div>
+              <nav aria-label={tour("resources")} className="mb-4 flex flex-wrap gap-x-4 gap-y-2">
+                <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/evidence">{tour("evidence")}</Link>
+                <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/how-it-works">{t("nav.how")}</Link>
+                <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/status">{tour("status")}</Link>
+              </nav>
+              <LocaleSwitcher />
+              <p className="pop-credit">{copy("photoCredit")} Rohit Dey / <a href="https://unsplash.com/" rel="noreferrer" target="_blank">Unsplash</a></p>
+            </div>
           </div>
           <div aria-hidden className="pop-wordmark">MindMom</div>
         </div>

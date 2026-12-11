@@ -10,19 +10,9 @@ export function ClinicFrame({ motherId, nonce }: { motherId: string | null; nonc
   const t = useTranslations("demo.clinic");
   const [tab, setTab] = React.useState<"detail" | "queue">("detail");
   const src = tab === "detail" && motherId ? `/clinic/m/${motherId}?embed=1` : "/clinic?embed=1";
-  const [ok, setOk] = React.useState<boolean | null>(null);
   const [reload, setReload] = React.useState(0);
-
-  React.useEffect(() => {
-    let alive = true;
-    setOk(null);
-    fetch(src, { method: "GET", headers: { accept: "text/html" } })
-      .then((r) => alive && setOk(r.ok))
-      .catch(() => alive && setOk(false));
-    return () => {
-      alive = false;
-    };
-  }, [src, nonce, reload]);
+  const [failedFrame, setFailedFrame] = React.useState<string>();
+  const frame = `${src}-${nonce}-${reload}`;
 
   return (
     <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[10px] ring-1 ring-border" aria-label={t("title")}>
@@ -51,7 +41,7 @@ export function ClinicFrame({ motherId, nonce }: { motherId: string | null; nonc
         </a>
       </header>
       <div className="relative min-h-[440px] flex-1 overflow-hidden bg-bg">
-        {ok === false ? (
+        {failedFrame === frame ? (
           <div className="grid h-full place-items-center p-8 text-center">
             <div>
               <p className="text-[15px] font-semibold text-ink">{t("unavailable")}</p>
@@ -61,9 +51,12 @@ export function ClinicFrame({ motherId, nonce }: { motherId: string | null; nonc
         ) : (
           // Render at 125% size then scale to 80%, so the console's desktop layout fits the pane.
           <iframe
-            key={`${src}-${nonce}-${reload}`}
+            key={frame}
             src={src}
             title={t("title")}
+            onLoad={({ currentTarget }) => {
+              if (!currentTarget.contentDocument?.querySelector("[data-clinic-surface]")) setFailedFrame(frame);
+            }}
             className="absolute left-0 top-0 origin-top-left border-0"
             style={{ width: "125%", height: "125%", transform: "scale(0.8)" }}
           />
