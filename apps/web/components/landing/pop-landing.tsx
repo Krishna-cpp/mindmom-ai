@@ -14,7 +14,7 @@ import "./pop.css";
 import "./team-landing.css";
 
 export async function PopLanding() {
-  const [locale, t, copy] = await Promise.all([getLocale(), getTranslations("cine"), getTranslations("tender")]);
+  const [locale, t, copy, tour] = await Promise.all([getLocale(), getTranslations("cine"), getTranslations("tender"), getTranslations("teamTour")]);
   const headline = locale === "en" ? ["Every mother", "deserves to be"] : [t("hero.titleLead")];
   const demo = locale === "en" ? "Try the demo" : t("hero.demo");
   const steps = t.raw("how.steps") as Array<{ t: string; b: string }>;
@@ -48,7 +48,7 @@ export async function PopLanding() {
             <div className="pop-hero-bottom">
               <p>{t("hero.body")}</p>
               <div className="pop-actions">
-                <PopAction href="/demo">{demo}</PopAction>
+                <PopAction href="/demo/tour">{tour("start")}</PopAction>
                 <a href="#roles" className="pop-team">{copy("careTeams")} <span aria-hidden>↘</span></a>
               </div>
             </div>

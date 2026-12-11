@@ -21,6 +21,7 @@ import { assessEpds } from "../safety";
 import { applySoftTriggers, escalateHard, screenText } from "../escalation";
 import { publish } from "../live/bus";
 import { audit } from "../audit";
+import { DEMO_ASHA_ID, DEMO_ASHA_NAME } from "./roles";
 
 const DATA = path.resolve(process.cwd(), "data/demo");
 
@@ -208,6 +209,17 @@ export async function replayTo(personaId: string, day: number) {
   const anchor = personaAnchor(total);
   const delivery = anchor; // persona day numbers count from delivery
   const m = await ensureMother(`persona:${p.id}`, { ...p, deliveryDate: delivery }, "Sister (demo contact)");
+  if (p.id === "meera" && !m.ashaId) {
+    await prisma.user.upsert({
+      where: { id: DEMO_ASHA_ID },
+      update: {},
+      create: { id: DEMO_ASHA_ID, role: "asha", displayName: DEMO_ASHA_NAME },
+    });
+    await prisma.mother.updateMany({
+      where: { id: m.id, ashaId: null },
+      data: { ashaId: DEMO_ASHA_ID },
+    });
+  }
   const cutoff = new Date(anchor.getTime() + day * DAY + DAY - 1);
 
   // Scrub backwards: alerts carry wall-clock timestamps, so rewinding means replaying from scratch.

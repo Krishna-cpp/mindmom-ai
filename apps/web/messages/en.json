@@ -1,4 +1,7 @@
 {
+  "teamTour": {
+    "start": "Start the 3-minute tour"
+  },
   "teamConversation": {
     "title": "A conversation, one question at a time",
     "simulated": "Demo conversation · scripted reply",

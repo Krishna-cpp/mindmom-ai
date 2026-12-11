@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "@/components/motion/lite";
 import { ChevronLeft, ChevronRight, Loader2, Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import * as React from "react";
 import { PhoneFrame } from "@/components/ios/phone-frame";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ type Speed = "0.5" | "1" | "2";
 
 export function DemoRoom() {
   const t = useTranslations("demo");
+  const tour = useTranslations("teamTour");
   const [data, setData] = React.useState<DemoPayload | null>(null);
   const [loadErr, setLoadErr] = React.useState(false);
   const [personaId, setPersonaId] = React.useState("meera");
@@ -298,6 +300,9 @@ export function DemoRoom() {
         </label>
         <Button variant="ghost" size="sm" onClick={() => setResultsOpen(true)}>
           {t("resultsBtn")}
+        </Button>
+        <Button asChild size="sm" variant="outline">
+          <Link href="/demo/tour">{tour("start")}</Link>
         </Button>
         <Button variant="ghost" size="sm" onClick={() => void doReset()} disabled={!!reset} data-testid="demo-reset">
           {t("reset")}
