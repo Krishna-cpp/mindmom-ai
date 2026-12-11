@@ -42,7 +42,12 @@ export function MomShell({ children }: { children: React.ReactNode }) {
     <>
       {status === "ready" && isEntry && <MotherAtmosphere />}
       {status === "ready" && <Dock role="mother" motherId={motherId} />}
-      <div data-mm-motion className={cn("relative mx-auto min-h-dvh w-full", wide ? "max-w-[1240px]" : "max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20 xl:ml-[max(10rem,calc((100%-1240px)/2))] xl:mr-auto xl:w-[calc(100%-11rem)] xl:pt-10")}>
+      <div data-mm-motion className={cn(
+        "relative mx-auto min-h-dvh w-full",
+        wide ? "max-w-[1240px]" : "max-w-[560px]",
+        status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20 xl:pt-10",
+        status === "ready" && wide && "xl:ml-[max(10rem,calc((100%-1240px)/2))] xl:mr-auto xl:w-[calc(100%-11rem)]",
+      )}>
         {children}
       </div>
     </>

@@ -126,7 +126,7 @@ export function JudgeTour() {
             <h1 ref={heading} tabIndex={-1} className="mt-3 font-italic text-5xl text-ink focus:outline-none sm:text-6xl" data-testid="tour-heading">{current.title}</h1>
             <p className="mt-3 max-w-prose text-lg text-ink-muted">{caption}</p>
             <div className="my-5 min-h-36 rounded-2xl border border-border bg-bg p-4">
-              {step === "checkins" && <p className="flex gap-3"><ClipboardList aria-hidden className="size-5 shrink-0 text-accent" /> {snapshot.mother.checkIns.length} saved check-ins at this point in the replay.</p>}
+              {step === "checkins" && <p className="flex gap-3"><ClipboardList aria-hidden className="size-5 shrink-0 text-accent" /> Check-ins saved at this point in the replay · {snapshot.mother.checkIns.length}</p>}
               {trend && <TrendChart model={trend} initialSignal="mood" height={185} />}
               {step === "flag" && <p className="flex gap-3"><CircleAlert aria-hidden className="size-5 shrink-0 text-accent" /> Elevated alert saved for clinician review.</p>}
               {step === "reasons" && <WhyFlagged explanations={snapshot.mother.scores.at(-1)?.explanations ?? []} triggerLines={[]} />}
