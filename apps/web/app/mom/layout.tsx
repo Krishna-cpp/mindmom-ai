@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { MomProvider } from "@/components/mom/mom-context";
 import { MomShell } from "@/components/mom/shell";
 import { ServiceWorkerRegister } from "@/components/mom/sw-register";
+import "./team-mother.css";
 import { ThemeScope } from "@/components/theme";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export const viewport: Viewport = {
 
 export default function MomLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeScope theme="mother" className="min-h-dvh pop-app-surface">
+    <ThemeScope theme="mother" className="min-h-dvh pop-app-surface team-mother-surface">
       <MomProvider>
         <MomShell>{children}</MomShell>
       </MomProvider>

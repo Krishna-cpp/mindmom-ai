@@ -1,0 +1,80 @@
+﻿.landing-root {
+  isolation: isolate;
+  background: #21152f;
+}
+
+.landing-root .pop-hero {
+  background: transparent;
+  color: #f8f4fa;
+}
+
+.landing-root .pop-hero::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, #21152f80, transparent 28%, #21152f15 42%, #21152fdf 92%);
+}
+
+.landing-root .pop-hero-inner {
+  justify-content: flex-end;
+  padding-bottom: clamp(3rem, 13vh, 8rem);
+}
+
+.landing-root .pop-headline {
+  max-width: 20ch;
+  font-family: var(--font-instrument), Georgia, var(--font-deva), var(--font-knda), serif;
+  font-size: clamp(3rem, 7vw, 7.6rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+
+.landing-root .pop-headline > span:first-child {
+  display: block;
+  font-size: .62em;
+  font-style: italic;
+  text-transform: none;
+}
+
+.landing-root .pop-nav {
+  position: absolute;
+}
+
+.landing-root .pop-nav-help {
+  color: #f8f4fa;
+  font: 600 .75rem var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.landing-root .pop-product {
+  --field: #21152fc2;
+}
+
+.landing-root .pop-end {
+  --field: #21152fbb;
+  color: #f8f4fa;
+}
+
+@media (max-width: 650px) {
+  .landing-root .pop-hero-inner {
+    padding-top: 42svh;
+    padding-bottom: 2rem;
+  }
+
+  .landing-root .pop-headline {
+    font-size: clamp(2.75rem, 9vw, 4.3rem);
+  }
+
+  .landing-root .pop-hero-bottom {
+    margin-top: 0;
+  }
+}
+
+.team-lake-still {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: #57436e url(/images/hero-lake-1280.webp) center / cover no-repeat;
+}

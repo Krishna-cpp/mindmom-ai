@@ -6,7 +6,7 @@
 import * as React from "react";
 import { cn } from "../ui/cn";
 
-export function GlassCard({ className, glow, as: Comp = "div", ...rest }: React.HTMLAttributes<HTMLElement> & { glow?: boolean; as?: React.ElementType }) {
+export function GlassCard({ className, glow, as: Comp = "div", ...rest }: React.HTMLAttributes<HTMLElement> & { glow?: boolean; as?: keyof HTMLElementTagNameMap }) {
   return <Comp className={cn("mm-card rounded-[var(--mm-radius-xl)] p-6", glow && "mm-card-lift", className)} {...rest} />;
 }
 
@@ -14,7 +14,7 @@ export function GlassPanel({ className, ...rest }: React.HTMLAttributes<HTMLDivE
   return <div className={cn("mm-card rounded-[var(--mm-radius-2xl)] p-6 sm:p-8", className)} {...rest} />;
 }
 
-export function MonoLabel({ className, as: Comp = "span", ...rest }: React.HTMLAttributes<HTMLElement> & { as?: React.ElementType }) {
+export function MonoLabel({ className, as: Comp = "span", ...rest }: React.HTMLAttributes<HTMLElement> & { as?: keyof HTMLElementTagNameMap }) {
   return <Comp className={cn("font-mono text-[11px] font-medium uppercase tracking-[0.14em]", className)} {...rest} />;
 }
 
@@ -36,7 +36,7 @@ export function DisplayTitle({
   em?: React.ReactNode;
   tail?: React.ReactNode;
   emFirst?: boolean;
-  as?: React.ElementType;
+  as?: keyof HTMLElementTagNameMap;
   className?: string;
   size?: "xl" | "lg" | "md";
   /** word-by-word mask reveal: "load" (above the fold) or "scroll" (when it enters the viewport) */

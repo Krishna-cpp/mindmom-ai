@@ -1,0 +1,36 @@
+﻿.team-mother-surface {
+  isolation: isolate;
+  background: #f0e6f6;
+  --mm-surface: rgb(253 248 255 / 84%);
+  --mm-surface-raised: #fbf5ff;
+  --mm-surface-sunken: #e7d8ee;
+  --mm-accent: #603581;
+  --mm-accent-hover: #4f286d;
+  --mm-accent-ink: #fff;
+}
+
+.team-mother-surface :is(h1, h2).font-display {
+  font-family: var(--font-instrument), Georgia, var(--font-deva), var(--font-knda), serif;
+}
+
+.team-orb-still {
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  margin: auto;
+  background: url(/images/orb-still-480.webp) center / contain no-repeat;
+}
+
+@media (min-width: 1280px) {
+  .team-mother-surface .mm-mother-dock {
+    inset: 50% auto auto 1rem;
+    width: 8rem;
+    flex-direction: column;
+    align-items: stretch;
+    padding-inline: .5rem;
+    transform: translateY(-50%);
+  }
+
+  .team-mother-surface .mm-mother-dock .mm-dock-btn {
+    width: 100%;
+  }
+}

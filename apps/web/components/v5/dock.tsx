@@ -126,7 +126,7 @@ export function Dock({ role, motherId, notifications = 0 }: { role: DockRole; mo
             <span className="mm-dock-label">You</span>
           </button>
           {menuOpen && (
-            <div id={profileId} className="mm-card absolute bottom-14 right-0 z-50 w-56 rounded-2xl p-2 sm:bottom-auto sm:top-14">
+            <div id={profileId} className={cn("mm-card absolute bottom-14 right-0 z-50 w-56 rounded-2xl p-2 sm:bottom-auto sm:top-14", role === "mother" && "xl:left-full xl:right-auto xl:top-0 xl:ml-2")}>
               {notifications > 0 && (
                 <p className="flex items-center gap-2 px-3 py-2 text-sm text-ink-muted"><Bell className="size-4" aria-hidden /> {notifications} new</p>
               )}

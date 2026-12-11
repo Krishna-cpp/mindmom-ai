@@ -4,11 +4,13 @@ import { landingStats } from "./stats";
 import Image from "next/image";
 import { HELPLINES } from "../crisis/helplines";
 import { LocaleSwitcher } from "../i18n/locale-switcher";
-import { PopMotion, PopAction } from "./pop-motion";
+import { PopAction } from "./pop-motion";
 import { PopCount, PopReveal, PopProduct, PopSpotlight, PopPreview } from "./pop-previews";
 import personas from "@/data/demo/personas.json";
 import { ScoreResponse } from "@mindmom/shared";
+import { LandingScenes } from "./ScrollCraftMount";
 import "./pop.css";
+import "./team-landing.css";
 
 export async function PopLanding() {
   const [locale, t, copy] = await Promise.all([getLocale(), getTranslations("cine"), getTranslations("tender")]);
@@ -25,22 +27,23 @@ export async function PopLanding() {
     mode: "text", prosody: null, wearable: null,
   }] : []);
   return (
-    <div className="pop" data-pop>
+    <div className="pop landing-root">
+      <LandingScenes />
       <a className="pop-skip" href="#main-content">{t("nav.skip")}</a>
       <header className="pop-nav">
         <Link href="/" className="pop-brand">MindMom</Link>
         <nav aria-label={copy("sections")}><a href="#why">{t("nav.why")}</a><a href="#how">{t("nav.how")}</a></nav>
+        <a className="pop-nav-help" href={`tel:${HELPLINES.teleManas.tel}`}>Tele-MANAS {HELPLINES.teleManas.display}</a>
         <Link href="/signin" className="pop-pill pop-signin">{copy("signIn")} <span aria-hidden>↗</span></Link>
       </header>
       <main id="main-content" tabIndex={-1}>
-        <section className="pop-field pop-hero" id="hero" data-field="#6e2a27">
+        <section className="pop-field pop-hero" id="hero" data-sc-act="flow">
           <div className="pop-wrap pop-hero-inner">
             <p className="pop-kicker">{t("hero.label")}</p>
             <h1 className="pop-headline">
               {headline.map(line => <span key={line} data-pop-line>{line}{" "}</span>)}
               <em data-pop-line>{t("hero.titleEm")}.</em>
             </h1>
-            <div className="pop-art-area" aria-hidden><div className="tender-form" /></div>
             <div className="pop-hero-bottom">
               <p>{t("hero.body")}</p>
               <div className="pop-actions">
@@ -51,7 +54,7 @@ export async function PopLanding() {
             <div className="pop-tags"><span className="pop-tag">{copy("tag")}</span><span className="pop-tag">EN · हिन्दी · ಕನ್ನಡ</span></div>
           </div>
         </section>
-        <section className="pop-field pop-stats" id="why" data-field="#f4eee6">
+        <section className="pop-field pop-stats" id="why" data-sc-act="flow" data-field="#f4eee6">
           <div className="pop-wrap">
             <p className="pop-kicker">{t("why.label").split(" · ").at(-1)}</p>
             <h2 className="pop-title">{locale === "en" ? <>Care can’t <em>wait.</em></> : <>{t("why.titleLead")} <em>{t("why.titleEm")}</em></>}</h2>
@@ -95,7 +98,7 @@ export async function PopLanding() {
             </ol>
           </div>
         </section>
-        <section className="pop-field pop-product" id="product" data-field="#1b1714">
+        <section className="pop-field pop-product" id="product" data-sc-act="flow" data-field="#1b1714">
           <div className="pop-wrap pop-product-grid">
             <div><p className="pop-kicker">{copy("inside")}</p>
               <h2 className="pop-title">{copy("productLead")} <em>{copy("productEm")}</em></h2>
@@ -115,13 +118,13 @@ export async function PopLanding() {
             <HelpLinks label={t("footer.help")} />
           </div>
         </section>
-        <section className="pop-field pop-roles" id="roles" data-field="#1e2230">
+        <section className="pop-field pop-roles" id="roles" data-sc-act="flow" data-field="#1e2230">
           <div className="pop-wrap">
             <h2 className="pop-title">{t("roles.titleLead")} <em>{t("roles.titleEm")}.</em></h2>
             <div className="pop-bento">{roles.map((role, index) => <PopSpotlight key={role.t} index={index}><span aria-hidden>{["○", "◐", "↗", "◇", "▦"][index]}</span><h3>{role.t}</h3><p>{role.b}</p></PopSpotlight>)}</div>
           </div>
         </section>
-        <section className="pop-field pop-end" id="start" data-field="#f4eee6">
+        <section className="pop-field pop-end" id="start" data-sc-act="flow" data-field="#f4eee6">
           <div className="pop-wrap pop-end-inner">
             <div><h2 className="pop-title">{t("start.titleLead")} <em>{t("start.titleEm")}.</em></h2>
             <PopAction href="/demo">{demo}</PopAction></div>
@@ -139,7 +142,6 @@ export async function PopLanding() {
           <div aria-hidden className="pop-wordmark">MindMom</div>
         </div>
       </footer>
-      <PopMotion />
     </div>
   );
 }
