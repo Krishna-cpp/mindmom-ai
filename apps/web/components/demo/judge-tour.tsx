@@ -46,7 +46,9 @@ export function JudgeTour() {
     let active = true;
     initial.current ??= prepare();
     void initial.current.then((result) => {
-      if (active) showStart(result);
+      if (!active) return;
+      setStory(result.story);
+      setSnapshots([result.first]);
     }).catch(() => {
       if (active) setError(true);
     }).finally(() => {
@@ -144,7 +146,10 @@ export function JudgeTour() {
             {error && <p role="alert" className="mt-3 text-sm text-destructive-soft-ink">The next step didn’t finish. Check the demo stack and try again.</p>}
             <div className="mt-5 flex flex-wrap items-center gap-3">
               <Button variant="outline" disabled={busy || index === 0} onClick={() => void go(index - 1)} leadingIcon={<ArrowLeft />}>Back</Button>
-              {final ? <Button asChild><Link href="/demo">Return to live demo</Link></Button> : <Button disabled={busy} onClick={() => void go(index + 1)} trailingIcon={<ArrowRight />}>{error ? "Retry" : "Next"}</Button>}
+              {final ? <>
+                <Button asChild><Link href="/demo">Return to live demo</Link></Button>
+                <Button asChild variant="outline"><Link href="/evidence">See the evidence</Link></Button>
+              </> : <Button disabled={busy} onClick={() => void go(index + 1)} trailingIcon={<ArrowRight />}>{error ? "Retry" : "Next"}</Button>}
               {busy && <p className="text-sm text-ink-muted" role="status">Running the next step…</p>}
             </div>
           </div>

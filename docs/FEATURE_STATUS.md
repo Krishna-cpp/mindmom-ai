@@ -4,7 +4,7 @@
 
 | Surface | Feature | Status | What runs |
 | --- | --- | --- | --- |
-| Landing | Cinematic story, gallery, responsive stills and motion preferences | Real | CSS, images and an optional lazy WebGL scene |
+| Landing | Cinematic story, gallery, responsive stills and motion preferences | Real | ScrollCraft, adaptive Three.js lake and particle sculpture, with still-image fallback |
 | Landing | Companion preview | Mock | Scripted conversation |
 | Sign-in | Demo role selection and sign-out | Real (synthetic data) | Signed session cookie and server-side authorization |
 | Sign-in | Credentials, registration and password recovery | Mock | Local form feedback |
@@ -33,5 +33,7 @@
 | Admin | Aggregate counts and audit verification | Real (synthetic data) | Database aggregates and hash-chain checks |
 | Admin | Account-management controls | Mock | Demonstration interface |
 | Demo room | Timeline replay, reset, role links and evaluation drawer | Real (synthetic data) | Precomputed model output and real safety and alert processing |
+| Judge tour | Meera and Lakshmi walkthrough | Real (synthetic data) | Real replay, role-scoped follow-up, alert and audit records. Personas and visit are synthetic. |
+| Evidence | Report-derived metrics and clean holdout | Real (synthetic data) | Evaluation from committed simulator and red-team reports |
 
 See [Integration](INTEGRATION.md), [API contracts](API_CONTRACTS.md) and the [model card](MODEL_CARD.md).
