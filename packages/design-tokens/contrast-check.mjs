@@ -20,16 +20,16 @@ const here = dirname(fileURLToPath(import.meta.url));
 const css = readFileSync(join(here, "tokens.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
 
 /** Collect declarations from every rule whose selector mentions the theme. */
-function parseTheme(name) {
+function parseTheme(name, source = css, exactSelector) {
   const vars = {};
   const re = /([^{}]+)\{([^{}]*)\}/g;
   let m;
-  while ((m = re.exec(css))) {
+  while ((m = re.exec(source))) {
     const sel = m[1].trim();
     const isMother = name === "mother" && (/(^|,)\s*:root\s*(,|$)/.test(sel) || sel.includes('[data-theme="mother"]'));
     const isClinic = name === "clinic" && sel.includes('[data-theme="clinic"]');
     const isTender = name === "tender" && (/(^|,)\s*:root\s*(,|$)/.test(sel) || sel.includes('[data-theme="mother"]') || sel.startsWith(".pop-app-surface"));
-    if (!isMother && !isClinic && !isTender) continue;
+    if (exactSelector ? sel !== exactSelector : !isMother && !isClinic && !isTender) continue;
     for (const d of m[2].split(";")) {
       const mm = d.match(/^\s*(--mm-[\w-]+)\s*:\s*(.+?)\s*$/);
       if (mm) vars[mm[1]] = mm[2];
@@ -107,9 +107,21 @@ const PAIRS = {
 
 PAIRS.tender = PAIRS.mother;
 
+const teamMotherCss = readFileSync(join(here, "../../apps/web/app/mom/team-mother.css"), "utf8");
+const teamRoleCss = readFileSync(join(here, "../../apps/web/app/team-surfaces.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const teamThemes = {
+  "team-mother": { base: "mother", overrides: parseTheme(null, teamMotherCss, ".team-mother-surface") },
+  "team-signin": { base: "mother", overrides: parseTheme(null, teamRoleCss, ".team-signin[data-theme]") },
+  "team-staff": { base: "clinic", overrides: parseTheme(null, teamRoleCss, ".team-staff[data-theme]") },
+};
+for (const [theme, { base }] of Object.entries(teamThemes)) {
+  PAIRS[theme] = PAIRS[base];
+}
+
 let failures = 0;
 for (const theme of Object.keys(PAIRS)) {
-  const vars = parseTheme(theme);
+  const team = teamThemes[theme];
+  const vars = team ? { ...parseTheme(team.base), ...team.overrides } : parseTheme(theme);
   const base = hexToRgba(resolve(vars, "bg"));
   console.log(`\n  ${theme.toUpperCase()}`);
   for (const [fgName, bgName, min, note] of PAIRS[theme]) {

@@ -346,7 +346,7 @@ export function DemoRoom() {
 
       {/* ---------- time travel (bottom) ---------- */}
       <section className="shrink-0 border-t border-border px-5 pb-2 pt-3" aria-label={t("timeTravel")}>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
           <Button
             variant="primary"
             size="icon"
@@ -372,12 +372,12 @@ export function DemoRoom() {
           <span className="text-[13px] text-ink-subtle tabular">
             / {total} · {t("weekN", { n: Math.ceil(day / 7) })}
           </span>
-          <span className={cn("ml-2 text-[13px] text-ink-subtle transition-opacity duration-150", syncing ? "opacity-100" : "opacity-0")} aria-live="polite">
-            {t("syncing")}
+          <span className="text-[13px] text-ink-subtle" aria-live="polite">
+            {syncing && t("syncing")}
           </span>
-          <span className="flex-1" />
           <SegmentedControl
             size="sm"
+            className="sm:ml-auto"
             aria-label={t("speed")}
             value={speed}
             onValueChange={setSpeed}

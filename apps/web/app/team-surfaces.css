@@ -1,6 +1,5 @@
 ﻿/* Quiet purple surfaces for the role tools, with existing clinical tier colors. */
-.team-staff[data-theme],
-.team-staff .team-role-panel {
+.team-staff[data-theme] {
   --mm-bg: #f1eaf5;
   --mm-surface: #fcf8ff;
   --mm-surface-raised: #fffbff;
@@ -26,6 +25,7 @@
   --mm-surface-raised: #483159;
   --mm-surface-sunken: #2c1c3e;
   --mm-ink: #f8f4fa;
+  --mm-ink-inverse: #21152f;
   --mm-ink-muted: #ded0eb;
   --mm-ink-subtle: #cab8dd;
   --mm-border: #725a84;
