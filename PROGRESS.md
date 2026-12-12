@@ -48,3 +48,7 @@ Plan: `docs/REDESIGN_PLAN.md`. Update this file at the end of every step, so the
 ## Pending (in order)
 6. Overnight quality pass. The clinic reset shows 2 crisis, 6 elevated and 10 watch alerts (`docs/visual-compare/v3/clinic-reset-queue.png`). The companion orb uses nine finer ribbons and regenerated stills. Feature status, integration, 38 API method contracts and the refreshed README are written. The Round 1 deck has four new captures and six checked slide renders. The first Render release (`a98affa`) passed the live reset and smoke checks.
 7. Backlog. Lint, type checking, the production build, 189 Vitest tests, and seven Playwright tests passed. Keyboard and contrast fixes, Hindi and Kannada key coverage, the walkthrough, the judge Q&A, permission tests, and the dock fix are complete. See `MORNING_REPORT.md` for deployment verification and commit details.
+
+## Team UI branch
+
+The team design port, judge tour, evidence pages, and backup assets are on `team-ui`. See the [port map](docs/TEAM_UI_PORT.md) for the route and service decisions, the [visual comparison](docs/visual-compare/team-ui/README.md) for the captures, and the [morning report](MORNING_REPORT.md) for the verified results and remaining gaps.

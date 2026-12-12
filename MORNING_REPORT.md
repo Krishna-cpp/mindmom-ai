@@ -1,12 +1,71 @@
-﻿# MindMom v5 morning report
+# Morning report · team-ui
 
-- **Finished in 9329ee0 on v5.** The eight-section pop-editorial landing, interactive product previews, light staff palette, mother and sign-in refresh, and updated companion still are complete. The [visual captures](docs/visual-compare/v5/) cover 1440 × 900 and 390 × 844.
-- **Verified.** Production build passed. Vitest passed 189/189 across 11 files. Playwright passed 7/7 with one worker. Design-token contrast checks passed. Browser checks covered the desktop pin, reduced motion, Hindi and Kannada mobile layouts, and offline crisis access from the installed service worker.
-- **Fixed during QA.** Opened up the headline spacing, corrected the crop of Meera’s explanations, and fixed Kannada mobile overflow. The first unit run started before Postgres was ready and passed on rerun. The local ML endpoint was unavailable during browser tests, so those tests covered the app’s existing fallback.
-- **Release.** v5 is local. Main is still at a4f1485. Render was outside this release and its current status was not rechecked. Some new landing copy remains in English when Hindi or Kannada is selected.
+The branch started from main at `4e3c6c1`. The team checkout is the read-only design reference. The mapping is in [TEAM_UI_PORT.md](docs/TEAM_UI_PORT.md).
+
+## Commits
+
+- `e96b7d0` maps the team routes and mock actions to real owners and adds temporary route aliases.
+- `e7acd59` integrates the lake, ScrollCraft, adaptive particle budgets, the six-state companion with real microphone level, and the home atmosphere. The port uses React Three Fiber and Three.js directly. The reference scenes use no Drei helpers.
+- `59d2e9d` applies the plum glass and serif treatment, keeps clinical urgency colors, localizes the new sign-in and conversation copy, and fixes the visual issues found in two passes.
+- `cbde573` records the visual comparisons and the issues found.
+- `2c3c2de` adds the judge tour, a synthetic Meera-to-Sunita assignment and an end-to-end test. Reasons, the assigned task, the ASHA completion and Lakshmi's urgent alert come from the normal application pipeline.
+
+- `8aee2cb` publishes report-derived evidence, the architecture and deterministic safety diagrams, and the feature status page. An end-to-end check compares rendered values with the report files.
+- `21a71b4` wraps the demo controls on mobile and centers focused mother pages beside the desktop dock.
+- `952666d` records the backup tour. The final cut is **114.68 s**, H.264 at **1440 x 900**. I reviewed frames at 8, 55, 90 and 108 seconds. The second recording fixes the singular check-in caption.
+- `d42aeef` rebuilds the Round 1 deck from the existing script and five fresh captures. The first Meera capture raced the live refresh and showed the preceding score. The final capture waits for the replay's actual score before taking the screenshot. All six slides were rendered to PNG and checked for overflow. The official template's SHA-256 stayed unchanged.
+- `53d175b` updates the three-minute live script, the 15-question judge Q&A, feature status and README screenshots.
+- `2c1ba7c` verifies keyboard navigation, reduced-motion stills and mobile controls and checks the additional color pairs.
+- `6a5a662` pauses hidden scenes and handles changes to reduced motion without reloading.
+- `253d85f` refreshes the visual inventory after walking the role routes and checking the mobile layouts.
+- `8b4345a` uses a lower drawing resolution and a smaller scene on software WebGL. Unit tests check particle caps with and without mirrored particles.
+- `d858158` adds a browser test for mute and resume, the numeric voice upload, completion and an actual API chat reply.
+- `cad1e7f` removes the duplicate clinician frame request on `/demo` and adds direct links to the judge references from the landing footer.
+- `c80d254` refreshes the 36 desktop captures on the laptop GPU.
+
+## Verification
+
+- Base Vitest run passed **189 of 189**. The route-alias checkpoint also passed **189 of 189**.
+- The first Playwright attempt started its own dev server while the local stack was starting. The stack fell back to port 3001. I stopped that second server. Editing Next configuration during the first run restarted the Playwright server and interrupted tests. The rerun used an explicitly started server on port 3000 and one worker. It passed **7 of 7**. Teardown erased 4 of 10 tracked IDs after the first run and resets.
+- `GET /mother/screening` returned **307** to `/mom/epds`.
+
+- The scene checkpoint production build passed with one unused-import warning, subsequently removed. The initial standalone type check found an obsolete team-only orb import and a widened JSX type after adding R3F. Both were fixed before the production build.
+- The scene checkpoint passed **189 of 189** Vitest tests and **7 of 7** Playwright tests on the production build with one worker. Teardown erased 4 of 6 IDs; the following demo reset removed 63 mothers, seeded the 60-mother cohort and all three personas at day 1, and produced 2 crisis, 6 elevated and 10 watch alerts.
+- The first capture run took four screenshots before the capture script timed out on a hidden empty conversation log. The selector now waits for the visible conversation heading. The initial captures exposed a clipped desktop Dock, oversized hero copy and a mother palette that did not match the team reference.
+
+- The visual checkpoint production build passed with **189 of 189** Vitest tests and **7 of 7** Playwright tests. Its inventory captured **27 desktop views at 1440 x 900** and the 390 x 844 landing. Initial screenshots caught a blank WebGL first frame and loading skeletons. Capture waits were corrected and the affected views recaptured.
+- The judge tour checkpoint production build passed with one effect dependency lint warning. The tour added a Playwright test, bringing the result to **8 of 8** on one worker. Vitest passed **189 of 189**. Meera's model alert is on day 27, 15 days before her EPDS first reaches 13 on day 42. Her dedicated drift detector trips later, on day 32. The tour labels the earlier baseline changes as model features.
+
+- The evidence and mobile layout checkpoints both passed **189 of 189** Vitest tests and **9 of 9** Playwright tests on one worker. The build that pauses hidden scenes and updates live reduced motion passed **189 of 189** Vitest tests and **10 of 10** Playwright tests on one worker.
+- The sign-in contrast pass found an inherited inverse text color from the prior light theme. Its token now matches the dark sign-in surface. `pnpm contrast` passed on the original and updated token pairs.
+- At 390 x 844, the cached crisis route opened from the companion dock with networking disabled, and its call links were visible. Landing and sign-in had zero horizontal overflow in English, Hindi and Kannada. Initial demo captures exposed clipped controls and then an overflowing speed control. The added mobile regression test checks the entire document width and tour control.
+- The renderer update passed **192 of 192** Vitest tests and **11 of 11** Playwright tests on one worker. In the 2.4-second scripted desktop scroll, the laptop GTX 1650 drew a 1440 x 900 canvas with a 16.7 ms median and 95th-percentile frame interval. On SwiftShader the 95th percentile decreased from 183.4 ms to 50 ms after the change, with a 936 x 585 canvas. Software rendering still produced slower frames.
+- The clinician frame check recorded one document request on initial load and one on explicit reload. That checkpoint passed **192 of 192** Vitest tests and **12 of 12** Playwright tests on one worker.
+- The report test verifies the displayed headlines and ablation values against the evaluation, the clean v2 lexicon recall against the red-team report, and the feature status row count against its Markdown source.
+
+## Scope and data
+
+Existing real flows use Postgres, the existing API routes and the current safety and authorization code. The synthetic demo identities and replay still use the existing model artifacts and demo pipeline. Credentials and recovery, the default companion provider and spoken replies, and wellness audio remain demo features. The team’s browser demo store is a reference only.
+
+## Deliverables and remaining gaps
+
+- The role smoke check opened 21 routes across mother, clinician, ASHA, family and admin. The latest 390 x 844 browser checks reported zero horizontal overflow for landing and sign-in in all three locales, mother home, companion, ASHA and the demo. The mobile captures are in [mobile](docs/visual-compare/team-ui/mobile/).
+- Visual references and captures are in [team-ui](docs/visual-compare/team-ui/). The deck inputs are in [deck/screens](deck/screens/), and the rendered slides are [slide-1.png](deck/slide-1.png) through [slide-6.png](deck/slide-6.png).
+- [Backup video](deliverables/MindMom_demo.mp4) and [Round 1 deck](MindMom_CodeRed26_Round1.pptx).
+- pnpm still reported the existing Vitest and Vite peer-version warnings during installation. The new build completed with lint and type checking.
+- The role tools use light lilac surfaces to retain the existing severity colors and legibility. The landing, mother and sign-in surfaces use the team's plum direction. The bundled serif is the repo's Instrument Serif. The landing camera follows ScrollCraft flow sections. The tour captions are in English. The ported sign-in and conversation copy is available in English, Hindi and Kannada, with working translations unvalidated.
+- The team reference provides five comparison images. The visual capture suite covers the principal role views and additional route states. The browser checks cover route smoke tests and the exercised workflows. The remaining gaps are physical phone checks, every empty and error state, and native-speaker review.
+- The team-only ASHA planner, referral and messaging previews, and admin account-management previews have no corresponding screens in the real app. The role surfaces keep the real enrollment, outbox, follow-up, appointments, family requests and audit workflows.
 
 ## Review first
 
-1. Scroll through the desktop hero into the pinned section with motion enabled.
-2. Open the mobile hero and try all three product previews.
-3. Review the new staff colors on a real display, especially the urgent queue chip.
+1. Open the landing at [localhost:3000](http://localhost:3000), scroll from the lake into the conversation and check motion on the laptop's actual browser.
+2. Run [the tour](http://localhost:3000/demo/tour) once. Check the 15-day Meera story, the recorded ASHA completion, and Lakshmi's separate safety path.
+3. Review [the evidence](http://localhost:3000/evidence) and [the deck](MindMom_CodeRed26_Round1.pptx), especially the synthetic-data disclosure, limits and holdout wording.
+
+## Final checkpoint
+
+- `f64ff5d` serializes demo replay and reset writes within the app process and adds coverage for concurrent same-day replay. The earlier production build included this code; Vitest passed **192/192** across 12 files and Playwright passed **13/13** with one worker. `pnpm contrast` passed. `git diff --check` passed for the committed change.
+- The deck, video, visual comparison captures, demo script and judge Q&A are present at the paths above. The rendered slide images are in `deck/`.
+- After the session pause the temporary final QA cell was no longer available. No listeners remained on ports 3000, 3001, 8000 or 54329. Free RAM measured **1.96 GB**, below the requested 2 GB minimum, so I did not start a browser or server. The final post-pause reset and production-server readiness are therefore not verified. Restart the local services, reset the demo, and start the production server when the laptop has at least 2 GB free.
+- Main remains at `4e3c6c1`; no push or merge was performed. Pre-existing untracked owner files were left untouched.
