@@ -7,7 +7,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { prisma } from "../db";
-import { loadPersonas, replayTo, resetDemo, seedCohort } from "./replay";
+import { loadPersonas, replayTo, resetDemo, seedCohort, RESET_MEERA_HISTORY_DAY } from "./replay";
 
 let dbUp = false;
 beforeAll(async () => {
@@ -25,7 +25,7 @@ afterAll(async () => {
   if (dbUp) {
     await resetDemo();
     await seedCohort();
-    for (const p of loadPersonas()) await replayTo(p.id, 1);
+    for (const p of loadPersonas()) await replayTo(p.id, p.id === "meera" ? RESET_MEERA_HISTORY_DAY : 0);
   }
   await prisma.$disconnect();
 }, 120_000);

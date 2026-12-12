@@ -28,13 +28,6 @@ export function series(days: MotherDay[], metric: Metric, span: number, end: Dat
   });
 }
 
-export function daysCheckedInThisMonth(days: MotherDay[], now: Date) {
-  const distinct = new Set<string>();
-  for (const { at } of days) {
-    const date = new Date(at);
-    if (date <= now && date.getFullYear() === now.getFullYear() && date.getMonth() === now.getMonth()) {
-      distinct.add(dayKey(date));
-    }
-  }
-  return distinct.size;
+export function daysCheckedInInWindow(days: MotherDay[]) {
+  return new Set(days.map(({ at }) => dayKey(new Date(at)))).size;
 }

@@ -8,7 +8,7 @@ export function LandingConversation() {
   const [showReply, setShowReply] = useState(false);
 
   return (
-    <div className="team-conversation-copy">
+      <div className="team-conversation-copy">
       <h2>{t("title")}</h2>
       <div className="team-conversation-card">
         <p className="pop-kicker">{t("simulated")}</p>

@@ -28,8 +28,8 @@ function parseTheme(name, source = css, exactSelector) {
     const sel = m[1].trim();
     const isMother = name === "mother" && (/(^|,)\s*:root\s*(,|$)/.test(sel) || sel.includes('[data-theme="mother"]'));
     const isClinic = name === "clinic" && sel.includes('[data-theme="clinic"]');
-    const isTender = name === "tender" && (/(^|,)\s*:root\s*(,|$)/.test(sel) || sel.includes('[data-theme="mother"]') || sel.startsWith(".pop-app-surface"));
-    if (exactSelector ? sel !== exactSelector : !isMother && !isClinic && !isTender) continue;
+    const isBase = name === "base" && (/(^|,)\s*:root\s*(,|$)/.test(sel) || sel.includes('[data-theme="mother"]'));
+    if (exactSelector ? sel !== exactSelector : !isMother && !isClinic && !isBase) continue;
     for (const d of m[2].split(";")) {
       const mm = d.match(/^\s*(--mm-[\w-]+)\s*:\s*(.+?)\s*$/);
       if (mm) vars[mm[1]] = mm[2];
@@ -112,7 +112,7 @@ const PAIRS = {
   ],
 };
 
-PAIRS.tender = PAIRS.mother;
+PAIRS.base = PAIRS.mother;
 
 const teamMotherCss = readFileSync(join(here, "../../apps/web/app/mom/team-mother.css"), "utf8");
 const teamRoleCss = readFileSync(join(here, "../../apps/web/app/team-surfaces.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");

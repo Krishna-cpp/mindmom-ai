@@ -104,7 +104,7 @@ export function JudgeTour() {
     : null;
 
   return (
-    <main className="mx-auto max-w-[1300px] px-4 py-6 sm:px-8 sm:py-8">
+    <main data-theme="clinic" className="team-staff mx-auto max-w-[1300px] px-4 py-6 sm:px-8 sm:py-8">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <Link className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent" href="/demo"><ArrowLeft aria-hidden size={16} /> Live demo</Link>
         <p className="font-mono text-xs uppercase tracking-widest text-ink-muted">3-minute judge tour</p>

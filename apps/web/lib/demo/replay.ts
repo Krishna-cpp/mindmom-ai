@@ -99,6 +99,7 @@ export function loadCohort(): CohortMother[] {
 }
 
 const DAY = 86_400_000;
+export const RESET_MEERA_HISTORY_DAY = 7;
 const FULL_CONSENT = {
   questionnaire: true,
   textJournal: true,

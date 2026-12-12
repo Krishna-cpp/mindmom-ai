@@ -21,7 +21,7 @@ export function MotherPhone({ persona, day, crisis }: { persona: DemoPersona; da
   const key = `${persona.id}-${day?.day ?? 0}-${crisis ? "c" : "n"}`;
 
   return (
-    <div className="relative min-h-full px-5 pb-10">
+    <div className="team-demo-mother-phone relative min-h-full px-5 pb-10">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={key}

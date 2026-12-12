@@ -148,7 +148,7 @@ export async function PopLanding() {
                 <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/how-it-works">{t("nav.how")}</Link>
                 <Link className="inline-flex min-h-11 items-center underline underline-offset-4" href="/status">{tour("status")}</Link>
               </nav>
-              <LocaleSwitcher />
+              <LocaleSwitcher className="team-footer-locale" />
               <p className="pop-credit">{copy("photoCredit")} Rohit Dey / <a href="https://unsplash.com/" rel="noreferrer" target="_blank">Unsplash</a></p>
             </div>
           </div>

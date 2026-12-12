@@ -28,7 +28,7 @@ export function DemoRoom() {
   const [data, setData] = React.useState<DemoPayload | null>(null);
   const [loadErr, setLoadErr] = React.useState(false);
   const [personaId, setPersonaId] = React.useState("meera");
-  const [dayBy, setDayBy] = React.useState<Record<string, number>>({});
+  const [dayBy, setDayBy] = React.useState<Record<string, number>>({ meera: 7 });
   const [motherBy, setMotherBy] = React.useState<Record<string, string>>({});
   const [playing, setPlaying] = React.useState(false);
   const [speed, setSpeed] = React.useState<Speed>("1");
@@ -77,7 +77,7 @@ export function DemoRoom() {
   nameRef.current = Object.fromEntries(personas.map((p) => [p.id, p.name]));
   const persona: DemoPersona | undefined = personas.find((p) => p.id === personaId) ?? personas[0];
   const total = persona?.totalDays ?? 56;
-  const day = persona ? (dayBy[persona.id] ?? 1) : 1;
+  const day = persona ? (dayBy[persona.id] ?? (persona.id === "meera" ? 7 : 1)) : 1;
   const ms = React.useMemo(() => (persona ? milestones(persona) : null), [persona]);
   const today = persona?.days.find((d) => d.day === day) ?? null;
   const motherId = persona ? (motherBy[persona.id] ?? persona.motherId) : null;
@@ -175,7 +175,7 @@ export function DemoRoom() {
 
   // replay the selected persona to its current day once data + session are ready / on persona switch
   React.useEffect(() => {
-    if (persona && authed) schedule(persona.id, dayBy[persona.id] ?? 1, 50);
+    if (persona && authed) schedule(persona.id, dayBy[persona.id] ?? (persona.id === "meera" ? 7 : 1), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [persona?.id, authed]);
 
@@ -232,11 +232,11 @@ export function DemoRoom() {
       synced.current = {};
       toasted.current.clear();
       eventsRef.current = {};
-      setDayBy({});
+      setDayBy({ meera: 7 });
       setReset({ step: 4 });
       await load();
       setNonce((n) => n + 1);
-      if (persona) schedule(persona.id, 1, 10);
+      if (persona) schedule(persona.id, persona.id === "meera" ? 7 : 1, 10);
       toast.success(t("toast.resetDone", { n: res.cohort }));
     } catch {
       toast.error(t("toast.resetFailed"));
@@ -272,7 +272,7 @@ export function DemoRoom() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-bg text-[13px] text-ink lg:h-dvh lg:min-h-[720px] lg:overflow-hidden">
+    <div className="team-demo-room flex min-h-dvh flex-col bg-bg text-[13px] text-ink lg:h-dvh lg:min-h-[720px] lg:overflow-hidden">
       {/* ---------- header: persona · judge · results · reset ---------- */}
       <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 lg:h-14 lg:flex-nowrap lg:px-5 lg:py-0">
         <div className="flex min-w-0 items-baseline gap-2">
@@ -345,7 +345,7 @@ export function DemoRoom() {
       </main>
 
       {/* ---------- time travel (bottom) ---------- */}
-      <section className="shrink-0 border-t border-border px-5 pb-2 pt-3" aria-label={t("timeTravel")}>
+      <section className="team-demo-controls shrink-0 border-t border-border px-5 pb-2 pt-3" aria-label={t("timeTravel")}>
         <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
           <Button
             variant="primary"

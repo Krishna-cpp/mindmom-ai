@@ -339,7 +339,7 @@
     "trends": {
       "title": "Insights",
       "moodNav": "Mood",
-      "monthTitle": "Days you checked in this month",
+      "monthTitle": "Check-in days in the last 12 weeks",
       "monthCount": "{count, plural, one {# day} other {# days}}",
       "screeningHistory": "Past check-ins",
       "noScreenings": "No weekly reflections yet.",

@@ -94,7 +94,7 @@
 .team-conversation { position: relative; z-index: 1; min-height: 100svh; display: grid; align-items: center; color: var(--lake-ink); background: transparent; scroll-margin-top: 78px; }
 .team-conversation-inner { display: flex; justify-content: flex-start; padding-block: clamp(64px, 12vh, 120px); }
 .team-conversation-copy { width: min(100%, 36rem); padding: clamp(20px, 4vw, 42px); border: 1px solid var(--lake-border); border-radius: 24px; background: var(--lake-glass); box-shadow: 0 20px 50px rgb(19 8 31 / 28%); backdrop-filter: blur(18px); }
-.team-conversation-copy h2 { margin-bottom: 22px; font: 300 clamp(2.5rem, 5.7vw, 5rem)/.93 "Cormorant Garamond", Georgia, serif; text-transform: uppercase; }
+.team-conversation-copy h2 { max-width: 100%; margin-bottom: 22px; font: 300 clamp(2.2rem, 4.2vw, 3.75rem)/.98 "Cormorant Garamond", Georgia, serif; text-transform: uppercase; overflow-wrap: anywhere; }
 .team-conversation-card { padding: 16px; border: 1px solid var(--lake-border); border-radius: 18px; color: var(--lake-ink); background: rgb(33 21 47 / 74%); }
 .team-conversation-card .pop-kicker { color: var(--lake-accent); font-size: .65rem; }
 .team-conversation-log { min-height: 5rem; display: grid; align-content: start; gap: 8px; margin-block: 12px; }
@@ -140,6 +140,10 @@
 .pop-footer-grid { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 20px; }
 .pop-footer-grid > div:first-child { max-width: 38ch; }
 .pop-footer-grid .pop-kicker, .pop-credit { margin-top: 14px; color: var(--lake-soft); }
+.team-footer-locale [role="radiogroup"] { border-color: var(--lake-border); background: var(--lake-glass); }
+.team-footer-locale [role="radio"] { color: var(--lake-muted); }
+.team-footer-locale [role="radio"][aria-checked="true"] { color: var(--lake-ink); }
+.team-footer-locale [role="radio"] > span[aria-hidden="true"] { background: var(--lake-glass); }
 .pop-credit { font-size: .8rem; }
 .pop-credit a { text-decoration: underline; }
 .pop-wordmark { margin-top: .2em; color: rgb(248 244 250 / 12%); font: 300 clamp(4rem, 18vw, 15rem)/.82 "Cormorant Garamond", Georgia, serif; letter-spacing: -.03em; white-space: nowrap; }

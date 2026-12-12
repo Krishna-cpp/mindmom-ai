@@ -8,7 +8,7 @@ import { z } from "zod";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { json, error, zodError } from "@/lib/http";
-import { loadCohort, loadPersonas, replayTo, resetDemo, seedCohort } from "@/lib/demo/replay";
+import { loadCohort, loadPersonas, replayTo, resetDemo, seedCohort, RESET_MEERA_HISTORY_DAY } from "@/lib/demo/replay";
 import { prisma } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -63,7 +63,7 @@ async function runDemoWrite(input: z.infer<typeof Body>) {
     const cohort = await seedCohort();
     const personas = loadPersonas();
     const seeded = [];
-    for (const p of personas) seeded.push(await replayTo(p.id, 0));
+    for (const p of personas) seeded.push(await replayTo(p.id, p.id === "meera" ? RESET_MEERA_HISTORY_DAY : 0));
     return json({ ok: true, removed, cohort, personas: seeded.map((s) => s.motherId) });
   }
   try {

@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 import "./team-surfaces.css";
+import "./mom/team-mother.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing.meta");

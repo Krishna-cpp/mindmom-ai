@@ -34,16 +34,16 @@ export function ReportPanel({ title, children }: { title: string; children: Reac
 
 export function ReportTable({ caption, headings, rows }: { caption: string; headings: string[]; rows: Array<Array<string | number>> }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus" tabIndex={0} role="region" aria-label={caption}>
-      <table className="w-full min-w-max border-collapse text-left text-sm">
+    <div className="w-full min-w-0 max-w-full overflow-x-auto overscroll-x-contain rounded-xl border border-border focus-visible:outline-2 focus-visible:outline-focus" tabIndex={0} role="region" aria-label={caption}>
+      <table className="w-full min-w-[720px] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead className="bg-surface-sunken">
-          <tr>{headings.map((heading) => <th key={heading} className="px-3 py-2" scope="col">{heading}</th>)}</tr>
+          <tr>{headings.map((heading) => <th key={heading} className="whitespace-nowrap px-3 py-2" scope="col">{heading}</th>)}</tr>
         </thead>
         <tbody>{rows.map(([label, ...values], index) => (
           <tr key={`${label}-${index}`} className="border-t border-border">
-            <th scope="row" className="px-3 py-2 font-medium">{label}</th>
-            {values.map((value, i) => <td key={i} className="px-3 py-2 tabular-nums">{value}</td>)}
+            <th scope="row" className="max-w-[22rem] whitespace-normal break-words px-3 py-2 font-medium [overflow-wrap:anywhere]">{label}</th>
+            {values.map((value, i) => <td key={i} className="max-w-[38rem] whitespace-normal break-words px-3 py-2 tabular-nums [overflow-wrap:anywhere]">{value}</td>)}
           </tr>
         ))}</tbody>
       </table>

@@ -267,11 +267,6 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 .mm-input:focus-visible { outline: 2px solid var(--mm-focus); outline-offset: 1px; }
 .mm-input[aria-invalid="true"] { border-color: var(--mm-destructive-soft-ink); }
 
-.pop-app-surface {
-  background-color: var(--mm-bg);
-  color: var(--mm-ink);
-  font-family: "Manrope Variable", Manrope, var(--font-deva), var(--font-knda), sans-serif;
-}
 /* Mother actions use a quiet purple shadow; safety actions remain still. */
 :where([data-theme="mother"]) :is(button,a).bg-accent:not(.mm-safety-layer) {
   box-shadow: 0 8px 22px -14px rgb(16 8 29 / 48%);

@@ -10,7 +10,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { MotherView } from "@/lib/services/mother";
 import { ScreeningHistory } from "./screening-history";
 import { TrendChart } from "./trend-chart";
-import { daysCheckedInThisMonth, series, type Metric } from "./trend-data";
+import { daysCheckedInInWindow, series, type Metric } from "./trend-data";
 
 const METRICS = ["mood", "sleep", "energy"] as const;
 
@@ -32,7 +32,7 @@ export function Insights({ mother }: { mother: MotherView }) {
   const recent = series(mother.days, metric, 14, now);
   const points = recent.some(({ value }) => value != null) || !latest
     ? recent
-    : series(mother.days, metric, 42, new Date(latest.at));
+    : series(mother.days, metric, 14, new Date(latest.at));
   const dateLabel = (date: Date) => format.dateTime(date, { month: "short", day: "numeric" });
 
   return (
@@ -58,7 +58,7 @@ export function Insights({ mother }: { mother: MotherView }) {
         </GlassPanel>
         <GlassCard as="section" className="mt-3 !p-4 sm:!p-6">
           <MonoLabel as="h2">{t("monthTitle")}</MonoLabel>
-          <p className="mt-2 font-display text-2xl">{t("monthCount", { count: daysCheckedInThisMonth(mother.days, now) })}</p>
+          <p className="mt-2 font-display text-2xl">{t("monthCount", { count: daysCheckedInInWindow(mother.days) })}</p>
         </GlassCard>
         <ScreeningHistory lastEpdsAt={mother.lastEpdsAt} />
         <GlassCard as="section" className="mt-3 !p-4 sm:!p-6">
