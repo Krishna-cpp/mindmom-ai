@@ -6,7 +6,7 @@ import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DisplayTitle, GlassCard, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassCard, MonoLabel } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { startVoiceCheckIn, type VoiceSession } from "@/lib/audio/recorder";
 import { assessTextSync } from "@/lib/safety";

@@ -169,7 +169,7 @@ export function Evidence({ snippets, consented }: { snippets: Array<{ id: string
    EPDS item breakdown — one heat row per week. Items 3–5 (anxiety subscale)
    bracketed, item 10 (self-harm thoughts) emphasised.
    --------------------------------------------------------------------------- */
-const HEAT = ["bg-surface-sunken", "bg-[#f2e0d6]", "bg-[#e7bfad]", "bg-[#d7a99f]"];
+const HEAT = ["bg-surface-sunken", "bg-[#eee5f4]", "bg-[#d8c1e8]", "bg-[#967aad]"];
 
 export function EpdsBreakdown({ epds }: { epds: Epds[] }) {
   const tr = useTranslations("clinic");

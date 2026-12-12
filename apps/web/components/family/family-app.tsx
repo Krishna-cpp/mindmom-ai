@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Check, Phone } from "lucide-react";
 import { acknowledgeSupport, familyOverview, type FamilyRequest } from "@/lib/services/support";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "../v5/primitives";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "../team/primitives";
 import { HELPLINES } from "../crisis/helplines";
 
 const TIPS = [

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/http";
-import { Dock } from "@/components/v5/dock";
+import { Dock } from "@/components/team/dock";
 import { FamilyApp } from "@/components/family/family-app";
 
 export const metadata: Metadata = { title: "Family · MindMom", robots: { index: false } };

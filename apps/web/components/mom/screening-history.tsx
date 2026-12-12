@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormatter, useTranslations } from "next-intl";
-import { GlassCard, MonoLabel } from "@/components/v5/primitives";
+import { GlassCard, MonoLabel } from "@/components/team/primitives";
 
 export function ScreeningHistory({ lastEpdsAt }: { lastEpdsAt?: string | null }) {
   const t = useTranslations("mom.trends");

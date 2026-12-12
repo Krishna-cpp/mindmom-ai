@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { GlassCard } from "@/components/v5/primitives";
+import { GlassCard } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { sendSupportRequest } from "@/lib/services/support";

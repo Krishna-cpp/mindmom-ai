@@ -17,7 +17,7 @@ The team checkout is the visual reference. The route owners below remain respons
 | /asha, /asha/tasks, /asha/mothers, /asha/offline | /asha and its task, roster and outbox views |
 | /family, /family/requests, /family/connection, /family/guidance | /family, with linkage controlled by /mom/privacy |
 | /admin, /admin/users, /admin/audit | /admin aggregate view and /admin/audit |
-| Dock, Glass, Toggle, A11y | components/v5/dock, shared surface styles and existing accessible controls |
+| Dock, Glass, Toggle, A11y | components/team/dock, shared surface styles and existing accessible controls |
 | Real app additions | /demo replay, /crisis and additional mother and clinic routes |
 
 | Team mock action | Real service or local owner |

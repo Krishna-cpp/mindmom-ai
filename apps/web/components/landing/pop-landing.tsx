@@ -5,7 +5,7 @@ import Image from "next/image";
 import { HELPLINES } from "../crisis/helplines";
 import { LocaleSwitcher } from "../i18n/locale-switcher";
 import { PopAction } from "./pop-motion";
-import { PopCount, PopReveal, PopProduct, PopSpotlight, PopPreview } from "./pop-previews";
+import { PopCount, PopProduct, PopSpotlight, PopPreview } from "./pop-previews";
 import personas from "@/data/demo/personas.json";
 import { ScoreResponse } from "@mindmom/shared";
 import { LandingScenes } from "./ScrollCraftMount";
@@ -28,7 +28,7 @@ export async function PopLanding() {
     mode: "text", prosody: null, wearable: null,
   }] : []);
   return (
-    <div className="pop landing-root">
+    <div className="pop landing-root" data-pop>
       <LandingScenes />
       <a className="pop-skip" href="#main-content">{t("nav.skip")}</a>
       <header className="pop-nav">
@@ -55,10 +55,10 @@ export async function PopLanding() {
             <div className="pop-tags"><span className="pop-tag">{copy("tag")}</span><span className="pop-tag">EN · हिन्दी · ಕನ್ನಡ</span></div>
           </div>
         </section>
-        <section className="pop-field pop-stats" id="why" data-sc-act="flow" data-field="#f4eee6">
+        <section className="pop-field pop-stats" id="why" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap">
             <p className="pop-kicker">{t("why.label").split(" · ").at(-1)}</p>
-            <h2 className="pop-title">{locale === "en" ? <>Care can’t <em>wait.</em></> : <>{t("why.titleLead")} <em>{t("why.titleEm")}</em></>}</h2>
+            <h2 className="pop-title">{t("why.titleLead")} <em>{t("why.titleEm")}.</em></h2>
             <div className="pop-stat-grid">
               {[landingStats[0]!, landingStats[2]!].map(stat => (
                 <figure key={stat.value}>
@@ -70,10 +70,10 @@ export async function PopLanding() {
             </div>
           </div>
         </section>
-        <section className="pop-field pop-manifesto" id="manifesto" data-field="#1e2230">
+        <section className="pop-field pop-manifesto" id="manifesto" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap pop-manifesto-grid">
             <div>
-              {locale === "en" ? <PopReveal /> : <h2 className="pop-title">{t("meet.titleLead")} <em>{t("meet.titleEm")}.</em></h2>}
+              <h2 className="pop-title">{t("meet.titleLead")} <em>{t("meet.titleEm")}.</em></h2>
               <p>{t("why.body")}</p>
             </div>
             <figure className="pop-photo">
@@ -85,10 +85,10 @@ export async function PopLanding() {
             </figure>
           </div>
         </section>
-        <section className="pop-field pop-how" id="how" data-field="#d7a99f">
+        <section className="pop-field pop-how" id="how" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap pop-how-heading">
             <p className="pop-kicker">{t("nav.how")}</p>
-            <h2 className="pop-title">{locale === "en" ? <>Small moments.<br />Real <em>support.</em></> : <>{t("how.titleLead")} <em>{t("how.titleEm")}.</em></>}</h2>
+            <h2 className="pop-title">{t("how.titleLead")} <em>{t("how.titleEm")}.</em></h2>
           </div>
           <div className="pop-how-window" data-pop-window>
             <ol className="pop-how-track" data-pop-track>
@@ -104,7 +104,7 @@ export async function PopLanding() {
             <LandingConversation />
           </div>
         </section>
-        <section className="pop-field pop-product" id="product" data-field="#1b1714">
+        <section className="pop-field pop-product" id="product" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap pop-product-grid">
             <div><p className="pop-kicker">{copy("inside")}</p>
               <h2 className="pop-title">{copy("productLead")} <em>{copy("productEm")}</em></h2>
@@ -114,7 +114,7 @@ export async function PopLanding() {
             <PopProduct />
           </div>
         </section>
-        <section className="pop-field pop-safety" id="privacy" data-field="#f4eee6">
+        <section className="pop-field pop-safety" id="privacy" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap">
             <p className="pop-kicker">{copy("privacy")}</p>
             <h2 className="pop-title">{t("privacy.titleLead")} <em>{t("privacy.titleEm")}.</em></h2>
@@ -124,21 +124,20 @@ export async function PopLanding() {
             <HelpLinks label={t("footer.help")} />
           </div>
         </section>
-        <section className="pop-field pop-roles" id="roles" data-sc-act="flow" data-field="#1e2230">
+        <section className="pop-field pop-roles" id="roles" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap">
             <h2 className="pop-title">{t("roles.titleLead")} <em>{t("roles.titleEm")}.</em></h2>
             <div className="pop-bento">{roles.map((role, index) => <PopSpotlight key={role.t} index={index}><span aria-hidden>{["○", "◐", "↗", "◇", "▦"][index]}</span><h3>{role.t}</h3><p>{role.b}</p></PopSpotlight>)}</div>
           </div>
         </section>
-        <section className="pop-field pop-end" id="start" data-sc-act="flow" data-team-lake data-field="#f4eee6">
+        <section className="pop-field pop-end" id="start" data-sc-act="flow" data-team-lake>
           <div className="pop-wrap pop-end-inner">
             <div><h2 className="pop-title">{t("start.titleLead")} <em>{t("start.titleEm")}.</em></h2>
             <PopAction href="/demo">{demo}</PopAction></div>
-            <div className="pop-end-art" aria-hidden><div className="tender-form" /></div>
           </div>
         </section>
       </main>
-      <footer className="pop-footer">
+      <footer className="pop-footer" data-team-lake>
         <div className="pop-wrap">
           <div className="pop-footer-grid">
             <div><p>{t("footer.disclaimer")}</p><p className="pop-kicker">{t("footer.built")}</p></div>

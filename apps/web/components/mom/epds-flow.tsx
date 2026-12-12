@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import * as React from "react";
-import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/team/primitives";
 import { EPDS_FORMS } from "@/content/epds";
 import { sendOrQueue } from "@/lib/offline/queue";
 import { HELPLINES } from "@/components/crisis/crisis-support";

@@ -185,7 +185,7 @@ function JsonView({ text }: { text: string }) {
       /("(?:\\u[a-fA-F0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(?:true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+-]?\d+)?)/g,
       (m) => {
         let c = "text-[#765509]"; // number
-        if (m.startsWith('"')) c = m.endsWith(":") ? "text-[#6e2a27]" : "text-[#3f4d36]";
+        if (m.startsWith('"')) c = m.endsWith(":") ? "text-[#623a78]" : "text-[#3f4d36]";
         else if (/true|false/.test(m)) c = "text-[#97401c]";
         else if (m === "null") c = "text-[#65564b]";
         return `<span class="${c}">${m}</span>`;

@@ -10,7 +10,7 @@ import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
 import { useRouter } from "next/navigation";
 import { ArrowRight, Baby, Eye, EyeOff, HandHeart, Loader2, ShieldCheck, Stethoscope, UserRound } from "lucide-react";
 import { credentialSignIn, demoLogin, requestPasswordReset, type DemoRole } from "@/lib/services/auth";
-import { GlassPanel, MonoLabel } from "../v5/primitives";
+import { GlassPanel, MonoLabel } from "../team/primitives";
 
 type Mode = "signin" | "register" | "forgot";
 const DEMO: Array<{ role: DemoRole; icon: React.ComponentType<{ className?: string }>; to: string }> = [

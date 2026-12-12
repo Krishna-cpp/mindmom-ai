@@ -4,7 +4,7 @@ import { ChevronRight, HeartHandshake, Waves } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { DisplayTitle, GlassCard, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassCard, MonoLabel } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { useMom } from "./mom-context";
 import { SyncIndicator } from "./shell";

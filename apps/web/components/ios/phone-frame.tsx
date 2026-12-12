@@ -33,7 +33,7 @@ export function PhoneFrame({
   className?: string;
   statusBarTone?: "dark" | "light";
 }) {
-  const tone = statusBarTone ?? (theme === "clinic" ? "light" : "dark");
+  const tone = statusBarTone ?? "light";
   return (
     <figure className={cn("relative inline-flex flex-col items-center gap-4", className)}>
       <div style={{ width: 393 * scale + 24 * scale, height: 852 * scale + 24 * scale }} className="relative shrink-0">
@@ -42,17 +42,17 @@ export function PhoneFrame({
           style={{ transform: `scale(${scale})`, width: 417, height: 876 }}
         >
           {/* outer titanium band */}
-          <div className="absolute inset-0 rounded-[68px] bg-[#1b1714] p-[3px] shadow-[0_24px_48px_-24px_rgba(0,0,0,0.35)]">
-            <div className="h-full w-full rounded-[65px] bg-black p-[9px]">
+          <div className="absolute inset-0 rounded-[68px] bg-[#21152f] p-[3px] shadow-[0_24px_48px_-24px_rgba(16,8,29,0.55)]">
+            <div className="h-full w-full rounded-[65px] bg-[#21152f] p-[9px]">
               <ThemeScope
                 theme={theme}
-                className="relative h-full w-full overflow-hidden rounded-[56px] [transform:translateZ(0)]"
+                className={cn("relative h-full w-full overflow-hidden rounded-[56px] [transform:translateZ(0)]", theme === "mother" && "team-mother-surface")}
               >
                 {/* status bar */}
                 <div
                   className={cn(
                     "pointer-events-none absolute inset-x-0 top-0 z-50 flex h-[54px] items-center justify-between px-9 pt-1 text-[16px] font-semibold",
-                    tone === "light" ? "text-white" : "text-[#1b1714]",
+                    tone === "light" ? "text-white" : "text-[#21152f]",
                   )}
                   aria-hidden
                 >
@@ -76,7 +76,7 @@ export function PhoneFrame({
                 </div>
                 {/* dynamic island */}
                 <div
-                  className="pointer-events-none absolute left-1/2 top-[11px] z-50 h-[37px] w-[125px] -translate-x-1/2 rounded-pill bg-black"
+                  className="pointer-events-none absolute left-1/2 top-[11px] z-50 h-[37px] w-[125px] -translate-x-1/2 rounded-pill bg-[#21152f]"
                   aria-hidden
                 />
                 {/* viewport */}
@@ -90,7 +90,7 @@ export function PhoneFrame({
                 <div
                   className={cn(
                     "pointer-events-none absolute bottom-2 left-1/2 z-50 h-[5px] w-[139px] -translate-x-1/2 rounded-pill",
-                    tone === "light" ? "bg-white/80" : "bg-[#1b1714]/85",
+                    tone === "light" ? "bg-white/80" : "bg-[#21152f]/85",
                   )}
                   aria-hidden
                 />
@@ -98,10 +98,10 @@ export function PhoneFrame({
             </div>
           </div>
           {/* side buttons */}
-          <span className="absolute -left-[2px] top-[180px] h-[34px] w-[3px] rounded-l bg-[#1b1714]" aria-hidden />
-          <span className="absolute -left-[2px] top-[240px] h-[64px] w-[3px] rounded-l bg-[#1b1714]" aria-hidden />
-          <span className="absolute -left-[2px] top-[318px] h-[64px] w-[3px] rounded-l bg-[#1b1714]" aria-hidden />
-          <span className="absolute -right-[2px] top-[260px] h-[100px] w-[3px] rounded-r bg-[#1b1714]" aria-hidden />
+          <span className="absolute -left-[2px] top-[180px] h-[34px] w-[3px] rounded-l bg-[#21152f]" aria-hidden />
+          <span className="absolute -left-[2px] top-[240px] h-[64px] w-[3px] rounded-l bg-[#21152f]" aria-hidden />
+          <span className="absolute -left-[2px] top-[318px] h-[64px] w-[3px] rounded-l bg-[#21152f]" aria-hidden />
+          <span className="absolute -right-[2px] top-[260px] h-[100px] w-[3px] rounded-r bg-[#21152f]" aria-hidden />
         </div>
       </div>
       {label && <figcaption className="text-footnote font-medium uppercase tracking-[0.1em] text-ink-muted">{label}</figcaption>}

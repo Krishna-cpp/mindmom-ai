@@ -1,3 +1,7 @@
+@import "@fontsource-variable/manrope";
+@import "@fontsource/cormorant-garamond/latin-300.css";
+@import "@fontsource/cormorant-garamond/latin-300-italic.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
 @import "tailwindcss";
 @import "../../../packages/design-tokens/tokens.css";
 
@@ -50,14 +54,12 @@
   --color-tier-elevated-soft: var(--mm-tier-elevated-soft, transparent);
   --color-tier-urgent-soft: var(--mm-tier-urgent-soft, transparent);
 
-  /* type families (next/font variables set on <html>) */
-  /* v5: Satoshi body, Cabinet Grotesk display, Instrument Serif italic for the one emotional word */
-  --font-sans: Satoshi, var(--font-ui), var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, "Noto Sans", sans-serif;
-  --font-display: Cabinet, var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, sans-serif;
-  /* `font-serif` is kept as an alias for the v5 display face (the crisis page uses it; it may only change via tokens) */
-  --font-serif: Cabinet, var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, sans-serif;
-  --font-italic: var(--font-instrument), var(--font-deva), var(--font-knda), "Iowan Old Style", Georgia, serif;
-  --font-mono: var(--font-code, ui-monospace), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Team typography: Manrope interface, Cormorant display, IBM Plex Mono metadata. */
+  --font-sans: "Manrope Variable", Manrope, var(--font-deva), var(--font-knda), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", Georgia, var(--font-deva), var(--font-knda), serif;
+  --font-serif: "Cormorant Garamond", Georgia, var(--font-deva), var(--font-knda), serif;
+  --font-italic: "Cormorant Garamond", Georgia, var(--font-deva), var(--font-knda), serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* type scale — iOS-flavoured names; display sizes are fluid */
   --text-display-2xl: clamp(3.25rem, 1.6rem + 8.4vw, 10.5rem);
@@ -161,7 +163,7 @@
   button, [role="button"], a { cursor: pointer; }
   button:disabled { cursor: not-allowed; }
   h1, h2, h3 { text-wrap: balance; }
-  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 750; letter-spacing: -0.02em; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; }
   :is(h1, h2, h3, .font-display) em { font-family: var(--font-italic); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
   p { text-wrap: pretty; }
 }
@@ -215,34 +217,21 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
   scroll-behavior: auto !important;
 }
 
-/* ---- Redesign: restrained motion + soft circle ---------------------------------- */
+/* Shared motion primitives and the mother orb fallback. */
 .mm-enter { animation: mm-enter 180ms ease-out both; }
 /* transform only: an opacity-0 start hides the LCP element from Chrome (NO_LCP) */
 @keyframes mm-enter { from { transform: translateY(6px); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .mm-enter { animation: none; } }
 .mm-soft-circle { background: radial-gradient(circle at 35% 30%, #f3c9b4 0%, #d98a6c 55%, #c47358 100%); }
 
-/* ---- v5 card: paper surface, hairline, softened offset shadow (replaces the old frosted glass) ---- */
+/* Shared card primitives. Mother and role surfaces define their own glass tokens. */
 .mm-card { background: var(--mm-surface); border: 1px solid var(--mm-border); box-shadow: var(--mm-shadow-md); }
 .mm-card-lift { box-shadow: var(--mm-shadow-offset); border-color: var(--mm-ink); }
 /* ---- Motion system (landing + mother app only; staff, ASHA, family, admin and crisis surfaces stay still) -----
    One shared easing curve for every entrance. Anything that starts hidden is gated by html.mm-motion, which an
    inline script sets only when prefers-reduced-motion is off (and only on landing / mother pages), so no-JS and
    reduced-motion visitors always see content immediately. Help / crisis UI never carries these classes. */
-:root { --mm-ease: cubic-bezier(0.22, 1, 0.36, 1); }
-
-/* fade-up on scroll (IntersectionObserver adds .mm-in: components/v5/reveal.tsx) */
-.mm-reveal { transition: opacity 900ms var(--mm-ease), transform 900ms var(--mm-ease); transition-delay: calc(var(--d, 0) * 1ms); }
-.mm-motion [data-mm-motion] .mm-reveal:not(.mm-in) { opacity: 0; transform: translateY(32px); }
-
-/* word-by-word headline reveal through a mask (60 ms stagger per word) */
-.mm-w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.08em; margin-bottom: -0.08em; }
-.mm-w > span { display: inline-block; }
-.mm-motion [data-mm-motion] .mm-words:not(.mm-in) .mm-w > span { transform: translateY(110%) rotate(4deg); }
-.mm-motion [data-mm-motion] .mm-words.mm-in .mm-w > span { animation: mm-word 900ms var(--mm-ease) both; animation-delay: calc(var(--i) * 60ms); }
-/* the hero headline reveals on load (no observer needed; it is above the fold) */
-.mm-motion [data-mm-motion] .mm-words-load .mm-w > span { animation: mm-word 900ms var(--mm-ease) both; animation-delay: calc(120ms + var(--i) * 60ms); }
-@keyframes mm-word { from { transform: translateY(110%) rotate(4deg); } to { transform: none; } }
+:root { --mm-ease: cubic-bezier(0.22, 1, 0.36, 1); --font-code: "IBM Plex Mono", ui-monospace, monospace; }
 
 /* calm entrance for mother-app cards on mount (transform + near-zero opacity, never opacity 0: keeps LCP) */
 .mm-motion [data-mm-motion] .mm-rise { animation: mm-rise 700ms var(--mm-ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
@@ -253,7 +242,7 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 @keyframes mm-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .mm-reveal, .mm-words .mm-w > span, .mm-words-load .mm-w > span, .mm-rise { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
+  .mm-rise { animation: none !important; opacity: 1 !important; transform: none !important; transition: none !important; }
   .skeleton-shimmer { animation: none !important; }
 }
 /* Layer reserved for safety UI: help-now and crisis controls always sit above scenes and docks. */
@@ -278,45 +267,15 @@ html.mm-reduced-motion *, html.mm-reduced-motion *::before, html.mm-reduced-moti
 .mm-input:focus-visible { outline: 2px solid var(--mm-focus); outline-offset: 1px; }
 .mm-input[aria-invalid="true"] { border-color: var(--mm-destructive-soft-ink); }
 
-@font-face { font-family: Cabinet; src: url('/fonts/cabinet-grotesk.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: Satoshi; src: url('/fonts/satoshi.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
 .pop-app-surface {
   background-color: var(--mm-bg);
   color: var(--mm-ink);
-  font-family: Satoshi, var(--font-ui), var(--font-deva), var(--font-knda), sans-serif;
+  font-family: "Manrope Variable", Manrope, var(--font-deva), var(--font-knda), sans-serif;
 }
-/* v5 primary actions carry the softened offset shadow everywhere except staff consoles and safety controls */
+/* Mother actions use a quiet purple shadow; safety actions remain still. */
 :where([data-theme="mother"]) :is(button,a).bg-accent:not(.mm-safety-layer) {
-  box-shadow: 2px 2px 0 #1b1714cc;
+  box-shadow: 0 8px 22px -14px rgb(16 8 29 / 48%);
 }
 [data-theme="clinic"] .mm-attention,
 [data-theme="clinic"] .mm-attention::after,
 [data-theme="clinic"] [class*="mm-sla-pulse"] { animation: none; }
-
-.tender-form {
-  width: 100%;
-  aspect-ratio: 1.14;
-  border-radius: 55% 45% 53% 47% / 56% 51% 49% 44%;
-  background: radial-gradient(ellipse at 36% 30%, #f4eee63b, transparent 64%),
-    radial-gradient(ellipse at 33% 26%, #d7a99f 0%, #cb9183 34%, #b4553b 72%, #874036 100%);
-  box-shadow: inset 0 0 0 1px #f4eee62c, 2px 2px 14px #1b17142b;
-  animation: tender-breath 5s ease-in-out infinite;
-}
-.tender-form.tender-form-static { width: 7rem; animation: none; }
-.tender-mic-form { scale: var(--mic-scale, 1); transition: scale 950ms ease-out; }
-@keyframes tender-breath {
-  0%, 100% {
-    transform: scale(.98);
-    border-radius: 55% 45% 53% 47% / 56% 51% 49% 44%;
-  }
-  44% {
-    transform: scale(1.035, 1.048);
-    border-radius: 48% 52% 47% 53% / 51% 45% 55% 49%;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .tender-form { animation: none; }
-  .tender-mic-form { scale: 1; transition: none; }
-}
-.mm-reduced-motion .tender-form { animation: none; }
-.mm-reduced-motion .tender-mic-form { scale: 1; transition: none; }

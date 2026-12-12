@@ -22,8 +22,20 @@
 }
 
 .team-mother-surface :is(h1, h2).font-display {
-  font-family: var(--font-instrument), Georgia, var(--font-deva), var(--font-knda), serif;
+  font-family: "Cormorant Garamond", Georgia, var(--font-deva), var(--font-knda), serif;
   font-weight: 400;
+}
+
+.team-mother-surface .mm-card {
+  border-color: rgb(156 128 180 / 62%);
+  background: rgb(53 33 77 / 76%);
+  box-shadow: 0 18px 42px -28px rgb(12 5 22 / 72%), inset 0 1px 0 rgb(255 255 255 / 7%);
+  backdrop-filter: blur(18px);
+}
+
+.team-mother-surface .mm-soft-circle {
+  background: radial-gradient(circle at 35% 30%, #f8f4fa 0%, #c8a8ed 42%, #7952a5 78%, #38254b 100%);
+  box-shadow: 0 0 42px rgb(181 140 240 / 34%), inset 0 0 20px rgb(248 244 250 / 20%);
 }
 
 .team-orb-still {

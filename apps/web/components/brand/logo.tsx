@@ -17,13 +17,13 @@ export function LogoMark({ size, className }: { size?: number; className?: strin
   );
 }
 
-/** Wordmark: heavy sans "MindMom" with the mark (matches the v5 landing brand). */
+/** Wordmark set in the team's Cormorant display face. */
 export function Logo({ className, showMark = true }: { className?: string; showMark?: boolean }) {
   return (
-    <span className={cn("inline-flex items-center gap-2 font-sans text-[1.6rem] font-[850] leading-none tracking-[-0.045em] text-ink", className)}>
+    <span className={cn("inline-flex items-center gap-2 font-display text-[1.6rem] font-normal leading-none tracking-tight text-ink", className)}>
       {showMark && <LogoMark className="text-[0.95em]" />}
       <span>
-        MindMom
+        Mind<span className="text-lilac">Mom</span>
       </span>
     </span>
   );

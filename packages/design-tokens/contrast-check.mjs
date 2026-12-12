@@ -55,6 +55,13 @@ function hexToRgba(hex) {
   const n = (i) => parseInt(h.slice(i, i + 2), 16);
   return { r: n(0), g: n(2), b: n(4), a: h.length === 8 ? n(6) / 255 : 1 };
 }
+function cssColor(value) {
+  const text = value.trim();
+  if (text.startsWith("#")) return hexToRgba(text);
+  const match = text.match(/^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)(?:\s*\/\s*([\d.]+)%)?\s*\)$/i);
+  if (!match) throw new Error(`not a supported CSS colour: ${value}`);
+  return { r: Number(match[1]), g: Number(match[2]), b: Number(match[3]), a: match[4] ? Number(match[4]) / 100 : 1 };
+}
 const over = (fg, bg) => ({
   r: fg.r * fg.a + bg.r * (1 - fg.a),
   g: fg.g * fg.a + bg.g * (1 - fg.a),
@@ -138,16 +145,20 @@ for (const theme of Object.keys(PAIRS)) {
   }
 }
 const landing = readFileSync(join(here, "../../apps/web/components/landing/pop.css"), "utf8");
-const palette = Object.fromEntries([...landing.matchAll(/--([a-z]+):\s*(#[0-9a-f]{6});/gi)].map(([, name, value]) => [name, value]));
+const palette = Object.fromEntries([...landing.matchAll(/--(lake-[\w-]+):\s*(#[0-9a-f]{6}(?:[0-9a-f]{2})?|rgb\([^;]+\));/gi)].map(([, name, value]) => [name, cssColor(value)]));
 console.log("\n  LANDING");
+const landingBase = palette["lake-bg"];
 for (const [fg, bg] of [
-  ["paper", "oxblood"], ["paper", "midnight"], ["paper", "ink"],
-  ["ink", "paper"], ["ink", "rose"], ["ink", "sage"], ["ink", "ochre"],
-  ["oxblood", "paper"], ["paper", "#302522"],
-  ["paper", "#252633"], ["oxblood", "#efe3d8"], ["ink", "#efe3d8"], ["ink", "#dcb8ad"],
-  ["paper", "#261d19"], ["ink", "#e9ddd0"], ["paper", "#282c39"], ["ink", "#eee1d6"],
+  ["lake-ink", "lake-bg"], ["lake-muted", "lake-bg"], ["lake-soft", "lake-bg"], ["lake-accent", "lake-bg"],
+  ["lake-ink", "lake-glass"], ["lake-muted", "lake-glass"], ["lake-accent", "lake-glass"],
+  ["lake-ink", "lake-glass-soft"], ["lake-muted", "lake-glass-soft"], ["lake-accent", "lake-glass-soft"],
+  ["lake-bg", "lake-ink"],
 ]) {
-  const r = ratio(hexToRgba(palette[fg] ?? fg), hexToRgba(palette[bg] ?? bg));
+  let background = palette[bg];
+  if (background.a < 1) background = over(background, landingBase);
+  let foreground = palette[fg];
+  if (foreground.a < 1) foreground = over(foreground, background);
+  const r = ratio(foreground, background);
   const ok = r >= TEXT;
   if (!ok) failures++;
   console.log(`  ${ok ? "PASS" : "FAIL"}  ${r.toFixed(2).padStart(5)} >= ${TEXT}  ${fg} on ${bg}`);
