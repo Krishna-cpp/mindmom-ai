@@ -12,8 +12,9 @@
 | Mother | In-browser voice features and upload disclosure | Real | Numeric prosody and consent checks |
 | Companion | Orb, recorder levels, controls and local history | Real | Browser microphone and WebGL with still-image fallback |
 | Companion | Chat and guarded routing | Real | API safety screening, response guard and fallback |
-| Companion | Default chat provider and spoken replies | Mock | Scripted chat provider, simulated speech |
+| Companion | Default chat provider and spoken replies | Mock | Replies come from a hosted model when configured, scripted otherwise; speech simulation remains demo-only |
 | Companion | Optional Anthropic provider | Real | Requires a configured API key |
+| Companion | Optional OpenAI-compatible provider | Real | Replies come from a hosted model when configured, scripted otherwise |
 | Mother | Insights and appointments | Real | Personal check-in history and scheduled care |
 | Mother | Journal, breathing timer, garden and display preferences | Real | On-device journal and preferences, garden derived from check-ins and local activity |
 | Mother | Wellness audio | Mock | Demo player state |

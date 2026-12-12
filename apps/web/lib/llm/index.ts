@@ -3,9 +3,14 @@ import { MockProvider } from "./mock";
 
 let cached: LLMProvider | null = null;
 
-/** Returns the configured provider. Mock unless LLM_PROVIDER=anthropic AND a key is present. */
+/** Returns the configured provider, falling back to mock when required configuration is absent. */
 export async function getLLM(): Promise<LLMProvider> {
   if (cached) return cached;
+  if (process.env.LLM_PROVIDER === "openai-compatible" && process.env.LLM_API_KEY) {
+    const { OpenAICompatibleProvider } = await import("./openai-compatible");
+    cached = new OpenAICompatibleProvider();
+    return cached;
+  }
   const wantAnthropic = process.env.LLM_PROVIDER === "anthropic" && !!process.env.ANTHROPIC_API_KEY;
   if (wantAnthropic) {
     const { AnthropicProvider } = await import("./anthropic");
