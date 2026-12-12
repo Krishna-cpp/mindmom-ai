@@ -105,3 +105,11 @@ Existing real flows use Postgres, the existing API routes and the current safety
 1. Walk the live [demo](http://localhost:3000/demo), especially Meera's 15-day early flag and Lakshmi's independent safety path.
 2. Review the full route captures in `docs/visual-compare/final/`, including the staff/mobile layouts and preserved crisis screen.
 3. Check the rebuilt deck and the unvalidated Hindi/Kannada copy before presenting.
+
+## Final polish and production release - 2026-12-12
+
+- `6a37e2f` fixes crisis tier chips to render white text on solid deep red (the staff contrast check is **8.82:1**), adds the crisis chip to the clinician detail banner, updates the browser selector without weakening its assertion, and tests the queue/detail/demo badge plus the ASHA role context. ASHA intentionally shows no model tier badge.
+- The reset now derives Meera's last persona day from the dataset and replays through that day. At reset time day 56 is dated today. The demo opens and resets at that same day so its startup replay does not rewind the database. Her current trusted-contact consent is checked before the real family-link service is used; reset seeds the shared demo-family account and one encrypted family-directed support request. The Playwright polish check confirms the ASHA card has a recent check-in and `/family` displays Meera's request.
+- Final team-ui verification: Vitest **195/195 across 13 files**; Playwright **15/15 with one worker**; production build passed; typecheck passed; contrast check passed all pairs. The first browser run caught the old urgent-color selector and that the detail pane lacked a crisis chip; both were fixed, then targeted checks and the full suite passed.
+- Final local reset removed **63** mothers, seeded the **60**-mother cohort, replayed Meera through day 56 (today), and seeded the active family link/request. Reset alert counts: **7 elevated, 1 drift, 2 hard crisis, 11 watch**. The production build was on local port 3000 for final e2e, and was stopped before the main build.
+- This section records the `team-ui` commit. Main merge, main verification, push and Render deployment checks are recorded below after completion.
