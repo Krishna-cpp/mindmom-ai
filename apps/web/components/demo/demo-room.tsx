@@ -77,7 +77,7 @@ export function DemoRoom() {
   nameRef.current = Object.fromEntries(personas.map((p) => [p.id, p.name]));
   const persona: DemoPersona | undefined = personas.find((p) => p.id === personaId) ?? personas[0];
   const total = persona?.totalDays ?? 56;
-  const day = persona ? (dayBy[persona.id] ?? (persona.id === "meera" ? 7 : 1)) : 1;
+  const day = persona ? (dayBy[persona.id] ?? (persona.id === "meera" ? total : 1)) : 1;
   const ms = React.useMemo(() => (persona ? milestones(persona) : null), [persona]);
   const today = persona?.days.find((d) => d.day === day) ?? null;
   const motherId = persona ? (motherBy[persona.id] ?? persona.motherId) : null;
@@ -175,7 +175,7 @@ export function DemoRoom() {
 
   // replay the selected persona to its current day once data + session are ready / on persona switch
   React.useEffect(() => {
-    if (persona && authed) schedule(persona.id, dayBy[persona.id] ?? (persona.id === "meera" ? 7 : 1), 50);
+    if (persona && authed) schedule(persona.id, dayBy[persona.id] ?? (persona.id === "meera" ? total : 1), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [persona?.id, authed]);
 
@@ -232,11 +232,12 @@ export function DemoRoom() {
       synced.current = {};
       toasted.current.clear();
       eventsRef.current = {};
-      setDayBy({ meera: 7 });
+      const resetMeeraDay = personas.find((p) => p.id === "meera")?.totalDays ?? total;
+      setDayBy({ meera: resetMeeraDay });
       setReset({ step: 4 });
       await load();
       setNonce((n) => n + 1);
-      if (persona) schedule(persona.id, persona.id === "meera" ? 7 : 1, 10);
+      if (persona) schedule(persona.id, persona.id === "meera" ? resetMeeraDay : 1, 10);
       toast.success(t("toast.resetDone", { n: res.cohort }));
     } catch {
       toast.error(t("toast.resetFailed"));

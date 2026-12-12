@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing.meta");
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-    title: { default: t("title"), template: "%s · MindMom" },
+    title: { default: t("title"), template: "%s" },
     description: t("description"),
     applicationName: "MindMom",
     manifest: "/manifest.webmanifest",

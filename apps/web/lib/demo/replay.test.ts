@@ -7,7 +7,9 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { prisma } from "../db";
-import { loadPersonas, replayTo, resetDemo, seedCohort, RESET_MEERA_HISTORY_DAY } from "./replay";
+import { currentConsent } from "../consent";
+import { DEMO_FAMILY_UID, familyOverview } from "../care";
+import { loadPersonas, replayTo, resetDemo, seedCohort, seedDemoFamilyForMeera, RESET_MEERA_HISTORY_DAY } from "./replay";
 
 let dbUp = false;
 beforeAll(async () => {
@@ -25,7 +27,12 @@ afterAll(async () => {
   if (dbUp) {
     await resetDemo();
     await seedCohort();
-    for (const p of loadPersonas()) await replayTo(p.id, p.id === "meera" ? RESET_MEERA_HISTORY_DAY : 0);
+    let meeraId: string | undefined;
+    for (const p of loadPersonas()) {
+      const seeded = await replayTo(p.id, p.id === "meera" ? RESET_MEERA_HISTORY_DAY : 0);
+      if (p.id === "meera") meeraId = seeded.motherId;
+    }
+    if (meeraId) await seedDemoFamilyForMeera(meeraId);
   }
   await prisma.$disconnect();
 }, 120_000);
@@ -109,5 +116,22 @@ describe.runIf(personas.length === 3)("demo personas through the real pipeline",
     expect(await prisma.checkIn.count({ where: { motherId: r.motherId, at: { gt: new Date() } } })).toBe(0);
     const n = await prisma.checkIn.count({ where: { motherId: r.motherId } });
     expect(n).toBeLessThanOrEqual(10);
+  }, 120_000);
+
+  it("seeds Meera's final check-in today and links family only with active trusted-contact consent", async ({ skip }) => {
+    if (!dbUp) return skip();
+    const seeded = await replayTo("meera", RESET_MEERA_HISTORY_DAY);
+    const last = await prisma.checkIn.findFirst({ where: { motherId: seeded.motherId }, orderBy: { at: "desc" } });
+    expect(last?.at.toDateString()).toBe(new Date().toDateString());
+
+    await seedDemoFamilyForMeera(seeded.motherId);
+    expect((await currentConsent(seeded.motherId)).trustedContact).toBe(true);
+    const overview = await familyOverview({ uid: DEMO_FAMILY_UID, role: "family" });
+    expect(overview.status).toBe(200);
+    if (overview.status !== 200) return;
+    expect(overview.body.mothers).toContainEqual({ id: seeded.motherId, firstName: "Meera" });
+    expect(overview.body.requests).toEqual(expect.arrayContaining([
+      expect.objectContaining({ firstName: "Meera", message: "Could you help me with the baby for an hour today?", status: "open" }),
+    ]));
   }, 120_000);
 });

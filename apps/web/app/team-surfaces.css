@@ -44,6 +44,8 @@ body:has(.team-staff) { background-color: #21152f; }
   --mm-tier-elevated-soft: #4c2f22;
   --mm-tier-urgent-soft: #4b2530;
   --mm-tier-urgent-on: #ffb4ba;
+  --mm-tier-urgent-badge: #8f1d2c;
+  --mm-tier-urgent-badge-ink: #ffffff;
   --mm-glass: #35214dcf;
   --mm-glass-border: #8d75a0;
   --mm-scrim: #120a1dcc;

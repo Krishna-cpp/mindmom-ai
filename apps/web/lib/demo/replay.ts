@@ -16,7 +16,8 @@ import type { Prisma } from "@prisma/client";
 import { ScoreResponse, type EpdsInput } from "@mindmom/shared";
 import { prisma } from "../db";
 import { newWrappedDataKey, sealForMother } from "../crypto";
-import { recordConsent } from "../consent";
+import { currentConsent, recordConsent } from "../consent";
+import { createSupportRequest, DEMO_FAMILY_UID, linkFamily } from "../care";
 import { assessEpds } from "../safety";
 import { applySoftTriggers, escalateHard, screenText } from "../escalation";
 import { publish } from "../live/bus";
@@ -99,7 +100,7 @@ export function loadCohort(): CohortMother[] {
 }
 
 const DAY = 86_400_000;
-export const RESET_MEERA_HISTORY_DAY = 7;
+export const RESET_MEERA_HISTORY_DAY = Math.max(0, ...((loadPersonas().find((p) => p.id === "meera")?.days ?? []).map((d) => d.day)));
 const FULL_CONSENT = {
   questionnaire: true,
   textJournal: true,
@@ -288,6 +289,22 @@ export async function replayTo(personaId: string, day: number) {
   }
   publish({ type: "demo.tick", day, at: new Date().toISOString() });
   return { motherId: m.id, day, events };
+}
+
+/** Seed the shared family view only when Meera's current trusted-contact consent is active. */
+export async function seedDemoFamilyForMeera(motherId: string) {
+  const consent = await currentConsent(motherId);
+  if (!consent.trustedContact) throw new Error("Meera's trusted-contact consent is not active");
+  const session = { uid: "demo-mother-meera", role: "mother" as const, motherId };
+  const linked = await linkFamily(session, "sister");
+  if (linked.status !== 200 && linked.status !== 201) throw new Error("Could not link the demo family account");
+
+  const request = await prisma.supportRequest.findFirst({ where: { motherId, kind: "family" } });
+  if (!request) {
+    const created = await createSupportRequest(session, "family", "Could you help me with the baby for an hour today?");
+    if (created.status !== 201) throw new Error("Could not seed Meera's family support request");
+  }
+  return { familyUserId: DEMO_FAMILY_UID, linkId: linked.body.linkId };
 }
 
 export type { EpdsInput };

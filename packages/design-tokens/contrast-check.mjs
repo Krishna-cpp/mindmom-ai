@@ -124,6 +124,7 @@ const teamThemes = {
 for (const [theme, { base }] of Object.entries(teamThemes)) {
   PAIRS[theme] = PAIRS[base];
 }
+PAIRS["team-staff"] = [...PAIRS["team-staff"], ["tier-urgent-badge-ink", "tier-urgent-badge", TEXT, "crisis badge"]];
 
 let failures = 0;
 for (const theme of Object.keys(PAIRS)) {
