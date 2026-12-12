@@ -88,3 +88,20 @@ Existing real flows use Postgres, the existing API routes and the current safety
 1. Scroll the [landing](http://localhost:3000/) on the laptop GPU and check the full lake story and motion.
 2. Run the [judge tour](http://localhost:3000/demo/tour), especially Meera's 15-day flag and Lakshmi's separate safety route.
 3. Review [evidence](http://localhost:3000/evidence), the [final deck](MindMom_CodeRed26_Round1.pptx), and the unvalidated Hindi/Kannada copy.
+
+## Final resume checkpoint - 2026-12-12
+
+- `8dc1e1d` completes the dark purple glass treatment on `/demo`, staff pages, evidence, architecture and status; keeps the approved landing/sign-in/mother look; updates the mother phone in the demo; corrects Meera's reset history and insights chart; fixes the 1568px conversation heading, footer language switcher, mother Dock position and duplicated sign-in title; and removes unused v5 color/surface tokens. The safety/crisis/escalation/red-team paths were not edited.
+- The demo reset removed 63 prior mothers, seeded the 60-person synthetic cohort, and restored Ananya, Meera and Lakshmi. Meera now has 7 days of check-in history. `/`, `/signin`, `/mom`, `/clinic`, `/demo` each returned HTTP 200. One listener is on port 3000; Postgres is on 54329 and local ML health on 8000 returned 200. Free RAM measured 6.61 GB. The production server remains running on 3000.
+- Final verification after the last source change: Vitest **194/194 across 13 files**; Playwright **13/13 with `--workers=1`**; `pnpm contrast` passed every checked WCAG AA pair; `pnpm --filter web typecheck` passed; `pnpm --filter web build` passed. `git diff --check` passed before commit. Playwright teardown completed and the demo was reset afterward.
+- Captured and visually reviewed all route screenshots at 1440x900 in [desktop](docs/visual-compare/final/desktop/) and 390x844 in [mobile](docs/visual-compare/final/mobile/). Contact sheets are `desktop-contact-1.jpg`, `desktop-contact-2.jpg`, `mobile-contact-1.jpg` and `mobile-contact-2.jpg` in that folder. The 1568x655 conversation and footer checks are in [review](docs/visual-compare/final/review/); the conversation heading fits. The light crisis view is intentionally retained for the instant safety path.
+- Re-recorded [MindMom_demo.mp4](deliverables/MindMom_demo.mp4): H.264, 1440x900, **114.72 seconds**. Reviewed frames at 8, 55 and 105 seconds; captions, Meera's clinician explanation and Lakshmi's help path are visible.
+- Rebuilt [MindMom_CodeRed26_Round1.pptx](MindMom_CodeRed26_Round1.pptx) from the existing deck script and refreshed five screenshots in [deck/screens](deck/screens/). PowerPoint exported all six slides to PNG in [deck/rendered](deck/rendered/); the six-slide contact sheet was reviewed for clipping. PowerPoint rejected the request to set its application window hidden, but still completed the slide export. The official template was not modified.
+- Product flows continue to use real Postgres-backed APIs, model scoring, deterministic crisis handling, consent and role workflows. Judge personas and replay are synthetic; model outputs disclose that data is synthetic and not clinically validated. Credentials/recovery, companion-provider replies and unsupported team-only previews remain demo/mock. Hindi and Kannada translations remain unvalidated. No new issue blocked completion.
+- No merge or push was made. Main remains unchanged. The owner-provided untracked files were left untouched.
+
+### Review first
+
+1. Walk the live [demo](http://localhost:3000/demo), especially Meera's 15-day early flag and Lakshmi's independent safety path.
+2. Review the full route captures in `docs/visual-compare/final/`, including the staff/mobile layouts and preserved crisis screen.
+3. Check the rebuilt deck and the unvalidated Hindi/Kannada copy before presenting.
