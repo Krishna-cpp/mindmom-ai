@@ -1,0 +1,63 @@
+﻿.team-mother-surface {
+  isolation: isolate;
+  color-scheme: dark;
+  background: radial-gradient(ellipse at 70% 0%, #635079, transparent 65%), #21152f;
+  --mm-bg: #21152f;
+  --mm-ink: #f8f4fa;
+  --mm-ink-muted: #ded0eb;
+  --mm-ink-subtle: #cab8dd;
+  --mm-ink-inverse: #21152f;
+  --mm-surface: #35214de8;
+  --mm-surface-raised: #402c57;
+  --mm-surface-sunken: #2b1c3d;
+  --mm-border: #6c547f;
+  --mm-border-strong: #9c80b4;
+  --mm-accent: #e8bcd5;
+  --mm-accent-hover: #f6d8e8;
+  --mm-accent-ink: #21152f;
+  --mm-accent-soft: #503664;
+  --mm-accent-soft-ink: #f8f4fa;
+  --mm-focus: #f6d8e8;
+  --mm-shadow-md: 0 12px 30px -18px #10081d;
+}
+
+.team-mother-surface :is(h1, h2).font-display {
+  font-family: "Cormorant Garamond", Georgia, var(--font-deva), var(--font-knda), serif;
+  font-weight: 400;
+}
+
+.team-mother-surface .mm-card {
+  border-color: rgb(156 128 180 / 62%);
+  background: rgb(53 33 77 / 76%);
+  box-shadow: 0 18px 42px -28px rgb(12 5 22 / 72%), inset 0 1px 0 rgb(255 255 255 / 7%);
+  backdrop-filter: blur(18px);
+}
+
+.team-mother-surface .mm-soft-circle {
+  background: radial-gradient(circle at 35% 30%, #f8f4fa 0%, #c8a8ed 42%, #7952a5 78%, #38254b 100%);
+  box-shadow: 0 0 42px rgb(181 140 240 / 34%), inset 0 0 20px rgb(248 244 250 / 20%);
+}
+
+.team-orb-still {
+  width: min(100%, 340px);
+  aspect-ratio: 1;
+  margin: auto;
+  background: url(/images/orb-still-480.webp) center / contain no-repeat;
+}
+
+@media (min-width: 1280px) {
+  .team-mother-surface .mm-mother-dock {
+    inset: 50% auto auto max(env(safe-area-inset-left), 12px);
+    width: min(8rem, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    flex-direction: column;
+    align-items: stretch;
+    padding-inline: .5rem;
+    transform: translate(50%, -50%) !important;
+  }
+
+  .team-mother-surface .mm-mother-dock .mm-dock-btn {
+    width: 100%;
+  }
+}

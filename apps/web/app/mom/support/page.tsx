@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/team/primitives";
 import { HELPLINES } from "@/components/crisis/helplines";
 import { SupportRequest, UrgentHelpLink } from "@/components/mom/support-request";
 import { getSession } from "@/lib/http";

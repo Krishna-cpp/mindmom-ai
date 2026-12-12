@@ -29,10 +29,17 @@ describe("WebGL budget", () => {
     });
   }
 
-  it("three.js / react-three are not dependencies any more", () => {
+  it("only allows the scene dependencies used by the landing and mother surfaces", () => {
     const pkg = JSON.parse(readFileSync(path.join(WEB, "package.json"), "utf8"));
     const deps = { ...pkg.dependencies, ...pkg.devDependencies };
-    expect(Object.keys(deps).filter((d) => /^(three|@react-three\/|gsap|lenis|framer-motion)$/.test(d) || d.startsWith("@react-three/"))).toEqual([]);
+    expect(Object.keys(deps).filter((d) => /^(three|gsap|lenis|framer-motion)$/.test(d) || d.startsWith("@react-three/")).sort()).toEqual(["@react-three/fiber", "three"]);
+    const allowed = /^(app\/(mom\/|page\.tsx$)|components\/(landing|mom|three)\/)/;
+    const importsScene = /@react-three\/|from ["']three["']|\/components\/three\//;
+    const offenders = [...files("app"), ...files("components")].filter((file) => {
+      const relative = path.relative(WEB, file).split(path.sep).join("/");
+      return !allowed.test(relative) && importsScene.test(readFileSync(file, "utf8"));
+    });
+    expect(offenders).toEqual([]);
   });
 
   it("the crisis page has no dynamic/lazy imports", () => {

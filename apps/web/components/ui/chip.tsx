@@ -25,7 +25,7 @@ export const chipVariants = cva(
         "tier-low": "bg-tier-low-soft text-tier-low",
         "tier-watch": "bg-tier-watch-soft text-tier-watch",
         "tier-elevated": "bg-tier-elevated-soft text-tier-elevated",
-        "tier-urgent": "bg-tier-urgent-soft text-tier-urgent",
+        "tier-urgent": "bg-[var(--mm-tier-urgent-badge,#8f1d2c)] text-[var(--mm-tier-urgent-badge-ink,#ffffff)]",
       },
       size: { sm: "h-6 px-2.5 text-caption", md: "h-8 px-3.5 text-footnote", lg: "h-10 px-4 text-subhead" },
     },
@@ -79,7 +79,7 @@ export function Chip({ className, tone, size, dot, selected, onClick, icon, chil
 export type Tier = "low" | "watch" | "elevated" | "urgent";
 export function TierChip({ tier, label, size = "md" }: { tier: Tier; label: string; size?: "sm" | "md" | "lg" }) {
   return (
-    <Chip tone={`tier-${tier}`} size={size} dot>
+    <Chip tone={`tier-${tier}`} size={size} dot data-tier={tier}>
       {label}
     </Chip>
   );

@@ -5,11 +5,13 @@
 > Code Red '26 · BMSIT&M · **Unisys Problem Statement 10**
 > ⚠️ **Prototype. All model numbers come from synthetic data and are not clinically validated.** In an emergency call **112**. Tele-MANAS (free, 24×7): **14416** / 1800-89-14416.
 
-The cinematic interface pairs a scroll-led landing page with a quieter mother app and a live clinician console. The landing and companion use optional particle scenes with still-image fallbacks. Staff tools and urgent help use lightweight screens.
+The landing page opens on an adaptive Three.js lake from the team design. The mother app adds a particle companion driven by the real chat and recorder state. The signed demo roles use the same Postgres workflows for check-ins, consent, alerts, follow-ups and appointments.
 
-| Landing | Mother app | Clinician console |
+| Landing | Mother companion | Clinician explanation |
 |---|---|---|
-| ![Landing hero](docs/visual-compare/v3/v3-landing.png) | ![Mother home](docs/visual-compare/v3/v3-mom.png) | ![Clinician triage queue after reset](docs/visual-compare/v3/clinic-reset-queue.png) |
+| ![Landing hero](deck/screens/landing.png) | ![Mother companion](deck/screens/companion.png) | ![Clinician view of Meera alert reasons](deck/screens/why-flagged.png) |
+
+Select **Start the 3-minute tour** on the landing page or in `/demo`. Open `/evidence` for the reported evaluation, `/how-it-works` for the screening and safety paths, and `/status` for the implemented and simulated features. The [backup video](deliverables/MindMom_demo.mp4) and [Round 1 deck](MindMom_CodeRed26_Round1.pptx) use the new interface. See the [visual comparison](docs/visual-compare/team-ui/README.md) and [live script](docs/DEMO_SCRIPT.md).
 
 ## Quick start (one command)
 
@@ -33,6 +35,8 @@ Open `http://localhost:3000`. Choose **Demo access** at `/signin` for a Mother, 
 | `/family` | linked family support requests |
 | `/admin` | aggregate activity and audit |
 | `/demo` | live demo room |
+| `/demo/tour` | three-minute guided demo |
+| `/evidence`, `/how-it-works`, `/status` | judge reference pages |
 
 See [feature status](docs/FEATURE_STATUS.md) for what is implemented or simulated, [integration](docs/INTEGRATION.md) for service setup, and [API contracts](docs/API_CONTRACTS.md) for requests and responses.
 

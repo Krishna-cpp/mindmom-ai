@@ -3,16 +3,14 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { CheckIn, Explanation } from "../clinic/api";
 import { RatingScale } from "../mom/rating-scale";
 import { buildTimeline } from "../clinic/timeline";
 import { usePopMotion } from "./pop-motion";
 
 const CountUp = dynamic(() => import("./bits/CountUp"), { ssr: false });
-const Reveal = dynamic(() => import("./bits/ScrollReveal"), { ssr: false });
 const Stack = dynamic(() => import("./bits/Stack"), { ssr: false });
-const Spotlight = dynamic(() => import("./bits/SpotlightCard"), { ssr: false });
 const Trend = dynamic(() => import("../clinic/trend").then(module => module.TrendChart));
 const WhyFlagged = dynamic(() => import("../clinic/insights").then(module => module.WhyFlagged));
 
@@ -24,14 +22,6 @@ export function PopCount({ value, decimals }: { value: number; decimals: number 
       {enabled && <span className="pop-count-motion"><CountUp to={value} from={value * .75} duration={1.1} decimals={decimals} /></span>}
     </span><span aria-hidden>%</span>
   </p>;
-}
-
-export function PopReveal() {
-  const enabled = usePopMotion();
-  const heading = <>Most of what matters happens between <em>visits.</em></>;
-  return enabled
-    ? <div className="pop-reveal"><h2 className="pop-title pop-reveal-base">{heading}</h2><Reveal containerClassName="pop-title pop-reveal-motion" baseOpacity={.94} baseRotation={0} enableBlur={false} effect="fade" mode="scrub">Most of what matters happens between visits.</Reveal></div>
-    : <h2 className="pop-title">{heading}</h2>;
 }
 
 export function PopPreview({ step, checkIns, explanations }: { step: number; checkIns: CheckIn[]; explanations: Explanation[] }) {
@@ -88,11 +78,7 @@ export function PopProduct() {
 }
 
 export function PopSpotlight({ children, index }: { children: ReactNode; index: number }) {
-  const enabled = usePopMotion();
-  const surface = ["#d7a99f", "#6e2a27", "#87977a", "#f4eee6", "#302522"][index];
-  const style = { "--spotlight-card-surface": surface, "--spotlight-card-shadow": "none" } as CSSProperties;
-  return <article className={`pop-role pop-role-${index}`} style={style}>
+  return <article className={`pop-role pop-role-${index}`}>
     <div className="pop-role-static">{children}</div>
-    {enabled && <div aria-hidden className="pop-role-glow"><Spotlight theme="light" spotlightColor="#ffffff" intensity={.08} grain={0} spotlightSize={290} style={style}><div /></Spotlight></div>}
   </article>;
 }

@@ -3,13 +3,16 @@
 import { motion, useReducedMotion } from "@/components/motion/lite";
 import { ChevronLeft, CloudOff, HeartHandshake, RefreshCw } from "lucide-react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
 import { cn } from "@/components/ui/cn";
-import { Dock } from "@/components/v5/dock";
+import { Dock } from "@/components/team/dock";
 import { useMom } from "./mom-context";
 import { applyAccessibility, readSettings } from "./settings-store";
+
+const MotherAtmosphere = dynamic(() => import("@/components/three/MotherAtmosphere"), { ssr: false });
 
 export function MomShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -37,8 +40,14 @@ export function MomShell({ children }: { children: React.ReactNode }) {
   const wide = pathname === "/mom" || pathname.startsWith("/mom/companion");
   return (
     <>
+      {status === "ready" && isEntry && <MotherAtmosphere />}
       {status === "ready" && <Dock role="mother" motherId={motherId} />}
-      <div data-mm-motion className={cn("relative mx-auto min-h-dvh w-full", wide ? "max-w-[1240px]" : "max-w-[560px]", status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20")}>
+      <div data-mm-motion className={cn(
+        "relative mx-auto min-h-dvh w-full",
+        wide ? "max-w-[1240px]" : "max-w-[560px]",
+        status === "ready" && "pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-6 sm:pt-20 xl:pt-10",
+        status === "ready" && wide && "xl:ml-[max(10rem,calc((100%-1240px)/2))] xl:mr-auto xl:w-[calc(100%-11rem)]",
+      )}>
         {children}
       </div>
     </>

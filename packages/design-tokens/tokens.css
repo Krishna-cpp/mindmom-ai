@@ -1,32 +1,14 @@
-/* ==========================================================================
-   MindMom design tokens
-   --------------------------------------------------------------------------
-   Two themes, applied with a wrapper attribute:
-     <div data-theme="mother">  v5 paper + oxblood, never alarming
-     <div data-theme="clinic">  calm paper console, oxblood actions
-   All semantic colours are SOLID hex (or #RRGGBBAA composited over --mm-bg)
-   so packages/design-tokens/contrast-check.mjs can verify them.
-   Tailwind v4 mapping lives in apps/web/app/globals.css (@theme inline).
-   ========================================================================== */
-
-/* v5 "tender and bold" identity. Palette:
-   paper #F4EEE6 · ink #1B1714 · oxblood #6E2A27 · terracotta #B4553B · ochre #C39445
-   sage #87977A · dusty rose #D7A99F · midnight #1E2230. */
+/* Semantic fallback tokens. Purple team surfaces override these values in
+   team-surfaces.css and team-mother.css; /crisis retains its static fallback
+   palette for the offline safety screen. Values remain solid hex so the
+   contrast checker can verify them. Tailwind v4 mappings live in globals.css. */
 :root,
 [data-theme="mother"] {
   color-scheme: light;
 
-  /* ---- palette (raw) ---- */
-  --mm-paper: #f4eee6;
-  --mm-oxblood: #6e2a27;
-  --mm-terracotta: #b4553b;
-  --mm-ochre: #c39445;
-  --mm-rose: #d7a99f;
-  --mm-midnight: #1e2230;
-
   /* ---- surfaces ---- */
-  --mm-bg: #f4eee6;               /* paper */
-  --mm-surface: #faf5ee;          /* card */
+  --mm-bg: #f4eee6;
+  --mm-surface: #faf5ee;
   --mm-surface-raised: #fcf8f2;
   --mm-surface-sunken: #ece2d8;   /* wells, inputs, segmented track */
   --mm-overlay: #1b171473;        /* scrim behind sheets */
@@ -41,7 +23,7 @@
   --mm-border: #d9c9bb;
   --mm-border-strong: #857060;    /* UI boundary (3:1 on bg) */
 
-  /* ---- accent: oxblood ---- */
+  /* ---- accent ---- */
   --mm-accent: #6e2a27;
   --mm-accent-hover: #57201e;
   --mm-accent-ink: #f4eee6;
@@ -52,7 +34,7 @@
   --mm-sage: #87977a;
   --mm-sage-soft: #e3e8dc;
   --mm-sage-ink: #3f4d36;
-  --mm-lilac: #d7a99f;            /* legacy name: now dusty rose */
+  --mm-lilac: #d7a99f;
   --mm-lilac-soft: #efe1d9;
   --mm-lilac-ink: #6e2a27;
   --mm-honey-soft: #f1e5c9;       /* gentle "worth a look", never red */
@@ -107,7 +89,7 @@
   --mm-border: #d9c9bb;
   --mm-border-strong: #857060;
 
-  --mm-accent: #6e2a27;           /* oxblood */
+  --mm-accent: #6e2a27;
   --mm-accent-hover: #57201e;
   --mm-accent-ink: #fcf8f2;
   --mm-accent-soft: #ede0d6;
@@ -155,36 +137,6 @@
   --mm-shadow-lg: 0 1px 0 #ffffff0d inset, 0 24px 64px -12px #1b171428;
 }
 
-
-.pop-app-surface, .pop-mini {
-  --mm-bg: #f4eee6;
-  --mm-surface: #faf5ee;
-  --mm-surface-raised: #fcf8f2;
-  --mm-surface-sunken: #ece2d8;
-  --mm-ink: #1b1714;
-  --mm-ink-muted: #51453d;
-  --mm-ink-subtle: #65564b;
-  --mm-ink-inverse: #f4eee6;
-  --mm-accent: #6e2a27;
-  --mm-accent-ink: #f4eee6;
-  --mm-accent-hover: #57201e;
-  --mm-accent-soft: #ede0d6;
-  --mm-accent-soft-ink: #6e2a27;
-  --mm-border: #d9c9bb;
-  --mm-border-strong: #857060;
-  --mm-sage: #87977a;
-  --mm-sage-soft: #e3e8dc;
-  --mm-lilac: #d7a99f;
-  --mm-lilac-soft: #efe1d9;
-  --mm-lilac-ink: #6e2a27;
-  --mm-honey-soft: #f1e5c9;
-  --mm-blush: #d7a99f;
-  --mm-focus: #6e2a27;
-  --mm-glass: #fcf8f2f5;
-  --mm-glass-border: #d9c9bb;
-  --mm-shadow-md: 2px 2px 12px #1b17141a;
-  --mm-shadow-lg: 2px 2px 20px #1b171426;
-}
 
 /* ---------------------------------------------------------------------------
    Non-colour tokens (theme independent)

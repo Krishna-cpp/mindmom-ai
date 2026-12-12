@@ -4,12 +4,14 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Toaster } from "@/components/ui/toaster";
 import { fontVariables } from "./fonts";
 import "./globals.css";
+import "./team-surfaces.css";
+import "./mom/team-mother.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("landing.meta");
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-    title: { default: t("title"), template: "%s · MindMom" },
+    title: { default: t("title"), template: "%s" },
     description: t("description"),
     applicationName: "MindMom",
     manifest: "/manifest.webmanifest",
@@ -32,8 +34,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F4EEE6" },
-    { media: "(prefers-color-scheme: dark)", color: "#1E2230" },
+    { media: "(prefers-color-scheme: light)", color: "#F1EAF5" },
+    { media: "(prefers-color-scheme: dark)", color: "#21152F" },
   ],
 };
 

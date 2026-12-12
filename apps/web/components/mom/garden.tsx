@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassPanel, MonoLabel } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { bloomCount, rememberGardenDays } from "@/lib/services/garden";
 import type { MotherView } from "@/lib/services/mother";

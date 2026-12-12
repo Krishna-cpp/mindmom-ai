@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function DemoLayout({ children }: { children: React.ReactNode }) {
   return (
-    <ThemeScope theme="clinic" className="min-h-dvh">
+    <ThemeScope theme="clinic" className="team-staff min-h-dvh">
       {children}
     </ThemeScope>
   );

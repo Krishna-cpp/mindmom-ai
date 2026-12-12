@@ -1,0 +1,48 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 335" width="940" height="335">
+  <title>Consent-based screening and care flow</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#d8c1e8"/>
+    </marker>
+  </defs>
+  <rect width="940" height="335" rx="20" fill="#21152f"/>
+  <g fill="#35214d" stroke="#725a84" stroke-width="1.5">
+    <rect x="24" y="24" width="180" height="99" rx="12"/>
+    <rect x="250" y="24" width="180" height="99" rx="12"/>
+    <rect x="488" y="24" width="180" height="99" rx="12"/>
+    <rect x="732" y="24" width="184" height="99" rx="12"/>
+    <rect x="727" y="216" width="190" height="88" rx="12"/>
+    <rect x="491" y="216" width="169" height="88" rx="12"/>
+    <rect x="269" y="216" width="157" height="88" rx="12"/>
+    <rect x="24" y="216" width="180" height="88" rx="12"/>
+  </g>
+  <g fill="none" stroke="#d8c1e8" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M206 74h37"/>
+    <path d="M432 74h49"/>
+    <path d="M670 74h55"/>
+    <path d="M824 124v86"/>
+    <path d="M725 260h-58"/>
+    <path d="M725 278H704v45H350v-13"/>
+    <path d="M727 294H708v36H115v-20"/>
+  </g>
+  <g fill="#f8f4fa" font-family="system-ui, sans-serif" font-size="17" font-weight="650">
+    <text x="40" y="55">Phone check-in</text>
+    <text x="266" y="55">On-device features</text>
+    <text x="504" y="55">ML score and drift</text>
+    <text x="748" y="55">Screening tiers</text>
+    <text x="743" y="247">Clinician review</text>
+    <text x="507" y="247">ASHA follow-up</text>
+    <text x="285" y="247">Family support</text>
+    <text x="40" y="247">FHIR R4 export</text>
+  </g>
+  <g fill="#ded0eb" font-family="system-ui, sans-serif" font-size="13">
+    <text x="40" y="82">Ratings, text, EPDS</text><text x="40" y="103">Optional voice</text>
+    <text x="266" y="82">Voice stays on the phone</text><text x="266" y="103">Consented values sent</text>
+    <text x="504" y="82">Pseudonymous inputs</text><text x="504" y="103">Personal-baseline changes</text>
+    <text x="748" y="82">Flag for review</text><text x="748" y="103">Reasons and uncertainty</text>
+    <text x="743" y="276">Triage and care plan</text>
+    <text x="507" y="276">Assigned tasks</text>
+    <text x="285" y="276">With active consent</text>
+    <text x="40" y="276">When configured</text>
+  </g>
+</svg>

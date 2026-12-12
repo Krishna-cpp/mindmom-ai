@@ -1,0 +1,32 @@
+﻿import { expect, test } from "@playwright/test";
+
+test("the judge tour reaches Meera’s completed follow-up and Lakshmi’s safety alert", async ({ page, request }) => {
+  const reset = await request.post("/api/demo", { data: { action: "reset" } });
+  expect(reset.ok()).toBeTruthy();
+  await page.goto("/");
+  await page.getByRole("link", { name: "Start the 3-minute tour" }).click();
+  const heading = page.getByTestId("tour-heading");
+  await expect(heading).toHaveText("Meera starts checking in");
+  const next = page.getByRole("button", { name: "Next", exact: true });
+  await next.click();
+  await expect(heading).toHaveText("Her pattern changes");
+  await next.click();
+  await expect(heading).toHaveText("The model flags Meera early");
+  await expect(page.getByText(/day 27.*day 42, 15 days later/)).toBeVisible();
+  await next.click();
+  await expect(heading).toHaveText("The clinician sees why");
+  await expect(page.getByTestId("why-flagged").locator("li").first()).toBeVisible();
+  await next.click();
+  await expect(page.getByTestId("tour-task")).toContainText("Assigned · Sunita");
+  await next.click();
+  await expect(page.getByTestId("tour-task")).toContainText("Completed · Sunita");
+  await page.getByRole("button", { name: "Back", exact: true }).click();
+  await expect(page.getByTestId("tour-task")).toContainText("Assigned · Sunita");
+  await next.click();
+  await expect(page.getByTestId("tour-task")).toContainText("Completed · Sunita");
+  await next.click();
+  await expect(heading).toHaveText("Lakshmi gets immediate help");
+  await expect(page.getByText("Urgent alert saved for human review.")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open the help screen" })).toHaveAttribute("href", "/crisis");
+  await expect(page.getByRole("link", { name: "Return to live demo" })).toHaveAttribute("href", "/demo");
+});

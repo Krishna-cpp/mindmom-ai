@@ -1,0 +1,36 @@
+.landing-root {
+  isolation: isolate;
+  position: relative;
+  min-height: 100svh;
+  color: #f8f4fa;
+  background: #21152f;
+}
+
+.landing-root > [aria-hidden]:first-child {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.landing-root > header,
+.landing-root > main,
+.landing-root > footer { position: relative; z-index: 1; }
+.landing-root .pop-hero { color: #f8f4fa; background: transparent; }
+.landing-root .pop-hero::before { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(180deg, rgb(33 21 47 / 24%), transparent 34%, rgb(33 21 47 / 16%) 48%, rgb(33 21 47 / 76%) 100%); }
+.landing-root .pop-hero-inner { justify-content: flex-end; padding-bottom: clamp(42px, 9vh, 84px); }
+.landing-root .pop-headline { max-width: 1120px; font-size: clamp(4.5rem, 6vw, 6rem); line-height: .92; }
+.landing-root .pop-brand { color: #f8f4fa; }
+.landing-root .pop-nav-help { color: #f8f4fa; font: 400 .68rem/1.4 "IBM Plex Mono", monospace; letter-spacing: .1em; text-decoration: underline; text-underline-offset: .25em; }
+.landing-root .pop-nav-help:hover { color: #e8bcd5; }
+.landing-root .pop-product { color: #f8f4fa; }
+.landing-root .pop-end { color: #f8f4fa; }
+
+.team-lake-still { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: #57436e url(/images/hero-lake-1280.webp) center / cover no-repeat; }
+
+@media (max-width: 650px) {
+  .landing-root .pop-hero-inner { padding-top: 42svh; padding-bottom: 30px; }
+  .landing-root .pop-hero-bottom { margin-top: 0; }
+  .landing-root .pop-nav-help { max-width: 92px; }
+}

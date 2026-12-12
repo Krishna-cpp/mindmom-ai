@@ -30,7 +30,7 @@ export function ThemeScope({
   theme: ThemeName;
   className?: string;
   children: React.ReactNode;
-  as?: React.ElementType;
+  as?: keyof HTMLElementTagNameMap;
 } & React.HTMLAttributes<HTMLElement>) {
   return (
     <ThemeContext.Provider value={theme}>

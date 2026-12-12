@@ -71,7 +71,7 @@ test("EPDS item-10 flag arrives live with urgent styling; R marks it reviewed", 
   await expect(row).toContainText("EPDS item 10");
   await expect(row).toHaveAttribute("data-status", "open");
   // urgent styling: crisis glyph tone + crisis SLA chip
-  await expect(row.locator(".text-tier-urgent").first()).toBeVisible();
+  await expect(row.locator('[data-tier="urgent"]')).toBeVisible();
   await expect(row).toContainText(/Crisis/);
 
   // --- select it and press R ---

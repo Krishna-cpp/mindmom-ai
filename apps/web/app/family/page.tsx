@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/http";
-import { Dock } from "@/components/v5/dock";
+import { Dock } from "@/components/team/dock";
 import { FamilyApp } from "@/components/family/family-app";
 
 export const metadata: Metadata = { title: "Family · MindMom", robots: { index: false } };
@@ -11,7 +11,7 @@ export default async function FamilyPage() {
   const s = await getSession();
   if (s?.role !== "family") redirect("/signin#demo");
   return (
-    <main data-theme="clinic" className="relative isolate min-h-dvh px-[var(--mm-gutter)] pb-[calc(7rem+env(safe-area-inset-bottom))] pt-10">
+    <main data-theme="clinic" className="team-staff relative isolate min-h-dvh px-[var(--mm-gutter)] pb-[calc(7rem+env(safe-area-inset-bottom))] pt-10">
       <FamilyApp />
       <Dock role="family" />
     </main>

@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 206" width="940" height="206">
+  <title>Safety path that bypasses the AI</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="#ff8f98"/>
+    </marker>
+  </defs>
+  <rect width="940" height="206" rx="20" fill="#21152f"/>
+  <g fill="#35214d" stroke="#725a84" stroke-width="1.5">
+    <rect x="24" y="51" width="214" height="104" rx="12"/>
+    <rect x="331" y="51" width="226" height="104" rx="12"/>
+    <rect x="663" y="16" width="253" height="76" rx="12"/>
+    <rect x="663" y="114" width="253" height="76" rx="12"/>
+  </g>
+  <g fill="none" stroke="#ff8f98" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M240 103h84"/>
+    <path d="M560 102h47V55h49"/>
+    <path d="M560 104h47v48h49"/>
+  </g>
+  <g fill="#f8f4fa" font-family="system-ui, sans-serif" font-size="17" font-weight="650">
+    <text x="40" y="81">Safety signal</text>
+    <text x="347" y="81">Deterministic rule</text>
+    <text x="679" y="46">Immediate help</text>
+    <text x="679" y="144">Urgent clinician alert</text>
+  </g>
+  <g fill="#ded0eb" font-family="system-ui, sans-serif" font-size="13">
+    <text x="40" y="108">EPDS item 10, crisis language</text><text x="40" y="130">or the Get help button</text>
+    <text x="347" y="108">Runs on the device</text><text x="347" y="130">Server applies its own checks</text>
+    <text x="679" y="69">Cached help and call links</text>
+    <text x="679" y="167">Server saves and streams once online</text>
+  </g>
+</svg>

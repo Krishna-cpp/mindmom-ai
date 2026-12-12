@@ -1,6 +1,6 @@
 /**
- * v5 consistency sweep: screenshot every route at 1440×900 (plus 390×844 for mother and ASHA screens).
- *   BASE_URL=http://localhost:3001 OUT=../../docs/visual-compare/v5-sweep/after [ONLY=mom,asha] npx tsx e2e/sweep-shots.ts
+ * Route consistency sweep: screenshot every route at 1440×900 (plus 390×844 for mother and ASHA screens).
+ *   BASE_URL=http://localhost:3001 OUT=../../docs/visual-compare/archive/after [ONLY=mom,asha] npx tsx e2e/sweep-shots.ts
  * Groups: public, mom, clinic, asha, family, admin, demo. Reduced motion, so captures are settled and repeatable.
  */
 import { chromium, type Browser, type BrowserContext, type Page } from "@playwright/test";

@@ -453,7 +453,7 @@ function QueueRow({
         )}
       </div>
       <span className="truncate text-ink-muted">{triggerSummary(a, t)}</span>
-      <span className={cn(crisis && "[&>span]:bg-tier-urgent [&>span]:font-semibold [&>span]:!text-[var(--mm-tier-urgent-on)]")} data-crisis={crisis || undefined}>
+      <span data-crisis={crisis || undefined}>
         <TierChip
           tier={tier}
           size="sm"

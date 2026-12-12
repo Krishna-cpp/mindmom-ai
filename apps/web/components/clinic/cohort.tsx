@@ -268,7 +268,7 @@ function TierDistribution({ counts, total }: { counts: Record<RiskTier | "none",
             <div
               key={k}
               className="h-full first:rounded-l-[4px] last:rounded-r-[4px]"
-              style={{ width: `${(counts[k] / total) * 100}%`, background: k === "none" ? "#d9c9bb" : TIER_FILL[k] }}
+              style={{ width: `${(counts[k] / total) * 100}%`, background: k === "none" ? "var(--mm-border-strong)" : TIER_FILL[k] }}
               title={`${k === "none" ? tr("cohort.noScore") : tr(`tiers.${k}`)}: ${counts[k]}`}
             />
           ) : null,
@@ -277,7 +277,7 @@ function TierDistribution({ counts, total }: { counts: Record<RiskTier | "none",
       <ul className="mt-4 flex flex-col gap-1.5">
         {order.map((k) => (
           <li key={k} className="grid grid-cols-[14px_minmax(0,1fr)_40px_48px] items-center gap-2 text-[13px]">
-            <span aria-hidden className="size-2 rounded-full" style={{ background: k === "none" ? "#d9c9bb" : TIER_FILL[k] }} />
+            <span aria-hidden className="size-2 rounded-full" style={{ background: k === "none" ? "var(--mm-border-strong)" : TIER_FILL[k] }} />
             <span className="text-ink-muted">{k === "none" ? tr("cohort.noScore") : tr(`tiers.${k}`)}</span>
             <span className="text-right font-mono text-ink tabular">{counts[k]}</span>
             <span className="text-right font-mono text-[12px] text-ink-subtle tabular">{Math.round((counts[k] / total) * 100)}%</span>
@@ -310,10 +310,10 @@ function AlertsOverTime({ rows }: { rows: Array<Record<string, number | string>>
       </div>
       <ResponsiveContainer width="100%" height={150}>
         <BarChart data={rows} margin={{ top: 8, right: 4, bottom: 0, left: -8 }} barCategoryGap="28%">
-          <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "#65564b", fontSize: 12 }} interval={1} />
-          <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "#65564b", fontSize: 12 }} width={44} />
+          <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fill: "var(--mm-ink-muted)", fontSize: 12 }} interval={1} />
+          <YAxis allowDecimals={false} axisLine={false} tickLine={false} tick={{ fill: "var(--mm-ink-muted)", fontSize: 12 }} width={44} />
           <Tooltip
-            cursor={{ fill: "rgba(27,23,20,0.05)" }}
+            cursor={{ fill: "#ffffff12" }}
             content={({ active, payload, label }) =>
               active && payload?.length ? (
                 <div className="rounded-[8px] bg-surface-raised px-3 py-2 text-[12px] shadow-lg ring-1 ring-border">
@@ -335,7 +335,7 @@ function AlertsOverTime({ rows }: { rows: Array<Record<string, number | string>>
               stackId="a"
               fill={KIND_FILL[k]}
               maxBarSize={22}
-              stroke="#fcf8f2"
+              stroke="var(--mm-bg)"
               strokeWidth={1}
               radius={i === arr.length - 1 ? [4, 4, 0, 0] : 0}
               isAnimationActive={false}

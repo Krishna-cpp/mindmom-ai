@@ -19,8 +19,9 @@ export function CrisisBanner({ alert, now }: { alert: MotherAlert; now: number }
   const events = [{ at: alert.createdAt, ...tri }, ...(tri.repeats ?? [])];
   return (
     <div role="alert" data-testid="crisis-banner" className="rounded-[10px] bg-tier-urgent-soft px-4 py-3.5 ring-1 ring-inset ring-tier-urgent/40">
-      <div className="flex flex-wrap items-baseline gap-x-2">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
         <h3 className="text-[13px] font-semibold text-tier-urgent">{tr("crisis.title")}</h3>
+        <TierChip tier="urgent" size="sm" label={tr("kindsShort.hard_crisis")} />
         <span className="text-[12px] text-ink-muted">
           {tr("crisis.raised", { ago: ago(alert.createdAt, now) })} · {tr(`status.${alert.status}`)}
         </span>
@@ -169,7 +170,7 @@ export function Evidence({ snippets, consented }: { snippets: Array<{ id: string
    EPDS item breakdown — one heat row per week. Items 3–5 (anxiety subscale)
    bracketed, item 10 (self-harm thoughts) emphasised.
    --------------------------------------------------------------------------- */
-const HEAT = ["bg-surface-sunken", "bg-[#f2e0d6]", "bg-[#e7bfad]", "bg-[#d7a99f]"];
+const HEAT = ["bg-surface-sunken", "bg-[var(--mm-clinic-heat-1)]", "bg-[var(--mm-clinic-heat-2)]", "bg-[var(--mm-clinic-heat-3)]"];
 
 export function EpdsBreakdown({ epds }: { epds: Epds[] }) {
   const tr = useTranslations("clinic");

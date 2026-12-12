@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "@/components/motion/lite";
 import { ChevronLeft, ChevronRight, Loader2, Pause, Play } from "lucide-react";
 import { useTranslations } from "next-intl";
+import Link from "next/link";
 import * as React from "react";
 import { PhoneFrame } from "@/components/ios/phone-frame";
 import { Button } from "@/components/ui/button";
@@ -23,10 +24,11 @@ type Speed = "0.5" | "1" | "2";
 
 export function DemoRoom() {
   const t = useTranslations("demo");
+  const tour = useTranslations("teamTour");
   const [data, setData] = React.useState<DemoPayload | null>(null);
   const [loadErr, setLoadErr] = React.useState(false);
   const [personaId, setPersonaId] = React.useState("meera");
-  const [dayBy, setDayBy] = React.useState<Record<string, number>>({});
+  const [dayBy, setDayBy] = React.useState<Record<string, number>>({ meera: 7 });
   const [motherBy, setMotherBy] = React.useState<Record<string, string>>({});
   const [playing, setPlaying] = React.useState(false);
   const [speed, setSpeed] = React.useState<Speed>("1");
@@ -64,7 +66,7 @@ export function DemoRoom() {
   }, [load]);
 
   React.useEffect(() => {
-    const fit = () => setPhoneScale(Math.max(0.45, Math.min(0.9, (window.innerHeight - 56 - 16 - 132) / 876)));
+    const fit = () => setPhoneScale(Math.max(0.35, Math.min(0.9, (window.innerWidth - 24) / 417, (window.innerHeight - 56 - 16 - 132) / 876)));
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
@@ -75,7 +77,7 @@ export function DemoRoom() {
   nameRef.current = Object.fromEntries(personas.map((p) => [p.id, p.name]));
   const persona: DemoPersona | undefined = personas.find((p) => p.id === personaId) ?? personas[0];
   const total = persona?.totalDays ?? 56;
-  const day = persona ? (dayBy[persona.id] ?? 1) : 1;
+  const day = persona ? (dayBy[persona.id] ?? (persona.id === "meera" ? total : 1)) : 1;
   const ms = React.useMemo(() => (persona ? milestones(persona) : null), [persona]);
   const today = persona?.days.find((d) => d.day === day) ?? null;
   const motherId = persona ? (motherBy[persona.id] ?? persona.motherId) : null;
@@ -173,7 +175,7 @@ export function DemoRoom() {
 
   // replay the selected persona to its current day once data + session are ready / on persona switch
   React.useEffect(() => {
-    if (persona && authed) schedule(persona.id, dayBy[persona.id] ?? 1, 50);
+    if (persona && authed) schedule(persona.id, dayBy[persona.id] ?? (persona.id === "meera" ? total : 1), 50);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [persona?.id, authed]);
 
@@ -230,11 +232,12 @@ export function DemoRoom() {
       synced.current = {};
       toasted.current.clear();
       eventsRef.current = {};
-      setDayBy({});
+      const resetMeeraDay = personas.find((p) => p.id === "meera")?.totalDays ?? total;
+      setDayBy({ meera: resetMeeraDay });
       setReset({ step: 4 });
       await load();
       setNonce((n) => n + 1);
-      if (persona) schedule(persona.id, 1, 10);
+      if (persona) schedule(persona.id, persona.id === "meera" ? resetMeeraDay : 1, 10);
       toast.success(t("toast.resetDone", { n: res.cohort }));
     } catch {
       toast.error(t("toast.resetFailed"));
@@ -270,9 +273,9 @@ export function DemoRoom() {
   }
 
   return (
-    <div className="flex h-dvh min-h-[720px] flex-col overflow-hidden bg-bg text-[13px] text-ink">
+    <div className="team-demo-room flex min-h-dvh flex-col bg-bg text-[13px] text-ink lg:h-dvh lg:min-h-[720px] lg:overflow-hidden">
       {/* ---------- header: persona · judge · results · reset ---------- */}
-      <header className="flex h-14 shrink-0 items-center gap-4 border-b border-border px-5">
+      <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border px-3 py-2 lg:h-14 lg:flex-nowrap lg:px-5 lg:py-0">
         <div className="flex min-w-0 items-baseline gap-2">
           <span className="text-[15px] font-semibold tracking-[-0.01em]">MindMom</span>
           <span className="text-[13px] text-ink-muted">{t("title")}</span>
@@ -280,7 +283,7 @@ export function DemoRoom() {
             · {t("disclaimer")}
           </span>
         </div>
-        <div className="mx-auto">
+        <div className="w-full overflow-x-auto lg:mx-auto lg:w-auto lg:overflow-visible">
           <SegmentedControl
             size="sm"
             aria-label={t("persona")}
@@ -299,6 +302,9 @@ export function DemoRoom() {
         <Button variant="ghost" size="sm" onClick={() => setResultsOpen(true)}>
           {t("resultsBtn")}
         </Button>
+        <Button asChild size="sm" variant="outline">
+          <Link href="/demo/tour">{tour("start")}</Link>
+        </Button>
         <Button variant="ghost" size="sm" onClick={() => void doReset()} disabled={!!reset} data-testid="demo-reset">
           {t("reset")}
         </Button>
@@ -308,7 +314,7 @@ export function DemoRoom() {
       </header>
 
       {/* ---------- phone (left) · console (right) ---------- */}
-      <main className="grid min-h-0 flex-1 grid-cols-[auto_minmax(0,1fr)] gap-6 px-5 pt-4">
+      <main className="grid min-h-0 flex-1 gap-6 px-3 pt-4 lg:grid-cols-[auto_minmax(0,1fr)] lg:px-5">
         <div className="relative flex flex-col items-center">
           <PhoneFrame theme="mother" scale={phoneScale} time={today?.checkIn?.at?.slice(11, 16) ?? "9:41"}>
             {persona && <MotherPhone persona={persona} day={today} crisis={crisisToday} />}
@@ -340,8 +346,8 @@ export function DemoRoom() {
       </main>
 
       {/* ---------- time travel (bottom) ---------- */}
-      <section className="shrink-0 border-t border-border px-5 pb-2 pt-3" aria-label={t("timeTravel")}>
-        <div className="flex items-center gap-2">
+      <section className="team-demo-controls shrink-0 border-t border-border px-5 pb-2 pt-3" aria-label={t("timeTravel")}>
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
           <Button
             variant="primary"
             size="icon"
@@ -367,12 +373,12 @@ export function DemoRoom() {
           <span className="text-[13px] text-ink-subtle tabular">
             / {total} · {t("weekN", { n: Math.ceil(day / 7) })}
           </span>
-          <span className={cn("ml-2 text-[13px] text-ink-subtle transition-opacity duration-150", syncing ? "opacity-100" : "opacity-0")} aria-live="polite">
-            {t("syncing")}
+          <span className="text-[13px] text-ink-subtle" aria-live="polite">
+            {syncing && t("syncing")}
           </span>
-          <span className="flex-1" />
           <SegmentedControl
             size="sm"
+            className="sm:ml-auto"
             aria-label={t("speed")}
             value={speed}
             onValueChange={setSpeed}

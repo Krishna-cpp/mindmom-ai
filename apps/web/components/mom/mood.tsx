@@ -3,7 +3,7 @@
 import { Check } from "lucide-react";
 import { useFormatter, useTranslations } from "next-intl";
 import { useState } from "react";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { SegmentedControl } from "@/components/ui/segmented-control";

@@ -4,7 +4,7 @@
 
 | Surface | Feature | Status | What runs |
 | --- | --- | --- | --- |
-| Landing | Cinematic story, gallery, responsive stills and motion preferences | Real | CSS, images and an optional lazy WebGL scene |
+| Landing | Cinematic story, gallery, responsive stills and motion preferences | Real | ScrollCraft, adaptive Three.js lake and particle sculpture, with still-image fallback |
 | Landing | Companion preview | Mock | Scripted conversation |
 | Sign-in | Demo role selection and sign-out | Real (synthetic data) | Signed session cookie and server-side authorization |
 | Sign-in | Credentials, registration and password recovery | Mock | Local form feedback |
@@ -28,10 +28,12 @@
 | Clinic | FHIR R4 preview and optional HAPI export | Real | Pseudonymous bundle generation and configurable transport |
 | ASHA | Assigned roster, PIN check, enrollment and assisted check-in | Real | Assignment checks and offline outbox |
 | ASHA | Complete an assigned follow-up | Real | Persisted task and completion note |
-| ASHA | Visit planner, referral form and doctor messages | Mock | Demonstration interface |
 | Family | Linked requests and acknowledgement | Real (synthetic data) | Active-link checks and scoped access |
 | Admin | Aggregate counts and audit verification | Real (synthetic data) | Database aggregates and hash-chain checks |
-| Admin | Account-management controls | Mock | Demonstration interface |
 | Demo room | Timeline replay, reset, role links and evaluation drawer | Real (synthetic data) | Precomputed model output and real safety and alert processing |
+| Judge tour | Meera and Lakshmi walkthrough | Real (synthetic data) | Real replay, role-scoped follow-up, alert and audit records. Personas and visit are synthetic. |
+| Evidence | Report-derived metrics and clean holdout | Real (synthetic data) | Evaluation from committed simulator and red-team reports |
+
+The team mock also previews an ASHA visit planner, referrals, doctor messages and admin account management. The real app has no screens for those tools.
 
 See [Integration](INTEGRATION.md), [API contracts](API_CONTRACTS.md) and the [model card](MODEL_CARD.md).

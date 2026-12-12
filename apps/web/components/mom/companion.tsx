@@ -2,10 +2,11 @@
 
 import { Mic, Type } from "lucide-react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useLocale, useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { DisplayTitle, GlassCard, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassCard, MonoLabel } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { startVoiceCheckIn, type VoiceSession } from "@/lib/audio/recorder";
 import { assessTextSync } from "@/lib/safety";
@@ -17,6 +18,11 @@ import { KEYS, write, type LastUpload } from "./store";
 const LANGUAGES = ["en", "hi", "kn"] as const;
 type Language = (typeof LANGUAGES)[number];
 const BAR_COUNT = 21;
+const CompanionOrb = dynamic(() => import("@/components/three/CompanionOrb"), { ssr: false, loading: OrbStill });
+
+function OrbStill() {
+  return <div className="team-orb-still" aria-hidden />;
+}
 
 
 /** Companion presence state, shown as a label beside the breathing form. */
@@ -39,7 +45,7 @@ export function Companion({ motherId }: { motherId: string }) {
   const generation = useRef(0);
   const replyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const recordingTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const breathingForm = useRef<HTMLDivElement>(null);
+  const micLevel = useRef(0);
   const waveform = useRef<HTMLDivElement>(null);
   const levels = useRef<number[]>(Array(BAR_COUNT).fill(0));
   const lastSample = useRef(0);
@@ -52,7 +58,7 @@ export function Companion({ motherId }: { motherId: string }) {
     if (now - lastSample.current < 50) return;
     lastSample.current = now;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.classList.contains("mm-reduced-motion")) return;
-    breathingForm.current?.style.setProperty("--mic-scale", String(1 + Math.max(0, Math.min(1, level)) * .045));
+    micLevel.current = Math.max(0, Math.min(1, level));
     levels.current.push(level);
     levels.current.shift();
     waveform.current?.querySelectorAll<HTMLElement>("span").forEach((bar, index) => {
@@ -61,7 +67,7 @@ export function Companion({ motherId }: { motherId: string }) {
   }, []);
 
   function resetLevel() {
-    breathingForm.current?.style.removeProperty("--mic-scale");
+    micLevel.current = 0;
     levels.current.fill(0);
     waveform.current?.querySelectorAll<HTMLElement>("span").forEach((bar) => {
       bar.style.transform = "scaleY(0.12)";
@@ -204,9 +210,7 @@ export function Companion({ motherId }: { motherId: string }) {
           </select>
         </div>
         <div className="grid min-h-[320px] place-items-center rounded-[var(--mm-radius-xl)] bg-surface-sunken px-6 py-9 sm:min-h-[460px]">
-          <div ref={breathingForm} aria-hidden className="tender-mic-form w-[min(85%,460px)]">
-            <div className="tender-form" />
-          </div>
+          <CompanionOrb state={state === "thinking" ? "processing" : state} level={micLevel} fallback={<OrbStill />} />
           <MonoLabel role="status" className="mt-5 rounded-full border border-border-strong bg-surface-raised px-4 py-2 text-ink">{t(`states.${state}`)}</MonoLabel>
         </div>
       </section>

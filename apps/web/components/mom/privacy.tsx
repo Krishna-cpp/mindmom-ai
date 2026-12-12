@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import * as React from "react";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { toast } from "@/components/ui/toaster";
@@ -171,7 +171,7 @@ export function Privacy() {
                     initial={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
                     animate={reduce ? { opacity: 1 } : { height: "auto", opacity: 1 }}
                     exit={reduce ? { opacity: 0 } : { height: 0, opacity: 0 }}
-                    className="max-h-80 overflow-auto rounded-lg bg-[#1e2230] p-4 font-mono text-[11.5px] leading-relaxed text-[#f3ece6]"
+                    className="max-h-80 overflow-auto rounded-lg border border-[#6c547f] bg-[#21152f] p-4 font-mono text-[11.5px] leading-relaxed text-[#e6dcf7]"
                   >
                     {JSON.stringify({ prosody: last.prosody, wearable: last.wearable, text: last.textSent ? "(encrypted on server if journal analysis is on)" : null, ...last.ratings }, null, 2)}
                   </motion.pre>

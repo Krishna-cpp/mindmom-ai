@@ -2,7 +2,7 @@
 
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
-import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/v5/primitives";
+import { DisplayTitle, GlassCard, GlassPanel, MonoLabel } from "@/components/team/primitives";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/input";
 import { assessTextSync } from "@/lib/safety";

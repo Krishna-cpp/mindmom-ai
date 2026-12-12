@@ -3,7 +3,7 @@
 import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { linkFamily, listFamilyLinks, revokeFamily, type FamilyLinkItem } from "@/lib/services/support";
-import { GlassCard, MonoLabel } from "@/components/v5/primitives";
+import { GlassCard, MonoLabel } from "@/components/team/primitives";
 import { LocaleSwitcher } from "@/components/i18n/locale-switcher";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
