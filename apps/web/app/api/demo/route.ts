@@ -18,6 +18,10 @@ const Body = z.discriminatedUnion("action", [
   z.object({ action: z.literal("reset") }),
   z.object({ action: z.literal("replay"), persona: z.string(), day: z.number().int().min(0).max(120) }),
 ]);
+// The demo personas are shared by all tabs on this Node process. Replaying can
+// rewind the same records that another request is inserting, so queue writes
+// in arrival order. A rejection must not block the next replay or reset.
+let lastDemoWrite = Promise.resolve();
 
 function readMaybe(file: string) {
   const p = path.resolve(process.cwd(), "data/demo", file);
@@ -48,7 +52,13 @@ export async function POST(req: Request) {
   if (!enabled()) return error(404, "not_found");
   const parsed = Body.safeParse(await req.json().catch(() => ({})));
   if (!parsed.success) return zodError(parsed.error);
-  if (parsed.data.action === "reset") {
+  const result = lastDemoWrite.then(() => runDemoWrite(parsed.data));
+  lastDemoWrite = result.then(() => undefined, () => undefined);
+  return result;
+}
+
+async function runDemoWrite(input: z.infer<typeof Body>) {
+  if (input.action === "reset") {
     const removed = await resetDemo();
     const cohort = await seedCohort();
     const personas = loadPersonas();
@@ -57,7 +67,7 @@ export async function POST(req: Request) {
     return json({ ok: true, removed, cohort, personas: seeded.map((s) => s.motherId) });
   }
   try {
-    return json(await replayTo(parsed.data.persona, parsed.data.day));
+    return json(await replayTo(input.persona, input.day));
   } catch (e) {
     return error(400, String(e));
   }
