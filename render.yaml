@@ -37,6 +37,12 @@ services:
         generateValue: true
       - key: LLM_PROVIDER
         value: mock
+      - key: LLM_BASE_URL
+        value: https://api.groq.com/openai/v1
+      - key: LLM_API_KEY
+        sync: false
+      - key: LLM_MODEL
+        value: openai/gpt-oss-120b
       - key: FHIR_ENABLED
         value: "false"
       # Public URL of the ML service above, e.g. https://mindmom-ml.onrender.com
